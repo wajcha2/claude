@@ -630,3 +630,9 @@ C^3 check (rank 4 vs 5, d=5): pencil finds special point t=2/3 on ((3,2),(3,1,1)
 
 ### 2026-11-27 15:28 UTC check-in
 - 7 KWEDGE processes running (checkpointing), no separators. KWEDGE d=8 453/549 keys (418 of 514 computed), ckpt 104 ranks in 5 files, sep=0, mem 3/15 GB, load 7.00 7.01 7.00, up 2 days, 5 hours, 51 minutes. Session-only restart at 13:1x (no loss).
+
+### 2026-11-28 21:40 UTC: relaunch after a container replacement (about 30 h of computation lost)
+- The session went offline at about 15:55 UTC on 2026-11-27 and came back at 21:36 UTC on 2026-11-28 with a fresh container (uptime 0, no workers; 10 queued check-ins delivered at once). The last checkpoints were written 15:46-15:56 on 2026-11-27, so the workers died with the container at about 15:56 on 2026-11-27. Disk, live/ logs, claims (417 done), checkpoints (122 ranks in 5 files) and snapshots persisted; no OOM.
+- Deleted the 7 stale pid claims and relaunched 7 claim workers at 21:38 (pids 672..684, same recipe: nice 5, single-threaded, KWEDGE=1 KBUDGET=5e7 MINPROD=3e6, CLAIMDIR=claims5_kw8, CKPTDIR=ckpt5_kw8, RESUME over all 7 kw8 logs). The same 7 components were re-claimed: 5 resume from their checkpoints (5-1-1-1_4-3-1_4-3-1, 5-2-1_4-3-1_3-2-2-1, 5-3_4-3-1_3-3-2, 6-1-1_4-3-1_4-2-2, 6-2_4-3-1_3-2-2-1), 2 redo their build phase (4-3-1_4-3-1_4-2-1-1, 5-3_5-1-1-1_4-3-1).
+- State: KWEDGE d=8 453/549 keys (418 of 514 computed, 96 left), sep=0 everywhere; snapshot koszul5_d8_done.log 1147 components, 0 separators.
+- Throughput 2026-11-27 (21:34 Nov 26 to the 15:56 crash): 15 components; 2026-11-28: 0 (outage). Completion now expected around 2026-12-03 .. 12-09.

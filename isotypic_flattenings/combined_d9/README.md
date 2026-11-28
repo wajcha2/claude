@@ -262,6 +262,10 @@ their current branch from the finer checkpoints: d9_455_dir1_B_p5_mid_all target
 of 30 top-level branches complete (+49 deeper paths), which before 11-27 would have meant restarting the ~13 h first
 branch; d9_555_B_p5_mid_all target 9 at 7018, d9_455_dir0_B_p5_mid2_all target 12 at 16737, d9_455_dir0_B_p5_mid7
 target 31 at 123.  Progress at the restart: mid7 30 of 42, mid2_all 11 of 51, 555 mid_all 8 of 22, dir1 mid_all 19 of 22.
+2026-11-28 17:20 UTC: container restart (files kept, last mem.log line 17:19); runner and memlog restarted at 17:20, all
+four jobs resumed from their checkpoints (dir1 mid_all target 20 at 16159 subsets, 555 mid_all target 18 (16 members) at
+1025, mid2_all target 13 at 1024, mid7 target 32 at 129).  Progress: mid7 31 of 42, mid2_all 12 of 51, 555 mid_all 17 of
+22, dir1 mid_all 19 of 22.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

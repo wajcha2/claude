@@ -257,6 +257,11 @@ again (it was tested and counted before).  Validated on `comb_search.py 3 6 4,5 
 saves with the saved top-level paths rewritten to the old integer format between launches (129 launches), resumed with
 --resume; the famB lines (tested, hits, drops, named dims) equal those of `--no-ckpt`, and no checkpoint is left.  The
 four jobs were restarted on the new code at 00:31 (about 7 min of progress each since 00:24).
+2026-11-28 12:45 UTC: container restart (files kept); runner and memlog restarted at 12:46.  All four jobs resumed inside
+their current branch from the finer checkpoints: d9_455_dir1_B_p5_mid_all target 20 (15 members) at 10499 subsets with 0
+of 30 top-level branches complete (+49 deeper paths), which before 11-27 would have meant restarting the ~13 h first
+branch; d9_555_B_p5_mid_all target 9 at 7018, d9_455_dir0_B_p5_mid2_all target 12 at 16737, d9_455_dir0_B_p5_mid7
+target 31 at 123.  Progress at the restart: mid7 30 of 42, mid2_all 11 of 51, 555 mid_all 8 of 22, dir1 mid_all 19 of 22.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

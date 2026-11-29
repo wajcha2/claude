@@ -643,3 +643,6 @@ C^3 check (rank 4 vs 5, d=5): pencil finds special point t=2/3 on ((3,2),(3,1,1)
 ### 2026-11-29 01:27 UTC: relaunch after a container replacement at about 01:24 (minutes of wall time lost)
 - Fresh container at 01:24 (uptime 0, no workers; the session itself stayed up and noticed within a minute). Last checkpoints were written at 01:24, so the four checkpointed components lose at most one rank each; the three components in their build phase (4-3-1_4-3-1_4-2-1-1 since 21:37, 4-3-1_4-3-1_4-2-2 since 23:18, 5-2-1_4-3-1_3-3-1-1 since 00:37) redo their builds. Disk, logs, claims (420 done), checkpoints (98 ranks in 4 files) and snapshots persisted; no OOM.
 - Deleted the 7 stale pid claims and relaunched 7 claim workers at 01:26 (pids 646..658, same recipe). State: KWEDGE d=8 456/549 keys (421 of 514 computed, 93 left), sep=0; snapshot 1150 components, 0 separators.
+
+### 2026-11-29 03:34 UTC check-in
+- 7 KWEDGE processes running (checkpointing), no separators. KWEDGE d=8 458/549 keys (423 of 514 computed), ckpt 63 ranks in 3 files, sep=0, mem 2/15 GB, load 7.01 7.01 7.00, up 2 hours, 9 minutes. Two components finished since the 01:26 relaunch (01:41, 03:31).

@@ -208,12 +208,24 @@ def search(fam, rng):
             NHITS[lid + (pair,)] = list(v)
         SEEN.update(st.get('seen', ()))
         as_path = lambda q: (q,) if isinstance(q, int) else tuple(q)      # done entries of older checkpoints: ints j
+        TRACE = open(os.environ['COMB_TEST_TRACE'], 'a') if os.environ.get('COMB_TEST_TRACE') else None
         nsave = [0]
+        def preceding(path):
+            # when the branch of `path` is complete, so is every branch before it in the depth-first order: along the
+            # path (j1, .., jk), the siblings prefix + (s,) with s < j_t (s from the first index allowed after prefix);
+            # recording only `path` (2026-11-27 .. 11-29) made a resume re-walk those (re-testing, never skipping)
+            out = [path]
+            for t in range(len(path)):
+                prefix = path[:t]
+                out += [prefix + (s,) for s in range(prefix[-1] + 1 if prefix else 0, path[t])]
+            return out
         def save_branch(levname, path):
-            # a completed path replaces the done paths below it; tests since the enumeration began: the callbacks and the
-            # direct re-checks of hits (test() in cb)
-            st['done'] = [(l, q) for l, q in st['done'] if not (l == levname and as_path(q)[:len(path)] == path)]
-            st['done'].append((levname, path)); st['tested'] = tested[0] - base0; st['best'] = list(best); st['named'] = dict(named)
+            # a completed path and the branches before it replace the done paths below them; tests since the enumeration
+            # began: the callbacks and the direct re-checks of hits (test() in cb)
+            mine = {as_path(q) for l, q in st['done'] if l == levname} | set(preceding(path))
+            mine = {q for q in mine if not any(q[:k] in mine for k in range(1, len(q)))}
+            st['done'] = [(l, q) for l, q in st['done'] if l != levname] + [(levname, q) for q in sorted(mine)]
+            st['tested'] = tested[0] - base0; st['best'] = list(best); st['named'] = dict(named)
             st['nhits'] = {k[3]: list(v) for k, v in NHITS.items() if k[:3] == lid}
             st['seen'] = [k for k in SEEN if k[:3] == lid]
             os.makedirs(os.path.dirname(ck), exist_ok=True)
@@ -226,6 +238,8 @@ def search(fam, rng):
         for lev in ('full', 1):
             def cb(S, dims, lev=lev):
                 tested[0] += 1
+                if TRACE:
+                    print('trace', lev, sorted(map(repr, S)), file=TRACE, flush=True)   # test hook: subsets visited
                 drop = dims[-1] - dims[-2]
                 if drop > best[0]:
                     best[:] = [drop, list(S), dims]

@@ -266,7 +266,7 @@ target 31 at 123.  Progress at the restart: mid7 30 of 42, mid2_all 11 of 51, 55
 four jobs resumed from their checkpoints (dir1 mid_all target 20 at 16159 subsets, 555 mid_all target 18 (16 members) at
 1025, mid2_all target 13 at 1024, mid7 target 32 at 129).  Progress: mid7 31 of 42, mid2_all 12 of 51, 555 mid_all 17 of
 22, dir1 mid_all 19 of 22.
-2026-11-29 05:30 UTC: BUG in the finer resume points of 11-27 (fixed): a save at a deeper path recorded only that path,
+2026-11-29 05:20 UTC: BUG in the finer resume points of 11-27 (fixed): a save at a deeper path recorded only that path,
 not the branches before it in the depth-first order, which are complete too; with saves every 10 min the recorded paths
 are sparse, so a resume re-walked almost everything since the last complete top-level branch.  Nothing was ever skipped
 (only re-tested), so every result stands, but the work was redone and the `tested=` counts of the targets resumed at the
@@ -281,9 +281,9 @@ subset visited exactly once over random save/abort sequences, 1..10 members) and
 --exhaust 14`: sparse saves (every 0.5 ms, killed after every 5 saves; 3 runs, ~239 launches each, and one with a
 subset trace (`COMB_TEST_TRACE`, test hook)), every 2 ms (after every 11 saves) and every completion (after every 37)
 give the famB lines of `--no-ckpt`.  (One run first differed on 411|411 because a stale checkpoint of an aborted run of
-the old code was left in the test cache.)  The four jobs were stopped at 05:27; their checkpoints were completed the
+the old code was left in the test cache.)  The four jobs were stopped at about 05:18; their checkpoints were completed the
 same way (each recorded path implies its preceding branches; dir1 t20 then covered 16613 subsets, 555 t18 19392 of 20391
-"tested") and they resumed on the fixed code at 05:28.
+"tested") and they resumed on the fixed code at about 05:19.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

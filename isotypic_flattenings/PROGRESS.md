@@ -646,3 +646,6 @@ C^3 check (rank 4 vs 5, d=5): pencil finds special point t=2/3 on ((3,2),(3,1,1)
 
 ### 2026-11-29 03:34 UTC check-in
 - 7 KWEDGE processes running (checkpointing), no separators. KWEDGE d=8 458/549 keys (423 of 514 computed), ckpt 63 ranks in 3 files, sep=0, mem 2/15 GB, load 7.01 7.01 7.00, up 2 hours, 9 minutes. Two components finished since the 01:26 relaunch (01:41, 03:31).
+
+### 2026-11-29 06:32 UTC check-in
+- 7 KWEDGE processes running (checkpointing), no separators. KWEDGE d=8 459/549 keys (424 of 514 computed), ckpt 88 ranks in 5 files, sep=0, mem 6/15 GB, load 7.07 7.06 7.00, up 5 hours, 7 minutes.

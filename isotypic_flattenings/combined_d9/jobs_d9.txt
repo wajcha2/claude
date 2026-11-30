@@ -92,3 +92,9 @@ d9_455_dir0_B_p5_mid_all @1.5 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14
 # d9_455_dir0_B_p5_mid7 (real RSS up to 9.9 GB), so a small filler keeps the 4th core busy: every subset for the 51
 # lam_1 >= 4 dir-0 targets of size 3000..4000 of d9_455_dir0_B_p5_mid2 (8..14 members, so all are exhaustive).
 d9_455_dir0_B_p5_mid2_all @2 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 3000 --bmax 4000
+
+# (2026-11-30 23:26) d9_455_dir0_B_p5_mid7 done; the @9/@10 jobs still cannot start next to the three every-subset jobs, so a
+# small filler for the 4th core continues the dir-0 every-subset coverage (every lam_1 >= 4 dir-0 target of size <= 4000 is
+# done or nearly done): every subset for the 30 lam_1 >= 4 dir-0 targets of size 4000..5000 of d9_455_dir0_B_p5_mid3 (9..14
+# members, so all are exhaustive).  @2 so that it may start past the blocked @10 job.
+d9_455_dir0_B_p5_mid3_all @2 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 4000 --bmax 5000

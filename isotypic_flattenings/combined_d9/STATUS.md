@@ -181,7 +181,8 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 * Running (2026-11-30 23:25 UTC), all every-subset jobs (sources lam_1 >= 4): d9_455_dir0_B_p5_mid2_all (dir 0, size
   3000..4000; 46 of 51), d9_555_B_p5_mid_all (5x5x5, size 2000..3000; 17 of 22, target 18 has 16 members: 2 x 65535
   subsets) and d9_455_dir1_B_p5_mid_all (dir 1, size 2000..3000; 21 of 22, the last target has 15 members: 2 x 32767).
-  The last two were paused 11-30 16:20..23:24 so that d9_455_dir0_B_p5_mid7 could finish.  (4 CPUs; memory is the limit.)
+  The last two were paused 11-30 16:20..23:24 so that d9_455_dir0_B_p5_mid7 could finish.  Since 23:26 also
+  d9_455_dir0_B_p5_mid3_all (dir 0, size 4000..5000, every subset; 30 targets).  (4 CPUs; memory is the limit.)
 * Queued: d9_555_B_p5_mid3 (5x5x5, sources lam_1 >= 4, size 4000..5000; 6 done; OOM-killed at 7.8 GB on 2026-11-23, now
   @10 GB) and d9_455_dir1_B_p5_mid3 (dir 1, same band, @9 GB), then d9_555_B_big and d9_455_dir1_B_big, each alone
   (sources lam_1 >= 7, size 6000..25000, ~12 GB each).

@@ -28,7 +28,7 @@
 | d9_455_dir1_A1 | 3 | 3 | 0 | 0 | yes | 61162 |
 | d9_455_dir0_B_p3_big | 44 | 19 | 0 | 0 | yes | 300814 |
 | d9_455_dir0_B_p5 | 149 | 60 | 361 | 0 | yes | 7007 |
-| d9_455_dir0_B_p5_mid7 | 41 | 0 | 0 | 0 | no | 555299 |
+| d9_455_dir0_B_p5_mid7 | 42 | 0 | 77 | 0 | yes | 574095 |
 | d9_555_B_p5_mid_all | 17 | 17 | 0 | 0 | no | 138635 |
 | d9_455_dir1_B_p5_mid_all | 21 | 15 | 0 | 0 | no | 220479 |
 | d9_555_B_p5_mid3 | 6 | 1 | 0 | 0 | no | 70374 |
@@ -39,9 +39,9 @@
 | d9_555_B_p5_all | 53 | 53 | 461 | 0 | yes | 16754 |
 | d9_455_dir1_B_p5_all | 61 | 59 | 342 | 0 | yes | 113063 |
 | d9_455_dir0_B_p5_mid_all | 44 | 37 | 317 | 0 | yes | 169076 |
-| d9_455_dir0_B_p5_mid2_all | 46 | 34 | 0 | 0 | no | 276350 |
+| d9_455_dir0_B_p5_mid2_all | 47 | 35 | 0 | 0 | no | 282493 |
 
-family B, aux 1, not saturated at the lower rank: 1046 lattices (gap = size bound - lower-rank value; values lower/higher rank)
+family B, aux 1, not saturated at the lower rank: 1047 lattices (gap = size bound - lower-rank value; values lower/higher rank)
   d9_455_dir0_B_p5_mid7 famB mn=441|4311 bound 14124 gap 11244 max 2880/2880
   d9_455_dir0_B_p5_mid7 famB mn=4311|441 bound 14124 gap 11244 max 2880/2880
   d9_455_dir0_B_p5_mid7 famB mn=4221|3222 bound 14124 gap 11244 max 2880/2880
@@ -52,6 +52,7 @@ family B, aux 1, not saturated at the lower rank: 1046 lattices (gap = size boun
   d9_455_dir0_B_p5_mid7 famB mn=531|441 bound 13568 gap 10688 max 2880/2880
   d9_455_dir0_B_p5_mid7 famB mn=441|531 bound 13568 gap 10688 max 2880/2880
   d9_455_dir0_B_p5_mid7 famB mn=621|432 bound 14144 gap 10544 max 3600/3600
+  d9_455_dir0_B_p5_mid7 famB mn=432|621 bound 14144 gap 10544 max 3600/3600
   d9_455_dir0_B_p5_mid7 famB mn=3321|33111 bound 14000 gap 10400 max 3600/3600
   d9_455_dir0_B_p5_mid7 famB mn=33111|3321 bound 14000 gap 10400 max 3600/3600
   d9_455_dir0_B_p5_mid7 famB mn=621|4221 bound 13476 gap 10236 max 3240/3240
@@ -66,4 +67,3 @@ family B, aux 1, not saturated at the lower rank: 1046 lattices (gap = size boun
   d9_455_dir0_B_p5_mid7 famB mn=3321|3222 bound 12308 gap 9788 max 2520/2520
   d9_455_dir0_B_p5_mid7 famB mn=3222|3321 bound 12308 gap 9788 max 2520/2520
   d9_455_dir0_B_p5_mid7 famB mn=522|3321 bound 12260 gap 9380 max 2880/2880
-  d9_455_dir0_B_p5_mid7 famB mn=432|33111 bound 12260 gap 9380 max 2880/2880

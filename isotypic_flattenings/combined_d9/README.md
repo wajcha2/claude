@@ -292,6 +292,9 @@ d9_555_B_p5_mid_all and d9_455_dir1_B_p5_mid_all next to it with @3.5 (so they c
 the @9/@10 jobs when it is done); both were paused by SIGTERM a few seconds after a checkpoint save (dir1 16:20:58, 555
 16:22:23; nothing lost), and mid7 restarted at 16:22 next to d9_455_dir0_B_p5_mid2_all (~1 GB) only, resuming target 41 at
 224 subsets.  Its last two targets take ~6 h each.
+2026-11-30 23:23 UTC: d9_455_dir0_B_p5_mid7 finished (42 targets, no separation; STATUS.md).  At 23:24 the runner restarted
+d9_555_B_p5_mid_all and d9_455_dir1_B_p5_mid_all (part9 each) from their checkpoints as planned: 555 target 18 at 88817
+"tested" (16 of 32 top-level branches), dir1 target 22 at 15775, exactly where they were paused.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

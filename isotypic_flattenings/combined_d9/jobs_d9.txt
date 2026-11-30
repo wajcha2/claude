@@ -54,7 +54,13 @@ d9_455_dir0_B_p5 @1.5 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --maxsu
 # (2026-11-08 18:30) the last 3 lattices of d9_455_dir1_B_big need > 9.9 GB (OOM-killed at 9.9 GB on lattice 76; learned hint 12.1 GB):
 # it runs last, alone, so the other jobs are not held behind it
 # 2026-11-20: next lam_1 >= 4 bands (all subsets of <= 3 members at levels 1 and g)
-d9_455_dir0_B_p5_mid7 @4 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --maxsub 3 --sources pattern:5 --bmin 11000 --bmax 15000
+# (2026-11-30 16:20) d9_455_dir0_B_p5_mid7 was OOM-killed at 16:12 (8.5 GB, still growing, while the three every-subset
+# jobs held 5.2 GB; learned hint 9.54 from a 30-s sample, below its earlier real peak 9.9 GB): hint @11, and the two larger
+# every-subset jobs are paused (SIGTERM after a checkpoint save) and moved here with @3.5, so mid7 runs next to
+# d9_455_dir0_B_p5_mid2_all only (11 + 2 <= 13.5) and they resume from their checkpoints, before the @9/@10 jobs, when it is done.
+d9_455_dir0_B_p5_mid7 @11 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --maxsub 3 --sources pattern:5 --bmin 11000 --bmax 15000
+d9_555_B_p5_mid_all @3.5 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 2000 --bmax 3000
+d9_455_dir1_B_p5_mid_all @3.5 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 2000 --bmax 3000
 d9_555_B_p5_mid3 @10 | 5 9 9,10 --fam B --aux 1 --exhaust 14 --maxsub 3 --sources pattern:5 --bmin 4000 --bmax 5000
 d9_455_dir1_B_p5_mid3 @9 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 14 --maxsub 3 --sources pattern:5 --bmin 4000 --bmax 5000
 d9_555_B_big @5 | 5 9 9,10 --fam B --aux 1 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 25000
@@ -78,10 +84,10 @@ d9_455_dir1_B_p5_all @1.5 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --s
 d9_455_dir0_B_p5_mid_all @1.5 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 2000 --bmax 3000
 # (2026-11-23 15:10) a free core and ~7 GB free while the @9/@10 jobs wait: every subset for the 22 lam_1 >= 4 5x5x5 targets
 # of size 2000..3000 of d9_555_B_p5_mid (16 sources: --exhaust 16).
-d9_555_B_p5_mid_all @2 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 2000 --bmax 3000
+# (2026-11-30 16:20) moved up, next to d9_455_dir0_B_p5_mid7: d9_555_B_p5_mid_all @2 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 2000 --bmax 3000
 # (2026-11-23 17:45) d9_455_dir1_B_p5_all done (no separation): the same every-subset test for the 22 lam_1 >= 4 dir-1 targets
 # of size 2000..3000 of d9_455_dir1_B_p5_mid (16 sources: --exhaust 16).
-d9_455_dir1_B_p5_mid_all @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 2000 --bmax 3000
+# (2026-11-30 16:20) moved up, next to d9_455_dir0_B_p5_mid7: d9_455_dir1_B_p5_mid_all @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 2000 --bmax 3000
 # (2026-11-26 23:05) d9_455_dir0_B_p5_mid_all is at 42 of 44; the waiting jobs (@9..@12) cannot start next to
 # d9_455_dir0_B_p5_mid7 (real RSS up to 9.9 GB), so a small filler keeps the 4th core busy: every subset for the 51
 # lam_1 >= 4 dir-0 targets of size 3000..4000 of d9_455_dir0_B_p5_mid2 (8..14 members, so all are exhaustive).

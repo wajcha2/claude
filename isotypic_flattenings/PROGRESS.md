@@ -664,3 +664,6 @@ C^3 check (rank 4 vs 5, d=5): pencil finds special point t=2/3 on ((3,2),(3,1,1)
 
 ### 2026-11-29 21:33 UTC check-in
 - 7 KWEDGE processes running (checkpointing), no separators. KWEDGE d=8 466/549 keys (431 of 514 computed), ckpt 145 ranks in 7 files, sep=0, mem 6/15 GB, load 7.08 7.04 7.00, up 20 hours, 8 minutes. Throughput 2026-11-29 (21:38 Nov 28 relaunch to 21:3x): 13 components (one 01:24 replacement relaunched within 2 minutes; one session-only restart at 14:2x). Longest single rank so far: 4-3-1_4-3-1_4-2-1-1 (g=7) rank 13, about 8.9 h (11:03 to 19:58).
+
+### 2026-11-30 00:31 UTC check-in
+- 7 KWEDGE processes running (checkpointing), no separators. KWEDGE d=8 466/549 keys (431 of 514 computed), ckpt 187 ranks in 7 files, sep=0, mem 5/15 GB, load 7.01 7.03 7.00, up 23 hours, 6 minutes.

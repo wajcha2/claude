@@ -284,6 +284,14 @@ give the famB lines of `--no-ckpt`.  (One run first differed on 411|411 because 
 the old code was left in the test cache.)  The four jobs were stopped at about 05:18; their checkpoints were completed the
 same way (each recorded path implies its preceding branches; dir1 t20 then covered 16613 subsets, 555 t18 19392 of 20391
 "tested") and they resumed on the fixed code at about 05:19.
+2026-11-30 16:12 UTC: d9_455_dir0_B_p5_mid7 (40 of 42 done, target 41 at ~220 of ~965 subsets) was OOM-killed: its RSS
+rose from 6.5 to 8.5 GB in 3 minutes while the three every-subset jobs held 5.2 GB (cgroup 13.9 GB).  The runner learned
+hint 9.54 GB (1.25 x its 30-s sampled peak 7.6 GB), below its earlier real peak of 9.9 GB, and kept it waiting (6.3 + 9.5 >
+13.5).  Rather than leave it (and a core) waiting ~35 h for the every-subset jobs, `jobs_d9.txt` now gives it @11 and moves
+d9_555_B_p5_mid_all and d9_455_dir1_B_p5_mid_all next to it with @3.5 (so they cannot start beside it, but resume before
+the @9/@10 jobs when it is done); both were paused by SIGTERM a few seconds after a checkpoint save (dir1 16:20:58, 555
+16:22:23; nothing lost), and mid7 restarted at 16:22 next to d9_455_dir0_B_p5_mid2_all (~1 GB) only, resuming target 41 at
+224 subsets.  Its last two targets take ~6 h each.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

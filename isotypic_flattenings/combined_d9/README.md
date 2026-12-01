@@ -305,6 +305,10 @@ four jobs resumed from their checkpoints (mid2_all target 49 at 281 subsets, mid
 STATUS.md): every subset of every lam_1 >= 4 dir-0 target of size <= 4000 is now tested.  Its core took the next band at
 03:50: d9_455_dir0_B_p5_mid4_all (@2; every subset for the 24 lam_1 >= 4 dir-0 targets of size 5000..6000, 11..14
 members; cache_gc.py PROTECT band 5000..6000).  cache_gc now frees ~6 GB of finished targets (the 3000..4000 band).
+2026-12-01 11:43 UTC: d9_555_B_p5_mid_all finished (22 targets of size 2000..3000, every subset, no separation; STATUS.md):
+every subset of every lam_1 >= 4 5x5x5 target of size <= 3000 is now tested.  Its core took the next 5x5x5 band at 11:44:
+d9_555_B_p5_mid2_all (@2; every subset for the 14 lam_1 >= 4 targets of size 3000..4000, 5..16 members; cache_gc.py
+PROTECT band 3000..4000; ~1 week, the two 16-member targets ~1.5 days each).
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

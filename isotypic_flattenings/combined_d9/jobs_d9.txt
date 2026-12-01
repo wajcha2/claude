@@ -101,3 +101,7 @@ d9_455_dir0_B_p5_mid3_all @2 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 
 # (2026-12-01 03:50) d9_455_dir0_B_p5_mid2_all done (no separation): the next dir-0 every-subset band for the freed core, the
 # 24 lam_1 >= 4 dir-0 targets of size 5000..6000 of d9_455_dir0_B_p5_mid4 (11..14 members, so all are exhaustive).
 d9_455_dir0_B_p5_mid4_all @2 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 5000 --bmax 6000
+# (2026-12-01 11:45) d9_555_B_p5_mid_all done (no separation): its core takes the next 5x5x5 every-subset band, the 14
+# lam_1 >= 4 targets of size 3000..4000 of d9_555_B_p5_mid2 (5..16 members; the two 16-member ones take ~1.5 days each).
+# @2 so that it may start past the blocked @10 job (real RSS of the 2000..3000 band was ~2.3 GB).
+d9_555_B_p5_mid2_all @2 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000

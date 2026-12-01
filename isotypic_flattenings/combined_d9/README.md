@@ -298,6 +298,9 @@ d9_555_B_p5_mid_all and d9_455_dir1_B_p5_mid_all (part9 each) from their checkpo
 cannot start next to the three every-subset jobs (real RSS ~5.3 GB + ~9-10 GB > 14.3), so a filler for the 4th core,
 started 23:26: d9_455_dir0_B_p5_mid3_all (@2), every subset for the 30 lam_1 >= 4 dir-0 targets of size 4000..5000 (9..14
 members), with a cache_gc.py PROTECT band 4000..5000.
+2026-12-01 02:02 UTC: container restart (files kept, last mem.log line 02:00:48); runner and memlog restarted at 02:02, all
+four jobs resumed from their checkpoints (mid2_all target 49 at 281 subsets, mid3_all target 3 at 1440, 555 mid_all target
+18 at 98261 "tested", dir1 mid_all target 22 at 19161).
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

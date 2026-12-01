@@ -105,3 +105,7 @@ d9_455_dir0_B_p5_mid4_all @2 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 
 # lam_1 >= 4 targets of size 3000..4000 of d9_555_B_p5_mid2 (5..16 members; the two 16-member ones take ~1.5 days each).
 # @2 so that it may start past the blocked @10 job (real RSS of the 2000..3000 band was ~2.3 GB).
 d9_555_B_p5_mid2_all @2 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000
+# (2026-12-01 20:13) queued ahead of d9_455_dir1_B_p5_mid_all's end (~21:00) so that its core passes straight on: every subset
+# for the 11 lam_1 >= 4 dir-1 targets of size 3000..4000 of d9_455_dir1_B_p5_mid2 (members 5, 5, 9, 10, 13, 14, 15, 16, 16,
+# 16, 16; the four 16-member targets take ~1.5-2 days each).  @2 so that it may start past the blocked @9/@10 jobs.
+d9_455_dir1_B_p5_mid2_all @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000

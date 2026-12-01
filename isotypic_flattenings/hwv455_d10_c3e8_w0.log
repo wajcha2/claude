@@ -2353,3 +2353,25 @@ lam=((4, 2, 2, 2), (5, 3, 1, 1), (4, 3, 2, 1)) g=36 dims=(10, 1701, 1024)  H1:10
 # resuming ((4, 3, 3), (6, 3, 1), (4, 4, 2)) direction 1 at rank 1 after filling 2 (checkpoint file)
 # blocks: Z-first (2367 x 1) of 4733 x 4733, 8.07e+12 flops, largest intermediate 2.96e+07
 # blocks: Z-first (2367 x 1) of 4733 x 4733, 6.77e+12 flops, largest intermediate 2.96e+07
+# blocks: Z-first (2367 x 1) of 4733 x 4733, 1.97e+12 flops, largest intermediate 1.73e+06
+#partial ((4, 3, 3), (6, 3, 1), (4, 4, 2)) next=2 res={(0, 'gen'): (70, 70), (0, 'Hstack'): (70, 70), (1, 'gen'): (4725, 4725), (1, 'Hstack'): (4725, 4725)} spans=[6, 6] secs=8781.6 state={'bit_generator': 'PCG64', 'state': {'state': 186334451546778157176531228991380306502, 'inc': 274097771932310403896090725491202400935}, 'has_uint32': 0, 'uinteger': 2473925216}
+# blocks: Z-first (1184 x 148) of 1184 x 1184, 2.05e+10 flops, largest intermediate 1.75e+07
+# blocks: Z-first (1184 x 19) of 1184 x 1184, 4.31e+10 flops, largest intermediate 2.25e+07
+# blocks: Z-first (1184 x 19) of 1184 x 1184, 2.73e+10 flops, largest intermediate 1.80e+07
+# blocks: Z-first (1184 x 19) of 1184 x 1184, 3.38e+10 flops, largest intermediate 2.25e+07
+# blocks: Z-first (1184 x 19) of 1184 x 1184, 4.42e+10 flops, largest intermediate 2.25e+07
+# blocks: Z-first (1184 x 19) of 1184 x 1184, 3.56e+10 flops, largest intermediate 2.25e+07
+# blocks: Z-first (1184 x 148) of 1184 x 1184, 2.62e+10 flops, largest intermediate 1.75e+07
+# blocks: Z-first (1184 x 19) of 1184 x 1184, 5.11e+10 flops, largest intermediate 2.25e+07
+# blocks: Z-first (1184 x 19) of 1184 x 1184, 3.17e+10 flops, largest intermediate 2.25e+07
+# blocks: Z-first (1184 x 19) of 1184 x 1184, 3.46e+10 flops, largest intermediate 2.25e+07
+# blocks: Z-first (1184 x 19) of 1184 x 1184, 5.13e+10 flops, largest intermediate 2.25e+07
+# blocks: Z-first (1184 x 19) of 1184 x 1184, 3.73e+10 flops, largest intermediate 2.25e+07
+lam=((4, 3, 3), (6, 3, 1), (4, 4, 2)) g=6 dims=(70, 4725, 1176)  H1:70/70 g1:70/70 H2:4725/4725 g2:4725/4725 H3:1176/1176 g3:1176/1176  span=6,6,6 cost=1.43e+08 (9035.6s)
+# blocks: Z-first (278 x 139) of 278 x 278, 8.05e+08 flops, largest intermediate 9.89e+06
+# blocks: Z-first (278 x 139) of 278 x 278, 6.14e+08 flops, largest intermediate 2.23e+07
+# blocks: Z-first (278 x 139) of 278 x 278, 1.15e+09 flops, largest intermediate 9.89e+06
+#partial ((6, 2, 2), (7, 2, 1), (5, 2, 2, 1)) next=1 res={(0, 'gen'): (270, 270), (0, 'Hstack'): (270, 270)} spans=[7] secs=10.6 state={'bit_generator': 'PCG64', 'state': {'state': 129375931569272007230195122415199582828, 'inc': 194836738342519719906948784015261334077}, 'has_uint32': 0, 'uinteger': 2264457229}
+# blocks: Y-first (5 x 4408) of 4408 x 4408, 2.30e+11 flops, largest intermediate 1.76e+07
+# blocks: Y-first (1 x 4408) of 4408 x 4408, 1.00e+12 flops, largest intermediate 1.13e+07
+# blocks: Z-first (4408 x 2) of 4408 x 4408, 3.36e+12 flops, largest intermediate 1.10e+07

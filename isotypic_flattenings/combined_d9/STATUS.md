@@ -103,6 +103,13 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
   11-25 00:59 .. 11-26 16:04 container outage).  With d9_455_dir0_B_p5_all: every subset for all lam_1 >= 4 dir-0 targets of
   size <= 3000.
 
+* **d9_455_dir0_B_p5_mid2_all** (4x5x5, source the C^4 factor, rank 8 vs 9; sources lam_1 >= 4 (14); family B, aux 1): the 51
+  targets of compressed size 3000..4000 of d9_455_dir0_B_p5_mid2 (sizes 3020..3984; 8 to 14 members), with EVERY subset of the
+  members at the levels 1 and g (`--exhaust 14`, no `--maxsub`), 273995 subsets ("tested"; targets 12 and 13 include a few
+  hundred re-walked at the 11-28 restarts, README 2026-11-29 05:20): **no separation** (largest drop 0).  2026-12-01 03:47 UTC
+  (started 2026-11-26 23:05; 7 parts).  With d9_455_dir0_B_p5_all and _mid_all: every subset for all lam_1 >= 4 dir-0 targets
+  of size <= 4000.
+
 * **d9_455_dir1_A1** (family A of a C^5 source, all three sources (7,1,1), (8,1), (7,2)) (4x5x5, source a C^5 factor, rank 8 vs 9; family A aux 1, one pass without a flattening
   cache): 55 members (159 of 214 left out as saturated per the dir-1 B logs; 3 more saturated), all named groups, 1326 pairs,
   1000 triples, 100 random subsets and every all-but-one sum at levels 1 and g, 2616 subsets: **no separation** (largest drop 0;
@@ -178,11 +185,11 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-11-30 23:25 UTC), all every-subset jobs (sources lam_1 >= 4): d9_455_dir0_B_p5_mid2_all (dir 0, size
-  3000..4000; 46 of 51), d9_555_B_p5_mid_all (5x5x5, size 2000..3000; 17 of 22, target 18 has 16 members: 2 x 65535
-  subsets) and d9_455_dir1_B_p5_mid_all (dir 1, size 2000..3000; 21 of 22, the last target has 15 members: 2 x 32767).
-  The last two were paused 11-30 16:20..23:24 so that d9_455_dir0_B_p5_mid7 could finish.  Since 23:26 also
-  d9_455_dir0_B_p5_mid3_all (dir 0, size 4000..5000, every subset; 30 targets).  (4 CPUs; memory is the limit.)
+* Running (2026-12-01 03:50 UTC), all every-subset jobs (sources lam_1 >= 4): d9_555_B_p5_mid_all (5x5x5, size
+  2000..3000; 17 of 22, target 18 has 16 members: 2 x 65535 subsets), d9_455_dir1_B_p5_mid_all (dir 1, size 2000..3000;
+  21 of 22, the last target has 15 members: 2 x 32767; both paused 11-30 16:20..23:24 so that d9_455_dir0_B_p5_mid7 could
+  finish), d9_455_dir0_B_p5_mid3_all (dir 0, size 4000..5000; 30 targets, since 11-30 23:26) and d9_455_dir0_B_p5_mid4_all
+  (dir 0, size 5000..6000; 24 targets, since 12-01 03:50).  (4 CPUs; memory is the limit.)
 * Queued: d9_555_B_p5_mid3 (5x5x5, sources lam_1 >= 4, size 4000..5000; 6 done; OOM-killed at 7.8 GB on 2026-11-23, now
   @10 GB) and d9_455_dir1_B_p5_mid3 (dir 1, same band, @9 GB), then d9_555_B_big and d9_455_dir1_B_big, each alone
   (sources lam_1 >= 7, size 6000..25000, ~12 GB each).

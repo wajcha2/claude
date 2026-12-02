@@ -323,6 +323,11 @@ maxsub-3 band on new targets ahead of the every-subset fillers, and it needs the
 2026-12-02 ~13:20 UTC: d9_555_B_p5_mid3 target 7 (32211|42111, 16 members, size 4733) done this time: 1077 subsets of at
 most 3 members (and the named sums), no separation (RSS up to ~5.6 GB in the 30-min samples, 11 h with the 2.3 GB build
 checkpoint from 02:38).  7 of 16; target 8 is building.
+2026-12-02 ~23:45 UTC: container restart (files kept, last mem.log line 23:45:07); runner and memlog restarted at 23:45.
+The runner again took the queue in order and resumed the same two jobs: d9_555_B_p5_mid3 (10 of 16 done, target 11 of
+size 4908 from the dims checkpoint of 23:42) and d9_455_dir0_B_p5_mid3_all (12 of 30 done; target 12 51111|6111, 14
+members, size 4444, finished ~20:15 with 32785 tested, no separation; target 13 resumed at 4747 subsets from the
+checkpoint of 23:36).  The other six jobs still wait behind them.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

@@ -3208,3 +3208,21 @@ lam=((5, 2, 2, 1), (5, 3, 2), (4, 4, 2)) g=18 dims=(70, 2700, 1176)  H1:70/70 g1
 # blocks: Z-first (4408 x 5) of 4408 x 4408, 5.43e+11 flops, largest intermediate 2.76e+07
 # blocks: Z-first (4408 x 18) of 4408 x 4408, 1.09e+11 flops, largest intermediate 1.98e+07
 # blocks: Z-first (4408 x 5) of 4408 x 4408, 5.42e+11 flops, largest intermediate 2.76e+07
+#partial ((8, 2), (7, 2, 1), (7, 2, 1)) next=2 res={(0, 'gen'): (770, 770), (0, 'Hstack'): (770, 770), (1, 'gen'): (4400, 4400), (1, 'Hstack'): (4400, 4400)} spans=[4, 4] secs=1577.8 state={'bit_generator': 'PCG64', 'state': {'state': 13171099642004688450738435181280250746, 'inc': 191430376195696937880294353697443522689}, 'has_uint32': 0, 'uinteger': 476051881}
+# blocks: Z-first (4408 x 138) of 4408 x 4408, 2.32e+10 flops, largest intermediate 3.04e+07
+# blocks: Z-first (4408 x 276) of 4408 x 4408, 1.10e+10 flops, largest intermediate 3.04e+07
+# blocks: Z-first (4408 x 18) of 4408 x 4408, 4.35e+10 flops, largest intermediate 3.17e+07
+# blocks: Z-first (4408 x 5) of 4408 x 4408, 5.44e+11 flops, largest intermediate 2.76e+07
+# blocks: Z-first (4408 x 138) of 4408 x 4408, 2.34e+10 flops, largest intermediate 3.04e+07
+# blocks: Z-first (4408 x 276) of 4408 x 4408, 1.11e+10 flops, largest intermediate 3.04e+07
+# blocks: Z-first (4408 x 5) of 4408 x 4408, 5.42e+11 flops, largest intermediate 2.76e+07
+# blocks: Z-first (4408 x 5) of 4408 x 4408, 5.45e+11 flops, largest intermediate 2.76e+07
+lam=((8, 2), (7, 2, 1), (7, 2, 1)) g=4 dims=(770, 4400, 4400)  H1:770/770 g1:770/770 H2:4400/4400 g2:4400/4400 H3:4400/4400 g3:4400/4400  span=4,4,4 cost=1.58e+08 (3080.6s)
+#partial ((5, 2, 2, 1), (7, 3), (6, 3, 1)) next=1 res={(0, 'gen'): (70, 70), (0, 'Hstack'): (70, 70)} spans=[4] secs=0.7 state={'bit_generator': 'PCG64', 'state': {'state': 31031003960649634938102201806316398571, 'inc': 286699005545578761584421393047925658673}, 'has_uint32': 1, 'uinteger': 310903252}
+# blocks: Z-first (4133 x 5) of 4133 x 4133, 2.31e+11 flops, largest intermediate 8.27e+06
+# blocks: Y-first (5 x 4133) of 4133 x 4133, 4.74e+11 flops, largest intermediate 1.65e+07
+# blocks: Z-first (4133 x 5) of 4133 x 4133, 4.04e+11 flops, largest intermediate 2.07e+07
+# blocks: Z-first (4133 x 33) of 4133 x 4133, 9.86e+10 flops, largest intermediate 2.73e+07
+# blocks: Z-first (4133 x 17) of 4133 x 4133, 1.95e+11 flops, largest intermediate 3.16e+07
+# blocks: Y-first (9 x 4133) of 4133 x 4133, 5.48e+11 flops, largest intermediate 3.35e+07
+# blocks: Z-first (4133 x 5) of 4133 x 4133, 6.01e+11 flops, largest intermediate 2.32e+07

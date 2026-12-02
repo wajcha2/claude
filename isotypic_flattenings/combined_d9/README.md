@@ -313,6 +313,13 @@ PROTECT band 3000..4000; ~1 week, the two 16-member targets ~1.5 days each).
 STATUS.md): every subset of every lam_1 >= 4 target of size <= 3000 is now tested in all three settings.  Its core went at
 21:10 to d9_455_dir1_B_p5_mid2_all (queued at 20:13; @2; every subset for the 11 lam_1 >= 4 dir-1 targets of size
 3000..4000, members 5, 5, 9, 10, 13, 14, 15, 16, 16, 16, 16; cache_gc.py PROTECT band 3000..4000; ~1-2 weeks).
+2026-12-02 02:10 UTC: container restart (files kept, last mem.log line 02:09:37); runner and memlog restarted.  With nothing
+running, the runner takes the queue in order, so the first job to start was d9_555_B_p5_mid3 (@10; maxsub 3, 5x5x5
+lam_1 >= 4 targets of size 4000..5000, new targets; 6 of 16 done, resuming at its 16-member target 7, which OOM-killed it
+at 7.8 GB on 11-23 next to other jobs), then d9_455_dir0_B_p5_mid3_all (@2, resumed target 11 at 3504 subsets).  The other
+three every-subset fillers (d9_455_dir0_B_p5_mid4_all, d9_555_B_p5_mid2_all, d9_455_dir1_B_p5_mid2_all) now wait behind
+it (10 + 2 + 2 > 13.5) and resume from their checkpoints later.  Left this way on purpose: the queue order puts the
+maxsub-3 band on new targets ahead of the every-subset fillers, and it needs the memory now free (~11 GB) for target 7.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

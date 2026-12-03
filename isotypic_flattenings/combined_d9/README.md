@@ -332,6 +332,12 @@ checkpoint of 23:36).  The other six jobs still wait behind them.
 tested, no separation; 11 of 16); target 12 was building flattenings.  Container restart again (files kept, last mem.log
 line 00:38:46); runner and memlog restarted at 00:39, both jobs resumed (d9_555_B_p5_mid3 part4 at 11 done,
 d9_455_dir0_B_p5_mid3_all part5 at 12 done, target 13 from its enum checkpoint of 00:36).
+2026-12-03 18:55 UTC: d9_555_B_p5_mid3 finished (16 targets of size 4000..5000, subsets of at most 3 members, 7513
+tested, no separation; STATUS.md; targets 12..16 51111|3222, 441|22221, 3222|51111, 3222|3222 (16 members, 1075 tested,
+~17:30-18:00) and 22221|441).  At 18:56 the runner started the next jobs in queue order: d9_455_dir1_B_p5_mid3 (@9; maxsub 3,
+the 11 dir-1 lam_1 >= 4 targets of size 4000..5000, part1) and d9_455_dir0_B_p5_mid4_all (@2; resumed at 4 of 24 from its
+enum checkpoint of 12-02 02:08, part2), next to d9_455_dir0_B_p5_mid3_all (13 of 30).  d9_555_B_big and d9_455_dir1_B_big
+(alone) and the fillers d9_555_B_p5_mid2_all and d9_455_dir1_B_p5_mid2_all still wait.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

@@ -159,6 +159,16 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
   and g, 9680 subsets: **no separation** (largest drop 0).  2026-11-20 05:52 UTC (4 parts).  With p5 and p5_mid every 5x5x5
   lam_1 >= 4 target of compressed size up to 4000 is covered.
 
+* **d9_555_B_p5_mid3** (5x5x5, rank 9 vs 10; sources lam_1 >= 4 (16); family B, aux 1): the 16 targets of compressed size
+  4000..5000 (sizes 4113..4908; members per target after dropping saturated ones from 4 to 16: 72|3222, 3222|72, 711|333,
+  333|711 with 5, 72|333, 333|72 with 4, 5211|22221, 22221|5211 with 11, 441|22221, 22221|441 with 10, 51111|3222,
+  3222|51111 with 12, and 42111|32211, 32211|42111, 51111|51111, 3222|3222 with 16), every subset of at most 3 members at the
+  levels 1 and g, 7513 subsets ("tested"): **no separation** (largest drop 0).  2026-12-03 18:55 UTC (started 2026-11-23;
+  4 parts: OOM-killed on 11-23 14:48 at 7.8 GB while building its target 7 next to other jobs, then paused behind the
+  every-subset fillers until the container restart of 12-02 02:10, resumed after the restarts of 12-02 ~23:45 and 12-03
+  ~00:39).  With p5, p5_mid and p5_mid2 every 5x5x5 lam_1 >= 4 target of compressed size up to 5000 is covered by subsets of
+  at most 3 members.
+
 * **d9_455_dir0_B_p5_mid2** (4x5x5, source the C^4 factor, rank 8 vs 9; sources lam_1 >= 4 (14); family B, aux 1): the 51 targets of
   compressed size 3000..4000 (members per target after dropping saturated ones from 8 to 14), every subset of at most 3 members at
   the levels 1 and g, 22953 subsets: **no separation** (largest drop 0).  2026-11-10 13:13 UTC, 9.4 h.
@@ -201,13 +211,11 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-12-02 02:11 UTC, after a container restart): d9_555_B_p5_mid3 (5x5x5, sources lam_1 >= 4, size
-  4000..5000, subsets of at most 3 members; 6 of 16 done, now its 16-member target 7) and d9_455_dir0_B_p5_mid3_all (dir 0,
-  size 4000..5000, every subset; 10 of 30).  Paused behind them (resume from checkpoints): the every-subset fillers
-  d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 4 of 24), d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 0 of 14) and
-  d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 0 of 11).  (4 CPUs; memory is the limit.)
-* Queued: d9_555_B_p5_mid3 (5x5x5, sources lam_1 >= 4, size 4000..5000; 6 done; OOM-killed at 7.8 GB on 2026-11-23, now
-  @10 GB) and d9_455_dir1_B_p5_mid3 (dir 1, same band, @9 GB), then d9_555_B_big and d9_455_dir1_B_big, each alone
-  (sources lam_1 >= 7, size 6000..25000, ~12 GB each).
+* Running (2026-12-03 18:56 UTC): d9_455_dir0_B_p5_mid3_all (dir 0, size 4000..5000, every subset; 13 of 30, target 14 at
+  ~17700 subsets), d9_455_dir1_B_p5_mid3 (dir 1, sources lam_1 >= 4, size 4000..5000, subsets of at most 3 members; 11
+  targets; new) and the every-subset filler d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 4 of 24, resumed from its
+  checkpoint).  Paused behind them (resume from checkpoints): the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size
+  3000..4000; 0 of 14) and d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 0 of 11).  (4 CPUs; memory is the limit.)
+* Queued: d9_555_B_big and d9_455_dir1_B_big, each alone (sources lam_1 >= 7, size 6000..25000, ~12 GB each).
 * Dropped: d9_455_dir0_B_p4_mid (dir 0, sources lam_1 >= 5, size 3000..6000, subsets of at most 3 members): subsumed by the
   finished lam_1 >= 4 bands d9_455_dir0_B_p5_mid2..mid5 (same test on a superset of members; see README, 2026-11-20).

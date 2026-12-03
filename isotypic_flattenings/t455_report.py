@@ -296,6 +296,8 @@ out.append('  02:33, so at most ~1 min lost. Runner + 4 workers relaunched 02:34
 out.append('  their CKPT_SECS checkpoints.')
 out.append('* 2026-12-02 01:41 UTC: machine restart (uptime 0, filesystem preserved) during c3e8 at 160/534; worker logs written up to')
 out.append('  01:38, at most ~3 min lost. Runner + 4 workers relaunched 01:41 by the check-in; all four resumed from their checkpoints.')
+out.append('* 2026-12-03 ~00:16 UTC: machine reboot (uptime 0 at 00:17, filesystem preserved). Runner + 4 workers relaunched 00:17 by the')
+out.append('  check-in; all four resumed from their checkpoints (lost work: <=16 min on three workers, ~50 min on the 3-3-3-1|6-3-1|5-4-1 fill step).')
 out.append('')
 out.append('## Restart (fresh container, from the pushed logs alone)')
 out.append('```')

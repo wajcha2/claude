@@ -338,6 +338,12 @@ tested, no separation; STATUS.md; targets 12..16 51111|3222, 441|22221, 3222|511
 the 11 dir-1 lam_1 >= 4 targets of size 4000..5000, part1) and d9_455_dir0_B_p5_mid4_all (@2; resumed at 4 of 24 from its
 enum checkpoint of 12-02 02:08, part2), next to d9_455_dir0_B_p5_mid3_all (13 of 30).  d9_555_B_big and d9_455_dir1_B_big
 (alone) and the fillers d9_555_B_p5_mid2_all and d9_455_dir1_B_p5_mid2_all still wait.
+2026-12-03 ~23:23 UTC: d9_455_dir0_B_p5_mid3_all target 14 (441|54, 14 members, size 4584) done, 32786 tested, no
+separation (14 of 30).
+2026-12-04 ~01:03 UTC: container restart (files kept, last mem.log line 01:03:16); runner and memlog restarted at 01:04.
+The runner resumed the same three jobs with --resume: d9_455_dir0_B_p5_mid3_all part6 (14 done; target 15 from its enum
+checkpoint), d9_455_dir1_B_p5_mid3 part2 (2 done; target 3, size 4208, from its dims checkpoint) and
+d9_455_dir0_B_p5_mid4_all part3 (4 done; target 5 from its enum checkpoint).
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

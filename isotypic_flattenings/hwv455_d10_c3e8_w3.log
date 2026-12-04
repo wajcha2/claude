@@ -2960,3 +2960,37 @@ lam=((4, 3, 2, 1), (5, 4, 1), (4, 2, 2, 2)) g=18 dims=(64, 3024, 200)  H1:64/64 
 # blocks: Z-first (4408 x 18) of 4408 x 4408, 6.19e+11 flops, largest intermediate 3.21e+07
 # blocks: Z-first (4408 x 1) of 4408 x 4408, 2.78e+12 flops, largest intermediate 2.76e+07
 # blocks: Y-first (2 x 4408) of 4408 x 4408, 3.59e+12 flops, largest intermediate 1.43e+07
+#partial ((6, 3, 1), (7, 2, 1), (4, 3, 2, 1)) next=2 res={(0, 'gen'): (630, 630), (0, 'Hstack'): (630, 630), (1, 'gen'): (4400, 4400), (1, 'Hstack'): (4400, 4400)} spans=[8, 8] secs=11177.1 state={'bit_generator': 'PCG64', 'state': {'state': 290728071433260871535530983690346766618, 'inc': 266721753045543477484865503021280941569}, 'has_uint32': 1, 'uinteger': 3667379187}
+# blocks: Z-first (1032 x 516) of 1032 x 1032, 1.89e+09 flops, largest intermediate 2.13e+07
+# blocks: Z-first (1032 x 258) of 1032 x 1032, 2.01e+09 flops, largest intermediate 1.33e+07
+# blocks: Z-first (1032 x 258) of 1032 x 1032, 4.96e+09 flops, largest intermediate 1.70e+07
+# blocks: Z-first (1032 x 129) of 1032 x 1032, 5.62e+09 flops, largest intermediate 2.66e+07
+# blocks: Z-first (1032 x 129) of 1032 x 1032, 5.72e+09 flops, largest intermediate 3.33e+07
+# blocks: Z-first (1032 x 129) of 1032 x 1032, 5.87e+09 flops, largest intermediate 3.33e+07
+# blocks: Z-first (1032 x 65) of 1032 x 1032, 6.66e+09 flops, largest intermediate 1.68e+07
+# blocks: Z-first (1032 x 129) of 1032 x 1032, 6.49e+09 flops, largest intermediate 3.33e+07
+# blocks: Z-first (1032 x 516) of 1032 x 1032, 2.46e+09 flops, largest intermediate 2.40e+07
+# blocks: Z-first (1032 x 516) of 1032 x 1032, 3.04e+09 flops, largest intermediate 2.66e+07
+# blocks: Z-first (1032 x 258) of 1032 x 1032, 6.44e+09 flops, largest intermediate 2.16e+07
+# blocks: Z-first (1032 x 129) of 1032 x 1032, 6.40e+09 flops, largest intermediate 3.33e+07
+# blocks: Z-first (1032 x 129) of 1032 x 1032, 6.93e+09 flops, largest intermediate 3.33e+07
+# blocks: Z-first (1032 x 129) of 1032 x 1032, 6.40e+09 flops, largest intermediate 3.00e+07
+# blocks: Z-first (1032 x 129) of 1032 x 1032, 7.28e+09 flops, largest intermediate 3.33e+07
+# blocks: Z-first (1032 x 129) of 1032 x 1032, 6.69e+09 flops, largest intermediate 3.33e+07
+lam=((6, 3, 1), (7, 2, 1), (4, 3, 2, 1)) g=8 dims=(630, 4400, 1024)  H1:630/630 g1:630/630 H2:4400/4400 g2:4400/4400 H3:1024/1024 g3:1024/1024  span=8,8,8 cost=1.67e+08 (11260.1s)
+#partial ((4, 3, 2, 1), (5, 3, 2), (3, 3, 2, 2)) next=1 res={(0, 'gen'): (64, 64), (0, 'Hstack'): (64, 64)} spans=[23] secs=20.8 state={'bit_generator': 'PCG64', 'state': {'state': 286540890800253774378254416041098746916, 'inc': 228424775443770796980646400352555447079}, 'has_uint32': 0, 'uinteger': 2809498682}
+# blocks: Y-first (22 x 2708) of 2708 x 2708, 1.34e+12 flops, largest intermediate 3.05e+07
+# blocks: Z-first (2708 x 22) of 2708 x 2708, 3.22e+11 flops, largest intermediate 1.91e+07
+# blocks: Z-first (2708 x 43) of 2708 x 2708, 1.61e+11 flops, largest intermediate 2.98e+07
+# blocks: Y-first (43 x 2708) of 2708 x 2708, 1.64e+12 flops, largest intermediate 2.33e+07
+# blocks: Y-first (85 x 2708) of 2708 x 2708, 1.48e+11 flops, largest intermediate 2.30e+07
+# blocks: Y-first (85 x 2708) of 2708 x 2708, 1.40e+11 flops, largest intermediate 2.30e+07
+# blocks: Y-first (22 x 2708) of 2708 x 2708, 4.27e+11 flops, largest intermediate 2.38e+07
+# blocks: Y-first (11 x 2708) of 2708 x 2708, 7.13e+11 flops, largest intermediate 1.79e+07
+# blocks: Y-first (22 x 2708) of 2708 x 2708, 5.04e+11 flops, largest intermediate 2.38e+07
+# blocks: Y-first (22 x 2708) of 2708 x 2708, 1.56e+12 flops, largest intermediate 3.05e+07
+# blocks: Y-first (11 x 2708) of 2708 x 2708, 2.33e+11 flops, largest intermediate 1.79e+07
+# blocks: Y-first (22 x 2708) of 2708 x 2708, 3.08e+12 flops, largest intermediate 2.38e+07
+# blocks: Z-first (2708 x 22) of 2708 x 2708, 3.31e+12 flops, largest intermediate 3.05e+07
+# blocks: Y-first (11 x 2708) of 2708 x 2708, 7.28e+11 flops, largest intermediate 1.79e+07
+# blocks: Y-first (22 x 2708) of 2708 x 2708, 1.63e+12 flops, largest intermediate 3.05e+07

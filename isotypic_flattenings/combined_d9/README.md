@@ -359,6 +359,10 @@ size 4508, 55 tested each), 72|333 and 333|72 (4 members, size 4758, 32 tested e
 last target 11 (3222|522, size 4808) started building.
 2026-12-05 ~16:55 UTC: d9_455_dir0_B_p5_mid3_all target 21 (42111|32211, 14 members, size 4733) done, 32793 tested,
 no separation (21 of 30; 119562 s since it started at ~07:42 on 12-04); target 22 (the mirror 32211|42111) started.
+2026-12-05 20:50 UTC: d9_455_dir1_B_p5_mid3 finished: target 11 (3222|522, 14 members, size 4808) 962 tested; all 11
+targets, 5052 subsets of at most 3 members, no separation (in STATUS.md).  So every 4x5x5 dir-1 lam_1 >= 4 target up to
+compressed size 5000 is covered by subsets of at most 3 members.  The runner then resumed the every-subset fillers
+d9_555_B_p5_mid2_all and d9_455_dir1_B_p5_mid2_all from their checkpoints, next to the two dir-0 jobs.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

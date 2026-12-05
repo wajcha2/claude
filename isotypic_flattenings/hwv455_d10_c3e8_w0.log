@@ -4414,3 +4414,14 @@ lam=((6, 2, 2), (7, 2, 1), (5, 3, 1, 1)) g=8 dims=(270, 4400, 1701)  H1:270/270 
 # blocks: Y-first (1 x 4733) of 4733 x 4733, 2.19e+12 flops, largest intermediate 2.13e+07
 # blocks: Z-first (2367 x 1) of 4733 x 4733, 2.30e+12 flops, largest intermediate 1.92e+06
 # blocks: Y-first (1 x 4733) of 4733 x 4733, 2.34e+12 flops, largest intermediate 2.13e+07
+#partial ((4, 4, 1, 1), (6, 3, 1), (4, 2, 2, 2)) next=2 res={(0, 'gen'): (50, 50), (0, 'Hstack'): (50, 50), (1, 'gen'): (4725, 4725), (1, 'Hstack'): (4725, 4725)} spans=[8, 8] secs=26118.6 state={'bit_generator': 'PCG64', 'state': {'state': 320620749198775959640298121200338953977, 'inc': 207705413602843097085964361555912254037}, 'has_uint32': 0, 'uinteger': 1241094122}
+lam=((4, 4, 1, 1), (6, 3, 1), (4, 2, 2, 2)) g=8 dims=(50, 4725, 200)  H1:50/50 g1:50/50 H2:4725/4725 g2:4725/4725 H3:200/200 g3:200/200  span=8,8,8 cost=1.80e+08 (26129.8s)
+#partial ((5, 3, 1, 1), (7, 3), (5, 3, 1, 1)) next=1 res={(0, 'gen'): (126, 126), (0, 'Hstack'): (126, 126)} spans=[9] secs=3.0 state={'bit_generator': 'PCG64', 'state': {'state': 65941245698268502666461825281988679066, 'inc': 126355278978678721083604420568761363353}, 'has_uint32': 1, 'uinteger': 1453563046}
+# blocks: Y-first (9 x 4133) of 4133 x 4133, 2.78e+11 flops, largest intermediate 2.23e+07
+# blocks: Z-first (4133 x 17) of 4133 x 4133, 7.49e+11 flops, largest intermediate 2.25e+07
+# blocks: Z-first (4133 x 17) of 4133 x 4133, 1.98e+11 flops, largest intermediate 2.81e+07
+# blocks: Y-first (5 x 4133) of 4133 x 4133, 4.10e+11 flops, largest intermediate 1.32e+07
+# blocks: Y-first (9 x 4133) of 4133 x 4133, 9.22e+11 flops, largest intermediate 1.90e+07
+# blocks: Y-first (17 x 4133) of 4133 x 4133, 6.36e+11 flops, largest intermediate 2.25e+07
+# blocks: Z-first (4133 x 5) of 4133 x 4133, 1.52e+12 flops, largest intermediate 3.31e+07
+# blocks: Z-first (4133 x 2) of 4133 x 4133, 1.30e+12 flops, largest intermediate 2.65e+07

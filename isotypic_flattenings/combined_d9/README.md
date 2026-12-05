@@ -352,6 +352,8 @@ separation (5 of 24; 74758 s since the 01:04 resume); target 6 (apparently the m
 separation (4 of 11; 54922 s for this target); target 5 (size 4208 again) started.
 2026-12-05 ~10:21 UTC: d9_455_dir1_B_p5_mid3 target 5 (4311|3222, 15 members, size 4208) done, 951 tested, no
 separation (5 of 11; 13848 s, much faster than targets 3-4); target 6 (size 4488) started.
+2026-12-05 ~16:27 UTC: d9_455_dir1_B_p5_mid3 target 6 (3222|432, 15 members, size 4488) done, 951 tested, no
+separation (6 of 11; 22094 s); target 7 (711|333) started.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

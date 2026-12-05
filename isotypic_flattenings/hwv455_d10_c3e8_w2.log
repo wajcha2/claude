@@ -4580,3 +4580,15 @@ lam=((3, 3, 2, 2), (5, 3, 2), (5, 3, 2)) g=12 dims=(6, 2700, 2700)  H1:6/6 g1:6/
 # blocks: Z-first (2367 x 1) of 4733 x 4733, 6.75e+12 flops, largest intermediate 2.96e+07
 # blocks: Z-first (2367 x 1) of 4733 x 4733, 3.14e+12 flops, largest intermediate 1.73e+06
 # blocks: Z-first (2367 x 1) of 4733 x 4733, 8.11e+12 flops, largest intermediate 2.96e+07
+#partial ((3, 3, 3, 1), (6, 3, 1), (6, 3, 1)) next=2 res={(0, 'gen'): (10, 10), (0, 'Hstack'): (10, 10), (1, 'gen'): (4725, 4725), (1, 'Hstack'): (4725, 4725)} spans=[4, 4] secs=15310.3 state={'bit_generator': 'PCG64', 'state': {'state': 326735797411736549810501397269574689556, 'inc': 284305022238931959350082145630760179811}, 'has_uint32': 0, 'uinteger': 3616919128}
+# blocks: Z-first (4733 x 19) of 4733 x 4733, 1.44e+11 flops, largest intermediate 1.80e+07
+# blocks: Z-first (4733 x 19) of 4733 x 4733, 9.27e+11 flops, largest intermediate 2.88e+07
+# blocks: Z-first (2367 x 1) of 4733 x 4733, 9.43e+11 flops, largest intermediate 7.57e+05
+# blocks: Z-first (4733 x 10) of 4733 x 4733, 1.47e+12 flops, largest intermediate 2.42e+07
+# blocks: Z-first (4733 x 5) of 4733 x 4733, 6.11e+11 flops, largest intermediate 2.66e+07
+# blocks: Z-first (4733 x 10) of 4733 x 4733, 1.18e+12 flops, largest intermediate 1.92e+07
+# blocks: Z-first (2367 x 1) of 4733 x 4733, 1.20e+12 flops, largest intermediate 9.59e+05
+# blocks: Z-first (4733 x 3) of 4733 x 4733, 2.11e+12 flops, largest intermediate 1.04e+07
+lam=((3, 3, 3, 1), (6, 3, 1), (6, 3, 1)) g=4 dims=(10, 4725, 4725)  H1:10/10 g1:10/10 H2:4725/4725 g2:4725/4725 H3:4725/4725 g3:4725/4725  span=4,4,4 cost=1.79e+08 (18193.1s)
+#partial ((5, 3, 1, 1), (7, 2, 1), (4, 4, 1, 1)) next=1 res={(0, 'gen'): (126, 126), (0, 'Hstack'): (126, 126)} spans=[9] secs=3.2 state={'bit_generator': 'PCG64', 'state': {'state': 209150188563280454091751910844413820132, 'inc': 291597941751419871637278051043832375003}, 'has_uint32': 1, 'uinteger': 3816326746}
+# blocks: Y-first (3 x 4408) of 4408 x 4408, 1.26e+12 flops, largest intermediate 2.54e+07

@@ -364,8 +364,8 @@ targets, 5052 subsets of at most 3 members, no separation (in STATUS.md).  So ev
 compressed size 5000 is covered by subsets of at most 3 members.  The runner then resumed the every-subset fillers
 d9_555_B_p5_mid2_all and d9_455_dir1_B_p5_mid2_all from their checkpoints, next to the two dir-0 jobs.
 2026-12-06 ~01:35 UTC: d9_455_dir0_B_p5_mid4_all target 6 (33111|42111, 14 members, size 5258) done, 32793 tested, no
-separation (6 of 24; 99750 s since it started at ~21:50 on 12-04); target 7 (12 members, so 4095 subsets; the bases
-name mu|nu = 54|522) started.
+separation (6 of 24; 99750 s since it started at ~21:50 on 12-04); target 7 (12 members, so 2 x 4095 subsets, at level g
+and at level 1; the bases name mu|nu = 54|522) started.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

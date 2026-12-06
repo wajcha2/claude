@@ -3697,3 +3697,8 @@ lam=((5, 4, 1), (5, 3, 2), (5, 2, 2, 1)) g=21 dims=(384, 2700, 1050)  H1:384/384
 # blocks: Z-first (2708 x 3) of 2708 x 2708, 4.64e+11 flops, largest intermediate 2.03e+07
 # blocks: Z-first (2708 x 3) of 2708 x 2708, 5.30e+11 flops, largest intermediate 2.03e+07
 # blocks: Z-first (2708 x 3) of 2708 x 2708, 5.27e+11 flops, largest intermediate 2.03e+07
+lam=((4, 4, 1, 1), (5, 4, 1), (5, 3, 2)) g=11 dims=(50, 3024, 2700)  H1:50/50 g1:50/50 H2:3024/3024 g2:3024/3024 H3:2700/2700 g3:2700/2700  span=11,11,11 cost=1.82e+08 (17508.3s)
+#partial ((4, 2, 2, 2), (6, 3, 1), (4, 4, 1, 1)) next=1 res={(0, 'gen'): (10, 10), (0, 'Hstack'): (10, 10)} spans=[8] secs=2.0 state={'bit_generator': 'PCG64', 'state': {'state': 215697193724645527626459232769323135178, 'inc': 331951826532469495156876416130889314739}, 'has_uint32': 0, 'uinteger': 319500333}
+# blocks: Y-first (10 x 4733) of 4733 x 4733, 2.22e+11 flops, largest intermediate 1.89e+07
+# blocks: Y-first (3 x 4733) of 4733 x 4733, 8.37e+11 flops, largest intermediate 2.27e+07
+# blocks: Y-first (1 x 2367) of 4733 x 4733, 4.09e+12 flops, largest intermediate 1.89e+07

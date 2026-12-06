@@ -219,11 +219,11 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-12-06 01:50 UTC): d9_455_dir0_B_p5_mid3_all (dir 0, size 4000..5000, every subset; 21 of 30, target 22
-  32211|42111 at ~5200 of ~32800 subsets), the every-subset filler d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 6 of
-  24, target 7 (12 members, 2 x 4095 subsets) started 01:35), and, since d9_455_dir1_B_p5_mid3 finished, the every-subset
-  fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 0 of 14) and d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 0
-  of 11), both resumed from their checkpoints.  (4 CPUs; memory is the limit.)
+* Running (2026-12-06 05:16 UTC): d9_455_dir0_B_p5_mid3_all (dir 0, size 4000..5000, every subset; 21 of 30, target 22
+  32211|42111 at ~7300 of ~32800 tests), the every-subset filler d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 7 of
+  24, target 8 522|54 (12 members, 2 x 4095 tests) started 05:13), and, since d9_455_dir1_B_p5_mid3 finished, the
+  every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 0 of 14) and d9_455_dir1_B_p5_mid2_all (dir 1, size
+  3000..4000; 0 of 11), both resumed from their checkpoints.  (4 CPUs; memory is the limit.)
 * Queued: d9_555_B_big and d9_455_dir1_B_big, each alone (sources lam_1 >= 7, size 6000..25000, ~12 GB each).
 * Dropped: d9_455_dir0_B_p4_mid (dir 0, sources lam_1 >= 5, size 3000..6000, subsets of at most 3 members): subsumed by the
   finished lam_1 >= 4 bands d9_455_dir0_B_p5_mid2..mid5 (same test on a superset of members; see README, 2026-11-20).

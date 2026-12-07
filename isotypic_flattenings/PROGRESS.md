@@ -715,3 +715,6 @@ C^3 check (rank 4 vs 5, d=5): pencil finds special point t=2/3 on ((3,2),(3,1,1)
 
 ### 2026-12-07 00:31 UTC check-in
 - 6 KWEDGE processes running (checkpointing, checkpoints committed) plus the memory governor (no pause needed so far), no separators. KWEDGE d=8 462 of 514 computed (+20 since the 2026-12-05 21:43 relaunch), ckpt 85 ranks in 6 files, sep=0, memcg 7646/13674 MiB, governor events 0, oom 1, load 6.00 6.00 6.00, up 1 day, 2 hours, 55 minutes. Finished since the last check-in: 5-3_4-3-1_4-2-2 (21:45), 5-3_5-3_4-2-1-1 (22:26). Session-only restart at ~23:29 (workers unaffected).
+
+### 2026-12-07 03:28 UTC check-in
+- 6 KWEDGE processes running (checkpointing, checkpoints committed) plus the memory governor (no pause needed so far), no separators. KWEDGE d=8 465 of 514 computed (+23 since the 2026-12-05 21:43 relaunch), ckpt 49 ranks in 3 files, sep=0, memcg 5145/13674 MiB, governor events 0, oom 1, load 5.97 5.99 6.00, up 1 day, 5 hours, 52 minutes. Finished since the last check-in: 5-2-1_5-2-1_3-2-2-1 (02:22), 6-1-1_5-2-1_4-2-2 (02:37), 5-3_5-3_4-4 (03:27).

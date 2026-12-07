@@ -730,3 +730,6 @@ C^3 check (rank 4 vs 5, d=5): pencil finds special point t=2/3 on ((3,2),(3,1,1)
 
 ### 2026-12-07 12:28 UTC check-in
 - 6 KWEDGE processes running (checkpointing, checkpoints committed) plus the memory governor (no pause since 09:26; all four paused workers were resumed 09:45-09:46 when two heavy components finished), no separators. KWEDGE d=8 471 of 514 computed (+29 since the 2026-12-05 21:43 relaunch), ckpt 89 ranks in 6 files, sep=0, memcg 7249/13674 MiB, 0 of 6 workers paused, governor events 10, oom 0, load 6.11 6.06 6.01, up 4 hours, 40 minutes. Finished since the last check-in: 5-2-1_4-4_4-3-1 (09:43), 5-3_5-2-1_3-3-2 (09:45), 6-2_5-2-1_3-2-2-1 (09:52), 5-3_5-2-1_5-1-1-1 (10:12).
+
+### 2026-12-07 15:31 UTC check-in
+- 6 KWEDGE processes running (checkpointing, checkpoints committed) plus the memory governor (no pause since 09:26), no separators. KWEDGE d=8 474 of 514 computed (+32 since the 2026-12-05 21:43 relaunch), ckpt 59 ranks in 3 files, sep=0, memcg 5394/13674 MiB, 0 of 6 workers paused, governor events 10, oom 0, load 6.00 6.02 6.00, up 7 hours, 42 minutes. Finished since the last check-in: 6-2_4-4_4-3-1 (14:02), 6-2_5-3_3-3-2 (15:19), 7-1_5-2-1_4-2-1-1 (15:23). Worker 293 has been on one rank of 5-2-1_4-3-1_4-2-1-1 (24 of 36 ranks done) since 09:22 with CPU time accruing normally: a long rank, not a hang.

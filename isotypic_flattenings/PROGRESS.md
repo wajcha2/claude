@@ -721,3 +721,6 @@ C^3 check (rank 4 vs 5, d=5): pencil finds special point t=2/3 on ((3,2),(3,1,1)
 
 ### 2026-12-07 06:36 UTC check-in
 - 6 KWEDGE processes running (checkpointing, checkpoints committed) plus the memory governor (no pause needed so far; memcg peaked near 11 GiB at 06:18), no separators. KWEDGE d=8 466 of 514 computed (+24 since the 2026-12-05 21:43 relaunch), ckpt 106 ranks in 6 files, sep=0, memcg 7072/13674 MiB, governor events 0, oom 1, load 6.11 6.05 6.01, up 1 day, 9 hours, 0 minutes. Finished since the last check-in: 6-2_4-3-1_4-2-1-1 (05:01).
+
+### 2026-12-07 07:50 UTC: container replacement with the disk intact
+- The container was replaced at about 07:44 UTC (uptime 0 at 07:49, new kernel build, no worker processes, live/, claims5_kw8 and ckpt5_kw8 intact, libraries installed). Stale pid claims deleted, 6 KWEDGE workers (pids 293, 295, 297, 299, 301, 303) and the memory governor (pid 305) relaunched at 07:50; all 6 in-progress components were re-claimed and resumed from their checkpoints (21-24 ranks each, last checkpoint written 07:43), so at most a few minutes of rank work per worker were lost. 467 of 514 computed, 47 to do. Earlier the same morning the governor paused worker 395 for the first time (07:05, 12817 MiB used) and resumed it at 07:16 (8853 MiB): no OOM kill, no work lost.

@@ -400,6 +400,12 @@ d9_555_B_big was stopped with SIGTERM ~2 min after it started (its part14 has on
 the runner resumed the four fillers from their checkpoints: d9_455_dir0_B_p5_mid3_all part7 (23 done; target 24 441|63 at
 2250 subsets), d9_455_dir0_B_p5_mid4_all part4 (13 done; target 14 711|5211 at 3613), d9_555_B_p5_mid2_all part3 (1 done;
 target 2 3222|32211 at 23214) and d9_455_dir1_B_p5_mid2_all part3 (target 1 at 51362).
+2026-12-07 ~14:52 UTC: d9_455_dir0_B_p5_mid3_all target 24 (441|63, 13 members, size 4864) done, 16403 tested (every
+subset at level g and at level 1), no separation (24 of 30; 19901 s since the 09:20 resume); target 25 (5211|333, size 4872,
+11 members, so ~4100 tests) started.
+2026-12-07 ~15:07 UTC: d9_455_dir0_B_p5_mid4_all target 14 (711|5211, 13 members, size 5564) done, 16403 tested (every
+subset at level g and at level 1), no separation (14 of 24; 20824 s since the 09:20 resume); target 15 (the mirror 5211|711,
+13 members) started.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

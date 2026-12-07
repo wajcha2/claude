@@ -1,10 +1,10 @@
 #!/bin/bash
 # Memory governor for the KWEDGE workers (added 2026-12-06 after the first OOM kill: the Bash tool's processes
 # live in a memory cgroup with a 13.35 GiB limit, while `free` shows the 15 GiB machine). Reads the workers'
-# own memcg usage and limit; pauses (SIGSTOP) the largest running worker when usage exceeds limit-HIGAP and
+# own memcg usage and limit; pauses (SIGSTOP) the SMALLEST running worker (changed 2026-12-07 09:25: a worker already holding its ~3 GB flattening is at its plateau and frees it when its rank or component ends, while a light worker is the one that can still grow by 3 GB and cause the OOM kill) when usage exceeds limit-HIGAP and
 # resumes (SIGCONT) the longest-paused one when it drops below limit-LOGAP. Never more than MAXP paused,
-# never fewer than 3 running. Usage: nohup ./memgov.sh >> live/governor.log 2>&1 &   (pid in live/governor.pid)
-HIGAP=${HIGAP:-1536}; LOGAP=${LOGAP:-3584}; MAXP=${MAXP:-2}; INT=${INT:-20}
+# never fewer than 2 running. Usage: nohup ./memgov.sh >> live/governor.log 2>&1 &   (pid in live/governor.pid)
+HIGAP=${HIGAP:-1536}; LOGAP=${LOGAP:-3584}; MAXP=${MAXP:-4}; INT=${INT:-20}
 echo $$ > live/governor.pid
 declare -A since
 usage() {   # MiB used by the workers' memory cgroup (falls back to `free`), and its limit
@@ -22,7 +22,7 @@ while true; do
   running=(); paused=()
   for p in "${ws[@]}"; do s=$(ps -o stat= -p "$p" 2>/dev/null); case "$s" in T*) paused+=("$p");; "") ;; *) running+=("$p");; esac; done
   if [ "$used" -ge "$hi" ] && [ ${#paused[@]} -lt "$MAXP" ] && [ ${#running[@]} -gt 2 ]; then
-    big=$(for p in "${running[@]}"; do echo "$(ps -o rss= -p "$p") $p"; done | sort -n | tail -1 | awk '{print $2}')
+    big=$(for p in "${running[@]}"; do echo "$(ps -o rss= -p "$p") $p"; done | sort -n | head -1 | awk '{print $2}')
     if kill -STOP "$big"; then since[$big]=$(date +%s); echo "$(date -u +'%F %T') PAUSE pid $big rss $(ps -o rss= -p "$big" | awk '{printf "%.1fG",$1/1048576}') used ${used}/${limit}MiB running ${#running[@]} paused $((${#paused[@]}+1))"; fi
   elif [ "$used" -le "$lo" ] && [ ${#paused[@]} -gt 0 ]; then
     old=$(for p in "${paused[@]}"; do echo "${since[$p]:-0} $p"; done | sort -n | head -1 | awk '{print $2}')

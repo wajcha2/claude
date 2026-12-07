@@ -63,8 +63,7 @@ d9_555_B_p5_mid_all @3.5 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources patte
 d9_455_dir1_B_p5_mid_all @3.5 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 2000 --bmax 3000
 d9_555_B_p5_mid3 @10 | 5 9 9,10 --fam B --aux 1 --exhaust 14 --maxsub 3 --sources pattern:5 --bmin 4000 --bmax 5000
 d9_455_dir1_B_p5_mid3 @9 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 14 --maxsub 3 --sources pattern:5 --bmin 4000 --bmax 5000
-d9_555_B_big @5 | 5 9 9,10 --fam B --aux 1 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 25000
-d9_455_dir1_B_big @8 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 25000
+# (2026-12-07 09:20) d9_555_B_big and d9_455_dir1_B_big moved to the end of the file (see below).
 # (2026-11-21 23:40) while d9_455_dir0_B_p3_big (hint 11.76 GB) runs alone, a small job for the idle core: the lam_1 >= 4
 # targets of size <= 2000 of d9_455_dir0_B_p5 again, now with EVERY subset of the members (no --maxsub; saturation pruning
 # keeps it cheap: a 5-minute sample did 31 lattices).  cache_gc.py protects its cache until it is done.
@@ -109,3 +108,9 @@ d9_555_B_p5_mid2_all @2 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources patter
 # for the 11 lam_1 >= 4 dir-1 targets of size 3000..4000 of d9_455_dir1_B_p5_mid2 (members 5, 5, 9, 10, 13, 14, 15, 16, 16,
 # 16, 16; the four 16-member targets take ~1.5-2 days each).  @2 so that it may start past the blocked @9/@10 jobs.
 d9_455_dir1_B_p5_mid2_all @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000
+# (2026-12-07 09:20) after the container restart of ~09:16 the runner, finding nothing running, started d9_555_B_big (first
+# waiting job; learned hint 12.0 GB, so it runs alone) and the four every-subset fillers, which were in the middle of
+# targets, had to wait with 3 cores idle.  The two big jobs are meant to run at the end (comment of 2026-11-10), so they
+# now sit after the fillers; d9_555_B_big was stopped (SIGTERM, ~2 min after start, part14 has only its header).
+d9_555_B_big @5 | 5 9 9,10 --fam B --aux 1 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 25000
+d9_455_dir1_B_big @8 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 25000

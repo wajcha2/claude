@@ -392,6 +392,14 @@ started.
 so ~16400 tests) started.
 2026-12-07 ~07:40 UTC: d9_455_dir0_B_p5_mid3_all target 23 (63|441, 13 members, size 4864) done, 16403 tested (every
 subset at level g and at level 1), no separation (23 of 30; 24021 s); target 24 (the mirror 441|63) started.
+2026-12-07 ~09:16 UTC: container restart (files kept, last mem.log line 09:16:04); runner and memlog restarted at 09:18.
+Finding nothing running, the runner took the queue in order and started d9_555_B_big (learned hint 12.0 GB, so alone), which
+would have kept the four every-subset fillers waiting in mid-target with 3 cores idle.  As the two big jobs are meant to
+run at the end (jobs_d9.txt, 2026-11-10), d9_555_B_big and d9_455_dir1_B_big were moved to the end of jobs_d9.txt and
+d9_555_B_big was stopped with SIGTERM ~2 min after it started (its part14 has only the header and 2 basis lines).  At 09:20
+the runner resumed the four fillers from their checkpoints: d9_455_dir0_B_p5_mid3_all part7 (23 done; target 24 441|63 at
+2250 subsets), d9_455_dir0_B_p5_mid4_all part4 (13 done; target 14 711|5211 at 3613), d9_555_B_p5_mid2_all part3 (1 done;
+target 2 3222|32211 at 23214) and d9_455_dir1_B_p5_mid2_all part3 (target 1 at 51362).
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

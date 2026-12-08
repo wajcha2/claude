@@ -219,11 +219,11 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-12-08 00:15 UTC; all four resumed at 09:20 after a container restart): d9_455_dir0_B_p5_mid3_all (dir 0, size 4000..5000, every subset; 28 of 30, target 29
-  51111|51111 (14 members) at ~12300 of ~32800 tests, started 22:40), the every-subset filler d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 15 of
-  24, target 16 522|3222 (12 members) at ~130 of ~8200 tests, started 23:51), and, since d9_455_dir1_B_p5_mid3 finished, the
+* Running (2026-12-08 01:06 UTC; all four resumed at 09:20 after a container restart): d9_455_dir0_B_p5_mid3_all (dir 0, size 4000..5000, every subset; 28 of 30, target 29
+  51111|51111 (14 members) at ~20400 of ~32800 tests, started 22:40), the every-subset filler d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 15 of
+  24, target 16 522|3222 (12 members) at ~900 of ~8200 tests, started 23:51), and, since d9_455_dir1_B_p5_mid3 finished, the
   every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 1 of 14, target 2 3222|32211 (16 members, ~131000
-  tests) started 15:16, at ~44300) and d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 0 of 11, target 1 (16 members) at ~79100 of ~131000 tests, in the faster level-1 pass since ~20:40), both
+  tests) started 15:16, at ~45900) and d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 0 of 11, target 1 (16 members) at ~82000 of ~131000 tests, in the faster level-1 pass since ~20:40), both
   resumed from their checkpoints.  (4 CPUs; memory is the limit.)
 * Queued: d9_455_dir0_B_p5_mid5_all (added 2026-12-08 00:20; every subset for the 57 dir-0 targets of size 6000..8000, 11..14
   members each; starts when d9_455_dir0_B_p5_mid3_all ends), then (since 2026-12-07 09:20 at the end of jobs_d9.txt, after the fillers) d9_555_B_big and d9_455_dir1_B_big, each alone (sources lam_1 >= 7, size 6000..25000, ~12 GB each).

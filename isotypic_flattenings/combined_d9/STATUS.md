@@ -219,11 +219,11 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-12-08 08:02 UTC; all four resumed at 01:43 after a container restart at ~01:42): d9_455_dir0_B_p5_mid3_all (dir 0, size 4000..5000, every subset; 29 of 30, target 30 (the last)
-  3222|3222 (14 members) at ~7100 of ~32800 tests, started ~02:03, build done 02:14, ~1200 tests per hour in the level-g pass), the every-subset filler d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 16 of
-  24, target 17 441|33111 (12 members) at ~2600 of ~8200 tests, started ~05:02), and, since d9_455_dir1_B_p5_mid3 finished, the
+* Running (2026-12-08 08:54 UTC; all four resumed at 01:43 after a container restart at ~01:42): d9_455_dir0_B_p5_mid3_all (dir 0, size 4000..5000, every subset; 29 of 30, target 30 (the last)
+  3222|3222 (14 members) at ~8400 of ~32800 tests, started ~02:03, build done 02:14, ~1200 tests per hour in the level-g pass), the every-subset filler d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 16 of
+  24, target 17 441|33111 (12 members) at ~3600 of ~8200 tests, started ~05:02), and, since d9_455_dir1_B_p5_mid3 finished, the
   every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 1 of 14, target 2 3222|32211 (16 members, ~131000
-  tests) started 15:16, at ~55500) and d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 0 of 11, target 1 (16 members) at ~106500 of ~131000 tests, in the faster level-1 pass since ~20:40), both
+  tests) started 15:16, at ~56900) and d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 0 of 11, target 1 (16 members) at ~109400 of ~131000 tests, in the faster level-1 pass since ~20:40), both
   resumed from their checkpoints.  (4 CPUs; memory is the limit.)
 * Queued: d9_455_dir0_B_p5_mid5_all (added 2026-12-08 00:20; every subset for the 57 dir-0 targets of size 6000..8000, 11..14
   members each; starts when d9_455_dir0_B_p5_mid3_all ends), then (since 2026-12-07 09:20 at the end of jobs_d9.txt, after the fillers) d9_555_B_big and d9_455_dir1_B_big, each alone (sources lam_1 >= 7, size 6000..25000, ~12 GB each).

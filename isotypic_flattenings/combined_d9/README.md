@@ -425,6 +425,11 @@ tests) started.
 2026-12-08 00:20 UTC: queued d9_455_dir0_B_p5_mid5_all (every subset for the 57 lam_1 >= 4 dir-0 targets of size 6000..8000 of
 d9_455_dir0_B_p5_mid5, 11..14 members each; @3) in jobs_d9.txt ahead of the two big jobs, so that the core of
 d9_455_dir0_B_p5_mid3_all (2 targets left) passes straight on to it instead of idling behind d9_555_B_big (12 GB, alone).
+2026-12-08 ~01:42 UTC: container restart (files kept, last mem.log line 01:42:05, no checkpoint .tmp files left); runner and
+memlog restarted at 01:43.  With the big jobs and d9_455_dir0_B_p5_mid5_all after the fillers in jobs_d9.txt, the runner
+resumed the four running fillers from their checkpoints: d9_455_dir0_B_p5_mid3_all part8 (target 29 51111|51111 at 28671),
+d9_455_dir0_B_p5_mid4_all part5 (target 16 522|3222 at 1568), d9_555_B_p5_mid2_all part4 (target 2 3222|32211 at 46666) and
+d9_455_dir1_B_p5_mid2_all part4 (target 1 at 84796, level-1 pass).
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

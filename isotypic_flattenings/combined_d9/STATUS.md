@@ -227,14 +227,14 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-12-08 22:59 UTC; the first three resumed at 01:43 after a container restart at ~01:42): the every-subset filler
+* Running (2026-12-08 23:51 UTC; the first three resumed at 01:43 after a container restart at ~01:42): the every-subset filler
   d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 19 of 24, target 20 63|4221 (11 members, size ~5756, ~4100 tests), started
-  ~21:56, build done 21:59, at ~700), the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 1 of 14,
-  target 2 3222|32211 (16 members, ~131000 tests) started 15:16, at ~92100, level-g pass done ~15:25) and
+  ~21:56, build done 21:59, at ~1500), the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 1 of 14,
+  target 2 3222|32211 (16 members, ~131000 tests) started 15:16, at ~95300, level-g pass done ~15:25) and
   d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 2 of 11, target 3 3321|333 (16 members, size ~3508, ~131000 tests) started
-  ~16:11, build done 17:01, at ~8600), both resumed from their checkpoints, and, since d9_455_dir0_B_p5_mid3_all finished at
+  ~16:11, build done 17:01, at ~10000), both resumed from their checkpoints, and, since d9_455_dir0_B_p5_mid3_all finished at
   21:18, d9_455_dir0_B_p5_mid5_all (dir 0, size 6000..8000, every subset; 57 targets, 11..14 members; part1 started 21:18,
-  target 1 432|333 (14 members, size ~6024, ~32800 tests) build done 21:28, at ~1100, RSS 1.5-2.4 GB).  (4 CPUs; memory is the limit.)
+  target 1 432|333 (14 members, size ~6024, ~32800 tests) build done 21:28, at ~2100, RSS 1.5-2.4 GB).  (4 CPUs; memory is the limit.)
 * Queued (since 2026-12-07 09:20 at the end of jobs_d9.txt, after the fillers): d9_555_B_big and d9_455_dir1_B_big, each alone (sources lam_1 >= 7, size 6000..25000, ~12 GB each).
 * Dropped: d9_455_dir0_B_p4_mid (dir 0, sources lam_1 >= 5, size 3000..6000, subsets of at most 3 members): subsumed by the
   finished lam_1 >= 4 bands d9_455_dir0_B_p5_mid2..mid5 (same test on a superset of members; see README, 2026-11-20).

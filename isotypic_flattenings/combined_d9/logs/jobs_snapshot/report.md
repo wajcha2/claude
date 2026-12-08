@@ -38,15 +38,15 @@
 | d9_455_dir1_B_p5_all | 61 | 59 | 342 | 0 | yes | 113063 |
 | d9_455_dir0_B_p5_mid_all | 44 | 37 | 317 | 0 | yes | 169076 |
 | d9_455_dir0_B_p5_mid2_all | 51 | 39 | 266 | 0 | yes | 299455 |
-| d9_455_dir0_B_p5_mid3_all | 29 | 22 | 0 | 0 | no | 566021 |
+| d9_455_dir0_B_p5_mid3_all | 30 | 22 | 236 | 0 | yes | 635350 |
 | d9_455_dir0_B_p5_mid4_all | 18 | 15 | 0 | 0 | no | 453866 |
 | d9_555_B_p5_mid2_all | 1 | 0 | 0 | 0 | no | 66281 |
 | d9_455_dir1_B_p5_mid2_all | 2 | 2 | 0 | 0 | no | 52125 |
-| d9_455_dir0_B_p5_mid5_all | not started | | | | | |
+| d9_455_dir0_B_p5_mid5_all | 0 | 0 | 0 | 0 | no | 0 |
 | d9_555_B_big | 99 | 57 | 0 | 0 | no | 298535 |
 | d9_455_dir1_B_big | 75 | 46 | 0 | 0 | no | 226783 |
 
-family B, aux 1, not saturated at the lower rank: 1076 lattices (gap = size bound - lower-rank value; values lower/higher rank)
+family B, aux 1, not saturated at the lower rank: 1077 lattices (gap = size bound - lower-rank value; values lower/higher rank)
   d9_455_dir0_B_p5_mid7 famB mn=441|4311 bound 14124 gap 11244 max 2880/2880
   d9_455_dir0_B_p5_mid7 famB mn=4311|441 bound 14124 gap 11244 max 2880/2880
   d9_455_dir0_B_p5_mid7 famB mn=4221|3222 bound 14124 gap 11244 max 2880/2880

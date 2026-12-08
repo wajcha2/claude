@@ -45,6 +45,7 @@ PROTECT = {'d9_455_dir0_B_p5_all': ('n4-5-5_d9_s5_dir0_r8-9_*_ax1_srcb2a8ea26', 
            'd9_455_dir0_B_p5_mid2_all': ('n4-5-5_d9_s5_dir0_r8-9_*_ax1_srcb2a8ea26', 3000, 4000),
            'd9_455_dir0_B_p5_mid3_all': ('n4-5-5_d9_s5_dir0_r8-9_*_ax1_srcb2a8ea26', 4000, 5000),
            'd9_455_dir0_B_p5_mid4_all': ('n4-5-5_d9_s5_dir0_r8-9_*_ax1_srcb2a8ea26', 5000, 6000),
+           'd9_455_dir0_B_p5_mid5_all': ('n4-5-5_d9_s5_dir0_r8-9_*_ax1_srcb2a8ea26', 6000, 8000),
            'd9_555_B_p5_mid2_all': ('n5-5-5_d9_s5_dir0_r9-10_*_ax1_srccb9e46f4', 3000, 4000),
            'd9_455_dir1_B_p5_mid2_all': ('n4-5-5_d9_s5_dir1_r8-9_*_ax1_srccb9e46f4', 3000, 4000)}
 protected = {}

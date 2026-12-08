@@ -108,6 +108,11 @@ d9_555_B_p5_mid2_all @2 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources patter
 # for the 11 lam_1 >= 4 dir-1 targets of size 3000..4000 of d9_455_dir1_B_p5_mid2 (members 5, 5, 9, 10, 13, 14, 15, 16, 16,
 # 16, 16; the four 16-member targets take ~1.5-2 days each).  @2 so that it may start past the blocked @9/@10 jobs.
 d9_455_dir1_B_p5_mid2_all @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000
+# (2026-12-08 00:20) queued ahead of the two big jobs so that d9_455_dir0_B_p5_mid3_all's core passes straight on when it
+# ends (target 30 of 30, expected ~12-08 morning) instead of idling (d9_555_B_big needs the machine alone): every subset for
+# the 57 lam_1 >= 4 dir-0 targets of size 6000..8000 of d9_455_dir0_B_p5_mid5 (11..14 members each), continuing the dir-0
+# every-subset sweep (2000..3000, 3000..4000, 4000..5000, 5000..6000).  A long filler; @3 (sizes above mid4_all's ~2 GB).
+d9_455_dir0_B_p5_mid5_all @3 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 6000 --bmax 8000
 # (2026-12-07 09:20) after the container restart of ~09:16 the runner, finding nothing running, started d9_555_B_big (first
 # waiting job; learned hint 12.0 GB, so it runs alone) and the four every-subset fillers, which were in the middle of
 # targets, had to wait with 3 cores idle.  The two big jobs are meant to run at the end (comment of 2026-11-10), so they

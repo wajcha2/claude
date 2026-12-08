@@ -422,6 +422,9 @@ its flattenings are small, ~9000 tests per hour in the level-g pass) started.
 2026-12-07 ~23:51 UTC: d9_455_dir0_B_p5_mid4_all target 15 (5211|711, 13 members, size 5564) done, 16403 tested (every
 subset at level g and at level 1), no separation (15 of 24; 31429 s); target 16 (522|3222, size ~5670, 12 members, so ~8200
 tests) started.
+2026-12-08 00:20 UTC: queued d9_455_dir0_B_p5_mid5_all (every subset for the 57 lam_1 >= 4 dir-0 targets of size 6000..8000 of
+d9_455_dir0_B_p5_mid5, 11..14 members each; @3) in jobs_d9.txt ahead of the two big jobs, so that the core of
+d9_455_dir0_B_p5_mid3_all (2 targets left) passes straight on to it instead of idling behind d9_555_B_big (12 GB, alone).
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

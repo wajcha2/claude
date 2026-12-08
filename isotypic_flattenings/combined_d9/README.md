@@ -438,6 +438,9 @@ subset at level g and at level 1), no separation (16 of 24; started 23:51 on 12-
 (441|33111, size ~5676, 12 members, so ~8200 tests) started (build done 05:07).
 2026-12-08 ~10:37 UTC: d9_455_dir0_B_p5_mid4_all target 17 (441|33111, 12 members, size 5676) done, 8210 tested (every
 subset at level g and at level 1), no separation (17 of 24; 20097 s); target 18 (33111|441, building) started.
+2026-12-08 ~15:26 UTC: d9_455_dir1_B_p5_mid2_all target 1 (4311|33111, 16 members, size 3008) done, 131101 tested
+(every subset at level g and at level 1), no separation (1 of 11; started 12-01 ~21:10 in part1, paused while the big
+jobs ran, resumed in parts 2..4; 49404 s since the 01:43 resume); target 2 (333|333, size ~3508) started.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

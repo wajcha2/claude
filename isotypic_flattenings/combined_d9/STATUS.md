@@ -227,7 +227,7 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-12-08 23:51 UTC; the first three resumed at 01:43 after a container restart at ~01:42): the every-subset filler
+* Running (2026-12-09 00:17 UTC; all four resumed at 00:15 after a container restart at ~00:15, as mid4_all part6, 555 part5, dir1 part5 and mid5_all part2): the every-subset filler
   d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 19 of 24, target 20 63|4221 (11 members, size ~5756, ~4100 tests), started
   ~21:56, build done 21:59, at ~1500), the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 1 of 14,
   target 2 3222|32211 (16 members, ~131000 tests) started 15:16, at ~95300, level-g pass done ~15:25) and

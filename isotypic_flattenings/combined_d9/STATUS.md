@@ -227,14 +227,14 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-12-09 21:48 UTC; all four resumed at 03:26 after a container restart at ~03:26 (the previous one was at ~00:15), as mid4_all part7, 555 part6, dir1 part6 and mid5_all part3): the every-subset filler
+* Running (2026-12-09 22:39 UTC; all four resumed at 03:26 after a container restart at ~03:26 (the previous one was at ~00:15), as mid4_all part7, 555 part6, dir1 part6 and mid5_all part3): the every-subset filler
   d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 21 of 24, target 22 63|63 (14 members, size ~5944, ~32800 tests) started
-  ~03:18, build done 03:21, enumeration restarted at 03:26, at ~16130), the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 2 of 14 (target 2 3222|32211 done
-  12:24, 131101 tested, maxdrop 0), target 3 32211|51111 (14 members, ~32800 tests) build done 13:01, at ~4700) and
+  ~03:18, build done 03:21, enumeration restarted at 03:26, at ~17100, level-1 pass), the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 2 of 14 (target 2 3222|32211 done
+  12:24, 131101 tested, maxdrop 0), target 3 32211|51111 (14 members, ~32800 tests) build done 13:01, at ~5160) and
   d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 2 of 11, target 3 3321|333 (16 members, size ~3508, ~131000 tests) started
-  ~16:11, build done 17:01, at ~36490), both resumed from their checkpoints, and, since d9_455_dir0_B_p5_mid3_all finished at
+  ~16:11, build done 17:01, at ~37490), both resumed from their checkpoints, and, since d9_455_dir0_B_p5_mid3_all finished at
   21:18, d9_455_dir0_B_p5_mid5_all (dir 0, size 6000..8000, every subset; 57 targets, 11..14 members; part1 started 21:18,
-  target 1 432|333 (14 members, size ~6024, ~32800 tests) build done 21:28, at ~23570 (level-g pass done, level-1 pass running), RSS 1.0-2.4 GB).  (4 CPUs; memory is the limit.)
+  target 1 432|333 (14 members, size ~6024, ~32800 tests) build done 21:28, at ~25000 (level-g pass done, level-1 pass running), RSS 1.0-2.4 GB).  (4 CPUs; memory is the limit.)
 * Queued (since 2026-12-07 09:20 at the end of jobs_d9.txt, after the fillers): d9_555_B_big and d9_455_dir1_B_big, each alone (sources lam_1 >= 7, size 6000..25000, ~12 GB each).
 * Dropped: d9_455_dir0_B_p4_mid (dir 0, sources lam_1 >= 5, size 3000..6000, subsets of at most 3 members): subsumed by the
   finished lam_1 >= 4 bands d9_455_dir0_B_p5_mid2..mid5 (same test on a superset of members; see README, 2026-11-20).

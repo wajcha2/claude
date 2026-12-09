@@ -5711,3 +5711,19 @@ lam=((5, 3, 2), (5, 3, 1, 1), (4, 3, 2, 1)) g=54 dims=(300, 1701, 1024)  H1:300/
 # blocks: Z-first (2708 x 3) of 2708 x 2708, 6.18e+11 flops, largest intermediate 1.83e+07
 # blocks: Z-first (2708 x 22) of 2708 x 2708, 1.24e+11 flops, largest intermediate 2.98e+07
 # blocks: Z-first (2708 x 3) of 2708 x 2708, 4.34e+11 flops, largest intermediate 2.03e+07
+# blocks: Z-first (2708 x 3) of 2708 x 2708, 5.98e+11 flops, largest intermediate 2.03e+07
+#partial ((5, 2, 2, 1), (5, 3, 2), (5, 2, 1, 1, 1)) next=2 res={(0, 'gen'): (70, 70), (0, 'Hstack'): (70, 70), (1, 'gen'): (2700, 2700), (1, 'Hstack'): (2700, 2700)} spans=[30, 30] secs=9243.5 state={'bit_generator': 'PCG64', 'state': {'state': 186042965327153052278402192743895028025, 'inc': 24442221002420305344265902967218569555}, 'has_uint32': 0, 'uinteger': 1764269548}
+# blocks: Z-first (232 x 116) of 232 x 232, 8.73e+08 flops, largest intermediate 1.96e+07
+lam=((5, 2, 2, 1), (5, 3, 2), (5, 2, 1, 1, 1)) g=30 dims=(70, 2700, 224)  H1:70/70 g1:70/70 H2:2700/2700 g2:2700/2700 H3:224/224 g3:224/224  span=30,30,30 cost=2.22e+08 (9273.2s)
+# blocks: Z-first (134 x 67) of 134 x 134, 8.41e+08 flops, largest intermediate 9.19e+06
+# blocks: Z-first (134 x 34) of 134 x 134, 7.88e+08 flops, largest intermediate 2.23e+06
+# blocks: Z-first (134 x 67) of 134 x 134, 2.70e+09 flops, largest intermediate 9.19e+06
+# blocks: Z-first (134 x 67) of 134 x 134, 1.31e+09 flops, largest intermediate 4.36e+06
+# blocks: Z-first (134 x 67) of 134 x 134, 1.35e+09 flops, largest intermediate 1.76e+06
+# blocks: Z-first (134 x 67) of 134 x 134, 1.31e+09 flops, largest intermediate 7.03e+06
+# blocks: Z-first (134 x 67) of 134 x 134, 4.37e+09 flops, largest intermediate 1.16e+07
+#partial ((4, 4, 2), (6, 3, 1), (4, 3, 1, 1, 1)) next=1 res={(0, 'gen'): (126, 126), (0, 'Hstack'): (126, 126)} spans=[10] secs=18.5 state={'bit_generator': 'PCG64', 'state': {'state': 335659353861902754181632768628711489740, 'inc': 340037316037967910521846009279813335149}, 'has_uint32': 0, 'uinteger': 3119951632}
+# blocks: Y-first (10 x 4733) of 4733 x 4733, 1.11e+12 flops, largest intermediate 2.42e+07
+# blocks: Z-first (4733 x 3) of 4733 x 4733, 1.05e+12 flops, largest intermediate 2.84e+07
+# blocks: Y-first (3 x 4733) of 4733 x 4733, 4.40e+12 flops, largest intermediate 2.04e+07
+# blocks: Y-first (1 x 2367) of 4733 x 4733, 4.34e+12 flops, largest intermediate 4.85e+06

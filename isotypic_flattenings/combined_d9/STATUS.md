@@ -227,14 +227,14 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-12-09 02:30 UTC; all four resumed at 00:15 after a container restart at ~00:15, as mid4_all part6, 555 part5, dir1 part5 and mid5_all part2): the every-subset filler
-  d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 20 of 24, target 21 4221|63 (11 members, size ~5756, ~4100 tests) started
-  ~00:42, build done 00:46, at ~1500), the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 1 of 14,
-  target 2 3222|32211 (16 members, ~131000 tests) started 15:16, at ~104100, level-g pass done ~15:25) and
+* Running (2026-12-09 03:22 UTC; all four resumed at 00:15 after a container restart at ~00:15, as mid4_all part6, 555 part5, dir1 part5 and mid5_all part2): the every-subset filler
+  d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 21 of 24, target 22 63|63 started
+  ~03:18, building (14 basis lines by 03:21)), the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 1 of 14,
+  target 2 3222|32211 (16 members, ~131000 tests) started 15:16, at ~107300, level-g pass done ~15:25) and
   d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 2 of 11, target 3 3321|333 (16 members, size ~3508, ~131000 tests) started
-  ~16:11, build done 17:01, at ~14300), both resumed from their checkpoints, and, since d9_455_dir0_B_p5_mid3_all finished at
+  ~16:11, build done 17:01, at ~15700), both resumed from their checkpoints, and, since d9_455_dir0_B_p5_mid3_all finished at
   21:18, d9_455_dir0_B_p5_mid5_all (dir 0, size 6000..8000, every subset; 57 targets, 11..14 members; part1 started 21:18,
-  target 1 432|333 (14 members, size ~6024, ~32800 tests) build done 21:28, at ~4600, RSS 1.2-2.4 GB).  (4 CPUs; memory is the limit.)
+  target 1 432|333 (14 members, size ~6024, ~32800 tests) build done 21:28, at ~5600, RSS 1.2-2.4 GB).  (4 CPUs; memory is the limit.)
 * Queued (since 2026-12-07 09:20 at the end of jobs_d9.txt, after the fillers): d9_555_B_big and d9_455_dir1_B_big, each alone (sources lam_1 >= 7, size 6000..25000, ~12 GB each).
 * Dropped: d9_455_dir0_B_p4_mid (dir 0, sources lam_1 >= 5, size 3000..6000, subsets of at most 3 members): subsumed by the
   finished lam_1 >= 4 bands d9_455_dir0_B_p5_mid2..mid5 (same test on a superset of members; see README, 2026-11-20).

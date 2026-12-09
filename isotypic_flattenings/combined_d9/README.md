@@ -453,6 +453,7 @@ jobs ran, resumed in parts 2..4; 49404 s since the 01:43 resume); target 2 (333|
 2026-12-09 00:46 UTC: resume verified: each new part loaded its build checkpoint and its enum checkpoint at or beyond the last values seen before the restart (mid4_all part6 at 2047 subsets, the level-g pass of target 20 complete; mid5_all part2 at 2379; 555 part5 at 96595; dir1 part5 at 10850), the tested counts grow again, and no finished target was re-tested.  Memory peak during the four reloads 7.9 GB.
 2026-12-09 ~00:42 UTC: d9_455_dir0_B_p5_mid4_all target 20 (63|4221, 11 members, size 5756) done, 4113 tested (every subset at level g and at level 1), no separation (20 of 24; started ~21:56 on 12-08, 1586 s since the 00:15 resume); target 21 (4221|63, building) started.
 2026-12-09 01:38 UTC: d9_455_dir0_B_p5_mid4_all target 21 (4221|63) has 11 members and size ~5756 (build done 00:46, ~4113 tests); 715 tested at 01:36 (should finish ~03:40).
+2026-12-09 ~03:18 UTC: d9_455_dir0_B_p5_mid4_all target 21 (4221|63, 11 members, size 5756) done, 4113 tested (every subset at level g and at level 1), no separation (21 of 24; 9375 s, started ~00:42); target 22 (63|63, building, 14 basis lines by 03:21) started.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

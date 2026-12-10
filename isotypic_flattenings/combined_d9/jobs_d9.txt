@@ -113,6 +113,13 @@ d9_455_dir1_B_p5_mid2_all @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 
 # the 57 lam_1 >= 4 dir-0 targets of size 6000..8000 of d9_455_dir0_B_p5_mid5 (11..14 members each), continuing the dir-0
 # every-subset sweep (2000..3000, 3000..4000, 4000..5000, 5000..6000).  A long filler; @3 (sizes above mid4_all's ~2 GB).
 d9_455_dir0_B_p5_mid5_all @3 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 6000 --bmax 8000
+# (2026-12-10 20:10) d9_455_dir0_B_p5_mid4_all done (no separation, 20:08); the runner then ran three jobs with the two big
+# jobs blocked by memory (~12 GB each), so one core idle.  The next every-subset band for it: the 36 lam_1 >= 4 dir-0 targets of
+# size 8000..11000 of d9_455_dir0_B_p5_mid6 (11..14 members each, so all are exhaustive), next to mid5_all (6000..8000).  dir 0
+# rather than 5x5x5 / dir 1 size 4000..5000: those built their 16-member targets at 5.4-7.8 GB RSS (OOM kill of
+# d9_555_B_p5_mid3 on 11-23), too much next to three running jobs; d9_455_dir0_B_p5_mid6 ran at @2.  cache_gc PROTECT band
+# 8000..11000.  Before the big jobs so that it starts now (@3: 7.2 GB reserved + 3 <= 13.5).
+d9_455_dir0_B_p5_mid6_all @3 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 8000 --bmax 11000
 # (2026-12-07 09:20) after the container restart of ~09:16 the runner, finding nothing running, started d9_555_B_big (first
 # waiting job; learned hint 12.0 GB, so it runs alone) and the four every-subset fillers, which were in the middle of
 # targets, had to wait with 3 cores idle.  The two big jobs are meant to run at the end (comment of 2026-11-10), so they

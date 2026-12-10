@@ -134,6 +134,13 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
   jobs; most 14-member targets took 8-33 h each).  With d9_455_dir0_B_p5_all, _mid_all and _mid2_all: every subset for all
   lam_1 >= 4 dir-0 targets of size <= 5000.
 
+* **d9_455_dir0_B_p5_mid4_all** (4x5x5, source the C^4 factor, rank 8 vs 9; sources lam_1 >= 4 (14); family B, aux 1): the 24
+  targets of compressed size 5000..6000 (sizes 5100..6000; members per target: 4 with 11, 14 with 12, 3 with 13, 3 with 14), with
+  EVERY subset of the members at the levels 1 and g (`--exhaust 14`, no `--maxsub`), 278970 subsets ("tested", summed over the 24
+  famB lines): **no separation** (largest drop 0).  2026-12-10 20:08 UTC (started 2026-12-01 03:50; 9 parts, resumed after the
+  container restarts and while paused for the big jobs; the 14-member targets took ~20-30 h each).  With d9_455_dir0_B_p5_all,
+  _mid_all, _mid2_all and _mid3_all: every subset for all lam_1 >= 4 dir-0 targets of size <= 6000.
+
 * **d9_455_dir1_A1** (family A of a C^5 source, all three sources (7,1,1), (8,1), (7,2)) (4x5x5, source a C^5 factor, rank 8 vs 9; family A aux 1, one pass without a flattening
   cache): 55 members (159 of 214 left out as saturated per the dir-1 B logs; 3 more saturated), all named groups, 1326 pairs,
   1000 triples, 100 random subsets and every all-but-one sum at levels 1 and g, 2616 subsets: **no separation** (largest drop 0;
@@ -227,15 +234,15 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-12-10 19:33 UTC; all four resumed at 18:56 from their checkpoints after a container restart at ~18:55 (the previous one was at ~00:08), as mid4_all part9, 555 part8, dir1 part8 and mid5_all part5; resume verified at 19:33): the every-subset filler
-  d9_455_dir0_B_p5_mid4_all (dir 0, size 5000..6000; 23 of 24 (target 23 522|51111 done ~13:15, 8210 tested, maxdrop 0), target 24 (the last)
-  51111|522 (12 members, ~8200 tests) build done 13:20, at ~5350, level-g pass done 18:50), the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 2 of 14 (target 2 3222|32211 done
+* Running (2026-12-10 20:11 UTC; all four resumed at 18:56 from their checkpoints after a container restart at ~18:55 (the previous one was at ~00:08), as 555 part8, dir1 part8 and mid5_all part5 (and mid4_all part9, which finished the job at 20:08); resume verified at 19:33; mid6_all part1 since 20:10):
+  the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 2 of 14 (target 2 3222|32211 done
   12:24, 131101 tested, maxdrop 0), target 3 32211|51111 (14 members, ~32800 tests) build done 13:01, at ~19380, in the level-1 pass) and
   d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 2 of 11, target 3 3321|333 (16 members, size ~3508, ~131000 tests) started
   ~16:11, build done 17:01, at ~61900), both resumed from their checkpoints, and, since d9_455_dir0_B_p5_mid3_all finished at
   21:18, d9_455_dir0_B_p5_mid5_all (dir 0, size 6000..8000, every subset; 57 targets, 11..14 members; part1 started 21:18,
   target 1 432|333 done 01:39 (32787 tested, maxdrop 0); target 2 333|432 (14 members, size ~6024, ~32800 tests) build done 01:47,
-  at ~13430, RSS 1.0-2.8 GB).  (4 CPUs; memory is the limit.)
+  at ~13430, RSS 1.0-2.8 GB), and, since mid4_all finished at 20:08, d9_455_dir0_B_p5_mid6_all (dir 0, size 8000..11000, every
+  subset; 36 targets, 11..14 members; part1 started 20:10, @3).  (4 CPUs; memory is the limit.)
 * Queued (since 2026-12-07 09:20 at the end of jobs_d9.txt, after the fillers): d9_555_B_big and d9_455_dir1_B_big, each alone (sources lam_1 >= 7, size 6000..25000, ~12 GB each).
 * Dropped: d9_455_dir0_B_p4_mid (dir 0, sources lam_1 >= 5, size 3000..6000, subsets of at most 3 members): subsumed by the
   finished lam_1 >= 4 bands d9_455_dir0_B_p5_mid2..mid5 (same test on a superset of members; see README, 2026-11-20).

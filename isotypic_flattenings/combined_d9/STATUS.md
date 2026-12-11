@@ -234,15 +234,15 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-12-11 21:22 UTC; all four resumed at 00:57 from their checkpoints after a container restart at ~00:57 (the previous one was at ~18:55 on 12-10), as 555 part9, dir1 part9, mid5_all part6 and mid6_all part2; resume verified at 01:34):
+* Running (2026-12-11 22:13 UTC; all four resumed at 00:57 from their checkpoints after a container restart at ~00:57 (the previous one was at ~18:55 on 12-10), as 555 part9, dir1 part9, mid5_all part6 and mid6_all part2; resume verified at 01:34):
   the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 3 of 14 (target 3 32211|51111 done
-  ~02:03 on 12-11, 32791 tested, maxdrop 0), target 4 32211|3222 (16 members, size 3158, ~131100 tests) build done 03:33, at ~21200) and
+  ~02:03 on 12-11, 32791 tested, maxdrop 0), target 4 32211|3222 (16 members, size 3158, ~131100 tests) build done 03:33, at ~22200) and
   d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 2 of 11, target 3 3321|333 (16 members, size ~3508, ~131000 tests) started
-  ~16:11, build done 17:01, at ~126700), both resumed from their checkpoints, and, since d9_455_dir0_B_p5_mid3_all finished at
+  ~16:11, build done 17:01, at ~128700), both resumed from their checkpoints, and, since d9_455_dir0_B_p5_mid3_all finished at
   21:18, d9_455_dir0_B_p5_mid5_all (dir 0, size 6000..8000, every subset; 57 targets, 11..14 members; part1 started 21:18,
   target 2 333|432 done ~04:05 on 12-11 (2 of 57, 32787 tested, maxdrop 0); target 3 333|3321 (14 members, size 6024, ~32800 tests)
-  build done 04:14, at ~14300, RSS 1.3-4.3 GB), and, since mid4_all finished at 20:08, d9_455_dir0_B_p5_mid6_all (dir 0, size 8000..11000, every
-  subset; 36 targets, 11..14 members; part1 started 20:10, @3; targets 1 621|3321 and 2 3321|621 done ~03:06 and ~11:12 on 12-11 (2 of 36, 4113 tested each, maxdrop 0); target 3 5211|3222 (12 members, size 8252, ~8210 tests) build done 11:40, at ~2980, RSS ~1.2-4.3 GB).  (4 CPUs; memory is the limit.)
+  build done 04:14, at ~15100, RSS 1.3-4.3 GB), and, since mid4_all finished at 20:08, d9_455_dir0_B_p5_mid6_all (dir 0, size 8000..11000, every
+  subset; 36 targets, 11..14 members; part1 started 20:10, @3; targets 1 621|3321 and 2 3321|621 done ~03:06 and ~11:12 on 12-11 (2 of 36, 4113 tested each, maxdrop 0); target 3 5211|3222 (12 members, size 8252, ~8210 tests) build done 11:40, at ~3220, RSS ~1.2-4.3 GB).  (4 CPUs; memory is the limit.)
 * Queued (since 2026-12-07 09:20 at the end of jobs_d9.txt, after the fillers): d9_555_B_big and d9_455_dir1_B_big, each alone (sources lam_1 >= 7, size 6000..25000, ~12 GB each).
 * Dropped: d9_455_dir0_B_p4_mid (dir 0, sources lam_1 >= 5, size 3000..6000, subsets of at most 3 members): subsumed by the
   finished lam_1 >= 4 bands d9_455_dir0_B_p5_mid2..mid5 (same test on a superset of members; see README, 2026-11-20).

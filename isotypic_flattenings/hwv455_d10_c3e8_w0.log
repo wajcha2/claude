@@ -6654,3 +6654,24 @@ lam=((4, 4, 1, 1), (5, 3, 2), (5, 3, 1, 1)) g=23 dims=(50, 2700, 1701)  H1:50/50
 # blocks: Z-first (2708 x 3) of 2708 x 2708, 6.85e+11 flops, largest intermediate 2.03e+07
 # blocks: Z-first (2708 x 3) of 2708 x 2708, 5.15e+11 flops, largest intermediate 2.03e+07
 # blocks: Z-first (2708 x 3) of 2708 x 2708, 5.29e+11 flops, largest intermediate 2.03e+07
+#partial ((5, 3, 1, 1), (5, 3, 2), (5, 2, 1, 1, 1)) next=2 res={(0, 'gen'): (126, 126), (0, 'Hstack'): (126, 126), (1, 'gen'): (2700, 2700), (1, 'Hstack'): (2700, 2700)} spans=[32, 32] secs=14542.4 state={'bit_generator': 'PCG64', 'state': {'state': 55654541064921802597606198893814291369, 'inc': 159628296554821707443430599549382661073}, 'has_uint32': 0, 'uinteger': 2103040726}
+lam=((5, 3, 1, 1), (5, 3, 2), (5, 2, 1, 1, 1)) g=32 dims=(126, 2700, 224)  H1:126/126 g1:126/126 H2:2700/2700 g2:2700/2700 H3:224/224 g3:224/224  span=32,32,32 cost=2.37e+08 (14572.5s)
+#partial ((5, 2, 2, 1), (5, 4, 1), (5, 4, 1)) next=1 res={(0, 'gen'): (70, 70), (0, 'Hstack'): (70, 70)} spans=[13] secs=2.6 state={'bit_generator': 'PCG64', 'state': {'state': 199132153153757548480812677536343533350, 'inc': 18742042739316420656322740323151204775}, 'has_uint32': 1, 'uinteger': 1310020309}
+# blocks: Z-first (3032 x 95) of 3032 x 3032, 8.78e+10 flops, largest intermediate 2.30e+07
+# blocks: Z-first (3032 x 95) of 3032 x 3032, 8.03e+10 flops, largest intermediate 2.30e+07
+# blocks: Z-first (3032 x 24) of 3032 x 3032, 1.15e+11 flops, largest intermediate 2.91e+07
+# blocks: Y-first (6 x 3032) of 3032 x 3032, 7.74e+11 flops, largest intermediate 1.86e+07
+# blocks: Z-first (3032 x 24) of 3032 x 3032, 1.98e+11 flops, largest intermediate 2.33e+07
+# blocks: Z-first (3032 x 12) of 3032 x 3032, 1.98e+11 flops, largest intermediate 2.91e+07
+# blocks: Y-first (6 x 3032) of 3032 x 3032, 5.31e+11 flops, largest intermediate 1.86e+07
+# blocks: Z-first (3032 x 2) of 3032 x 3032, 1.07e+12 flops, largest intermediate 3.03e+07
+# blocks: Z-first (3032 x 12) of 3032 x 3032, 6.24e+11 flops, largest intermediate 1.82e+07
+# blocks: Y-first (12 x 3032) of 3032 x 3032, 6.41e+11 flops, largest intermediate 1.86e+07
+# blocks: Z-first (3032 x 12) of 3032 x 3032, 7.32e+11 flops, largest intermediate 1.86e+07
+# blocks: Y-first (12 x 3032) of 3032 x 3032, 2.52e+11 flops, largest intermediate 1.86e+07
+# blocks: Z-first (3032 x 12) of 3032 x 3032, 6.27e+11 flops, largest intermediate 1.82e+07
+# blocks: Z-first (3032 x 24) of 3032 x 3032, 1.14e+11 flops, largest intermediate 3.27e+07
+# blocks: Z-first (3032 x 95) of 3032 x 3032, 9.99e+10 flops, largest intermediate 2.59e+07
+# blocks: Z-first (3032 x 24) of 3032 x 3032, 1.37e+11 flops, largest intermediate 3.27e+07
+# blocks: Y-first (6 x 3032) of 3032 x 3032, 9.82e+11 flops, largest intermediate 2.36e+07
+# blocks: Z-first (3032 x 12) of 3032 x 3032, 2.49e+11 flops, largest intermediate 2.95e+07

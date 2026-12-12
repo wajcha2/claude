@@ -15,6 +15,7 @@ usage: python3 comb_search.py n d r_1,r_2[,r_3..] [options]   (separations r_i v
   --resume L1:L2     skip lattices / components already summarised in these logs (after a restart)
   --skip-mirror      family B: skip (nu, mu) once (mu, nu) is done (equal target dimensions only: a symmetry)
   --enum-undo        with --exhaust: one working basis per rank, undone on the way back (memory ~ncols^2, not depth x that)
+  --direct-skip      skip the subsets of a lattice whose full sum is direct on the lowest rank (no drop possible)
   --emax E           family E: skip (k, l) whose sampled matrix has more than E entries (default 4e7)
 Every subset S tested is a flattening; '*** SEPARATES' marks dim on rank r_low < dim on rank r_high (exact = the
 sample sizes guarantee the exact rank).  Ranks are nondecreasing in r (semicontinuity); every consecutive pair of the rank list is checked.
@@ -46,6 +47,7 @@ ap.add_argument('--a-exclude', default='', help='family A: JSON file {source: ["
 ap.add_argument('--cache', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'cache'))
 ap.add_argument('--only-lam', default=''); ap.add_argument('--only-mn', default='')
 ap.add_argument('--resume', default='', help='log1:log2: skip lattices / components already summarised there')
+ap.add_argument('--direct-skip', action='store_true', help='before --allsub / --exhaust / the sampled tests: if the full-level sum of the members is direct on the lowest rank and no single drops, report the lattice with maxdrop 0 and skip its subsets (no subset at any level can drop then; see search())')
 ap.add_argument('--enum-undo', action='store_true', help='with --exhaust: the depth-first walk keeps one working RREF basis per rank, updated in place and undone on the way back, instead of a copy per depth (same dims; memory about ncols^2 x 4 bytes per rank instead of up to depth times that: 4,5,5 d = 9 dir 0 family B 621|6111, 14 members, ncols 8588, was OOM-killed at 7.8 GB, 2026-12-12)')
 ap.add_argument('--skip-mirror', action='store_true', help='family B: skip target (nu, mu) once (mu, nu) is done in this run or in a --resume log.  Only when the two target factors have equal dimension (4,5,5 dir 0; n,n,n): swapping them is then a symmetry of the secant varieties, so a target and its mirror have the same members, sizes and ranks (all 1337 mirror pairs of the d9 logs of such formats agree, 2026-12-12)')
 args = ap.parse_args()
@@ -169,6 +171,21 @@ def search(fam, rng):
         one = [(x, 1) for x in members]
         if m <= 1:
             return tested[0], best, singles, {}
+    if args.direct_skip and m >= 2:
+        # --direct-skip (2026-12-12): if the members' full-level subspaces form a direct sum on the lowest rank (dim of the
+        # sum = sum of the single dims) and no single drops, no subset at any level can drop: a sub-sum of subspaces
+        # U_x <= V_x (the levels are nested) of a direct sum is direct, so for every such sum S
+        # dim_r0(S) = sum of its single dims = the same sum on every higher rank (the singles do not drop) >= dim_r(S) >= dim_r0(S)
+        # (dims are nondecreasing in r).  One rank of the full sum instead of the subset walk.  4,5,5 d = 9 dir 0: every
+        # finished every-subset target of size 5000..8300 except three is direct (README 2026-12-12 20:30).
+        dfull = test(full, 'all')
+        s0 = sum(singles[s][0] for s in full)
+        if all(len(set(v)) == 1 for v in singles.values()) and dfull[0] == s0:
+            d1 = test(one, 'all:1')
+            print('#   direct on rank %d: the sum of the %d members at the full level has dim %d = the sum of the single dims '
+                  '(level 1: %d): no subset at any level can drop, subset walk skipped' % (ranks[0], m, dfull[0], d1[0]))
+            sys.stdout.flush()
+            return tested[0], best, singles, {'all': dfull, 'all:1': d1}
     if m <= args.allsub:
         # every nonempty subset with every combination of the members' levels (1 and g: mixed levels included), each by
         # a direct rank (fam.dims, blocked modrank) -- for small lattices this is much faster than the RREF walk

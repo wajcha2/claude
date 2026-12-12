@@ -103,11 +103,14 @@ d9_455_dir0_B_p5_mid4_all @2 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 
 # (2026-12-01 11:45) d9_555_B_p5_mid_all done (no separation): its core takes the next 5x5x5 every-subset band, the 14
 # lam_1 >= 4 targets of size 3000..4000 of d9_555_B_p5_mid2 (5..16 members; the two 16-member ones take ~1.5 days each).
 # @2 so that it may start past the blocked @10 job (real RSS of the 2000..3000 band was ~2.3 GB).
-d9_555_B_p5_mid2_all @2 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000 --skip-mirror
+# 2026-12-12 23:10: --enum-undo --direct-skip --free-skip --prune-sat (README 2026-12-12 23:10): a prefix of the walk that
+# reaches the full sum's dim on the lowest rank (when the full sum does not drop) has a subtree without drops, counted
+# not walked; these saturated targets have members whose level-g single already has the full dim.
+d9_555_B_p5_mid2_all @2 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000 --skip-mirror --enum-undo --direct-skip --free-skip --prune-sat
 # (2026-12-01 20:13) queued ahead of d9_455_dir1_B_p5_mid_all's end (~21:00) so that its core passes straight on: every subset
 # for the 11 lam_1 >= 4 dir-1 targets of size 3000..4000 of d9_455_dir1_B_p5_mid2 (members 5, 5, 9, 10, 13, 14, 15, 16, 16,
 # 16, 16; the four 16-member targets take ~1.5-2 days each).  @2 so that it may start past the blocked @9/@10 jobs.
-d9_455_dir1_B_p5_mid2_all @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000
+d9_455_dir1_B_p5_mid2_all @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000 --enum-undo --direct-skip --free-skip --prune-sat
 # (2026-12-08 00:20) queued ahead of the two big jobs so that d9_455_dir0_B_p5_mid3_all's core passes straight on when it
 # ends (target 30 of 30, expected ~12-08 morning) instead of idling (d9_555_B_big needs the machine alone): every subset for
 # the 57 lam_1 >= 4 dir-0 targets of size 6000..8000 of d9_455_dir0_B_p5_mid5 (11..14 members each), continuing the dir-0
@@ -115,7 +118,7 @@ d9_455_dir1_B_p5_mid2_all @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 
 # 2026-12-12 21:10: mid5_all (and mid6_all) also run with --direct-skip: a lattice whose full-level sum is direct on rank 8
 # (and no single drops) cannot drop on any subset at any level, so its subset walk is skipped (README 2026-12-12 21:10;
 # 4,5,5 6 6,7 dir 0 family B: 60 of 93 lattices skipped, all maxdrops and separations unchanged).  Also --enum-undo.
-d9_455_dir0_B_p5_mid5_all @3 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 6000 --bmax 8000 --skip-mirror --enum-undo --direct-skip
+d9_455_dir0_B_p5_mid5_all @3 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 6000 --bmax 8000 --skip-mirror --enum-undo --direct-skip --free-skip --prune-sat
 # (2026-12-10 20:10) d9_455_dir0_B_p5_mid4_all done (no separation, 20:08); the runner then ran three jobs with the two big
 # jobs blocked by memory (~12 GB each), so one core idle.  The next every-subset band for it: the 36 lam_1 >= 4 dir-0 targets of
 # size 8000..11000 of d9_455_dir0_B_p5_mid6 (11..14 members each, so all are exhaustive), next to mid5_all (6000..8000).  dir 0
@@ -127,7 +130,7 @@ d9_455_dir0_B_p5_mid5_all @3 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 
 # per rank, undone on the way back (same dims: identical on 621|6111 restricted to 6 members, on 3 6 3,4 family B all 49
 # lattices).  The other running jobs keep their lines: the runner recognises running jobs by their exact arguments, so a
 # changed line would launch a duplicate.  Add --enum-undo to them only when none of them runs (e.g. at a container restart).
-d9_455_dir0_B_p5_mid6_all @4.5 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 8000 --bmax 11000 --skip-mirror --enum-undo --direct-skip
+d9_455_dir0_B_p5_mid6_all @4.5 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 8000 --bmax 11000 --skip-mirror --enum-undo --direct-skip --free-skip --prune-sat
 # (2026-12-07 09:20) after the container restart of ~09:16 the runner, finding nothing running, started d9_555_B_big (first
 # waiting job; learned hint 12.0 GB, so it runs alone) and the four every-subset fillers, which were in the middle of
 # targets, had to wait with 3 cores idle.  The two big jobs are meant to run at the end (comment of 2026-11-10), so they

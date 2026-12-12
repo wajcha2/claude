@@ -13,6 +13,7 @@ usage: python3 comb_search.py n d r_1,r_2[,r_3..] [options]   (separations r_i v
   --seed s (default 5: the tensors of sweep_fast.py with the same seed and rank list), --cache DIR (default live/cache)
   --only-lam "lam;lam"  restrict family A to these sources;  --only-mn "mu|nu;..."  restrict family B
   --resume L1:L2     skip lattices / components already summarised in these logs (after a restart)
+  --skip-mirror      family B: skip (nu, mu) once (mu, nu) is done (equal target dimensions only: a symmetry)
   --emax E           family E: skip (k, l) whose sampled matrix has more than E entries (default 4e7)
 Every subset S tested is a flattening; '*** SEPARATES' marks dim on rank r_low < dim on rank r_high (exact = the
 sample sizes guarantee the exact rank).  Ranks are nondecreasing in r (semicontinuity); every consecutive pair of the rank list is checked.
@@ -44,6 +45,7 @@ ap.add_argument('--a-exclude', default='', help='family A: JSON file {source: ["
 ap.add_argument('--cache', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'cache'))
 ap.add_argument('--only-lam', default=''); ap.add_argument('--only-mn', default='')
 ap.add_argument('--resume', default='', help='log1:log2: skip lattices / components already summarised there')
+ap.add_argument('--skip-mirror', action='store_true', help='family B: skip target (nu, mu) once (mu, nu) is done in this run or in a --resume log.  Only when the two target factors have equal dimension (4,5,5 dir 0; n,n,n): swapping them is then a symmetry of the secant varieties, so a target and its mirror have the same members, sizes and ranks (all 1337 mirror pairs of the d9 logs of such formats agree, 2026-12-12)')
 args = ap.parse_args()
 LatticeFamily.skip_saturated = not args.keepsat
 LatticeFamily.single_pass = args.single_pass
@@ -364,12 +366,24 @@ if 'B' in fams:
         a, b = s.split('|')
         return tuple(tuple(int(c) for c in x) for x in (a, b))
     only = [parse_mn(s) for s in args.only_mn.split(';') if s]
+    tdims = [ns[i] for i in range(3) if i != args.dir]
+    mirror_ok = args.skip_mirror and tdims[0] == tdims[1]
+    if args.skip_mirror and not mirror_ok:
+        print('# --skip-mirror ignored: the target factors have unequal dimensions %s' % tdims); sys.stdout.flush()
+    seen = set()                        # (aux, mn) summarised in this run
     for mn in sorted(ctx.targets, key=lambda mn: ctx.K[mn]):
         if only and mn not in only:
             continue
         for aux in auxes:
             if ('B', aux, '%s|%s' % (fmt(mn[0]), fmt(mn[1]))) in DONE:
                 continue
+            if mirror_ok and mn[0] != mn[1]:
+                mkey = '%s|%s' % (fmt(mn[1]), fmt(mn[0]))
+                if ('B', aux, mkey) in DONE or (aux, mn[::-1]) in seen:
+                    print('famB mn=%s|%s aux=%d SKIPPED (mirror of %s, done: same members and ranks under the swap of the two target factors)'
+                          % (fmt(mn[0]), fmt(mn[1]), aux, mkey))
+                    sys.stdout.flush()
+                    continue
             t0 = time.time()
             nmem = sum(1 for lam in ctx.sources if (lam,) + mn in ctx.g)
             bound = min(aux * (ctx.K[mn] - 8), ctx.capB[mn])
@@ -382,6 +396,7 @@ if 'B' in fams:
             res = search(fam, np.random.default_rng([args.seed, 22, aux] + list(mn[0]) + [0] + list(mn[1])))
             summary(fam, *res, time.time() - t0)
             fam.ckpt_cleanup()
+            seen.add((aux, mn))
         ctx.drop()
 if 'E' in fams:
     for tri in sorted(ctx.g, key=lambda t: ctx.g[t] * ctx.N1[t[0]] * ctx.K[t[1:]]):

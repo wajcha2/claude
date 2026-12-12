@@ -103,7 +103,7 @@ d9_455_dir0_B_p5_mid4_all @2 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 
 # (2026-12-01 11:45) d9_555_B_p5_mid_all done (no separation): its core takes the next 5x5x5 every-subset band, the 14
 # lam_1 >= 4 targets of size 3000..4000 of d9_555_B_p5_mid2 (5..16 members; the two 16-member ones take ~1.5 days each).
 # @2 so that it may start past the blocked @10 job (real RSS of the 2000..3000 band was ~2.3 GB).
-d9_555_B_p5_mid2_all @2 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000
+d9_555_B_p5_mid2_all @2 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000 --skip-mirror
 # (2026-12-01 20:13) queued ahead of d9_455_dir1_B_p5_mid_all's end (~21:00) so that its core passes straight on: every subset
 # for the 11 lam_1 >= 4 dir-1 targets of size 3000..4000 of d9_455_dir1_B_p5_mid2 (members 5, 5, 9, 10, 13, 14, 15, 16, 16,
 # 16, 16; the four 16-member targets take ~1.5-2 days each).  @2 so that it may start past the blocked @9/@10 jobs.
@@ -112,17 +112,21 @@ d9_455_dir1_B_p5_mid2_all @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 
 # ends (target 30 of 30, expected ~12-08 morning) instead of idling (d9_555_B_big needs the machine alone): every subset for
 # the 57 lam_1 >= 4 dir-0 targets of size 6000..8000 of d9_455_dir0_B_p5_mid5 (11..14 members each), continuing the dir-0
 # every-subset sweep (2000..3000, 3000..4000, 4000..5000, 5000..6000).  A long filler; @3 (sizes above mid4_all's ~2 GB).
-d9_455_dir0_B_p5_mid5_all @3 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 6000 --bmax 8000
+d9_455_dir0_B_p5_mid5_all @3 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 6000 --bmax 8000 --skip-mirror
 # (2026-12-10 20:10) d9_455_dir0_B_p5_mid4_all done (no separation, 20:08); the runner then ran three jobs with the two big
 # jobs blocked by memory (~12 GB each), so one core idle.  The next every-subset band for it: the 36 lam_1 >= 4 dir-0 targets of
 # size 8000..11000 of d9_455_dir0_B_p5_mid6 (11..14 members each, so all are exhaustive), next to mid5_all (6000..8000).  dir 0
 # rather than 5x5x5 / dir 1 size 4000..5000: those built their 16-member targets at 5.4-7.8 GB RSS (OOM kill of
 # d9_555_B_p5_mid3 on 11-23), too much next to three running jobs; d9_455_dir0_B_p5_mid6 ran at @2.  cache_gc PROTECT band
 # 8000..11000.  Before the big jobs so that it starts now (@3: 7.2 GB reserved + 3 <= 13.5).
-d9_455_dir0_B_p5_mid6_all @3 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 8000 --bmax 11000
+d9_455_dir0_B_p5_mid6_all @3 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 8000 --bmax 11000 --skip-mirror
 # (2026-12-07 09:20) after the container restart of ~09:16 the runner, finding nothing running, started d9_555_B_big (first
 # waiting job; learned hint 12.0 GB, so it runs alone) and the four every-subset fillers, which were in the middle of
 # targets, had to wait with 3 cores idle.  The two big jobs are meant to run at the end (comment of 2026-11-10), so they
 # now sit after the fillers; d9_555_B_big was stopped (SIGTERM, ~2 min after start, part14 has only its header).
-d9_555_B_big @5 | 5 9 9,10 --fam B --aux 1 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 25000
+# (2026-12-12 07:35) --skip-mirror for the 4,5,5 dir-0 and 5x5x5 family-B jobs: swapping the two target factors (both C^5)
+# is a symmetry of the secant varieties, so a target (nu, mu) has the same members, sizes and ranks as (mu, nu) (all 1337
+# mirror pairs in the d9 logs of these formats agree; dir 1 pairs differ, as expected).  The job skips (nu, mu) once (mu, nu)
+# is done (in this part or an earlier one).  Not for dir 1 (target C^4 (x) C^5).  Jobs were stopped (SIGTERM) and resumed.
+d9_555_B_big @5 | 5 9 9,10 --fam B --aux 1 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 25000 --skip-mirror
 d9_455_dir1_B_big @8 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 25000

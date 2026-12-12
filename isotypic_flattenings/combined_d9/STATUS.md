@@ -234,7 +234,7 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-12-12 20:45 UTC; all four resumed at 01:43 from their checkpoints after a container restart at ~01:42; mid5_all, mid6_all and 555 restarted with --skip-mirror at 07:33, 07:36 and 07:41 as mid5_all part8, mid6_all part4 and 555 part11; dir1 part10 untouched; mid6_all OOM-killed at 19:08 and relaunched with --enum-undo at 19:27 as part 5, runner restarted then):
+* Running (2026-12-12 21:10 UTC; mid5_all and mid6_all restarted with --direct-skip at 21:08 as parts 9 and 6; all four resumed at 01:43 from their checkpoints after a container restart at ~01:42; mid5_all, mid6_all and 555 restarted with --skip-mirror at 07:33, 07:36 and 07:41 as mid5_all part8, mid6_all part4 and 555 part11; dir1 part10 untouched; mid6_all OOM-killed at 19:08 and relaunched with --enum-undo at 19:27 as part 5, runner restarted then):
   the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 3 of 14 (target 3 32211|51111 done
   ~02:03 on 12-11, 32791 tested, maxdrop 0), target 4 32211|3222 (the mirror of target 2) stopped at 33142 tested and SKIPPED from part 11; 54|22221 (5 members) done ~08:05 (67 tested, maxdrop 0), 22221|54 SKIPPED; 51111|33111 (14 members, size 3508, ~32800 tests) build done 08:15 (660 MB pkl), at ~8750, ~620/h) and
   d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 3 of 11 (target 3 3321|333 done ~23:24 on 12-11,

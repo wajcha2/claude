@@ -234,15 +234,15 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
 
 ## Running / queued (no separation so far)
 
-* Running (2026-12-12 10:09 UTC; all four resumed at 01:43 from their checkpoints after a container restart at ~01:42; mid5_all, mid6_all and 555 restarted with --skip-mirror at 07:33, 07:36 and 07:41 as mid5_all part8, mid6_all part4 and 555 part11; dir1 part10 untouched):
+* Running (2026-12-12 11:00 UTC; all four resumed at 01:43 from their checkpoints after a container restart at ~01:42; mid5_all, mid6_all and 555 restarted with --skip-mirror at 07:33, 07:36 and 07:41 as mid5_all part8, mid6_all part4 and 555 part11; dir1 part10 untouched):
   the every-subset fillers d9_555_B_p5_mid2_all (5x5x5, size 3000..4000; 3 of 14 (target 3 32211|51111 done
-  ~02:03 on 12-11, 32791 tested, maxdrop 0), target 4 32211|3222 (the mirror of target 2) stopped at 33142 tested and SKIPPED from part 11; 54|22221 (5 members) done ~08:05 (67 tested, maxdrop 0), 22221|54 SKIPPED; 51111|33111 (14 members, size 3508, ~32800 tests) build done 08:15 (660 MB pkl), at ~1360) and
+  ~02:03 on 12-11, 32791 tested, maxdrop 0), target 4 32211|3222 (the mirror of target 2) stopped at 33142 tested and SKIPPED from part 11; 54|22221 (5 members) done ~08:05 (67 tested, maxdrop 0), 22221|54 SKIPPED; 51111|33111 (14 members, size 3508, ~32800 tests) build done 08:15 (660 MB pkl), at ~2000) and
   d9_455_dir1_B_p5_mid2_all (dir 1, size 3000..4000; 3 of 11 (target 3 3321|333 done ~23:24 on 12-11,
-  131095 tested, maxdrop 0), target 4 5211|32211 (15 members, size 3788, ~65550 tests) build done 00:40 (1.35 GB pkl), at ~4330, RSS ~2.8 GB), both resumed from their checkpoints, and, since d9_455_dir0_B_p5_mid3_all finished at
+  131095 tested, maxdrop 0), target 4 5211|32211 (15 members, size 3788, ~65550 tests) build done 00:40 (1.35 GB pkl), at ~4710, RSS ~2.8 GB), both resumed from their checkpoints, and, since d9_455_dir0_B_p5_mid3_all finished at
   21:18, d9_455_dir0_B_p5_mid5_all (dir 0, size 6000..8000, every subset; 57 targets, 11..14 members; part1 started 21:18,
   target 2 333|432 done ~04:05 on 12-11 (2 of 57, 32787 tested, maxdrop 0); target 3 333|3321 done ~07:14 on 12-12 (32787 tested, maxdrop 0); restarted at 07:33 with --skip-mirror as part 8:
-  target 4 3321|333 (its mirror) SKIPPED, target 54|5211 (12 members, size 6164, ~8210 tests) build done 07:40 (384 MB pkl, 8 min), at ~1420), and, since mid4_all finished at 20:08, d9_455_dir0_B_p5_mid6_all (dir 0, size 8000..11000, every
-  subset; 36 targets, 11..14 members; part1 started 20:10, @3; targets 1 621|3321 and 2 3321|621 done ~03:06 and ~11:12 on 12-11 (4113 tested each), target 3 5211|3222 done ~02:19 on 12-12 (8211 tested; 3 of 36, maxdrop 0); target 4 441|42111 (12 members, size 8252, ~8210 tests) build done 02:33 (651 MB pkl), resumed as part 4 at 07:36 from its checkpoint (1417 subsets), at ~2120, RSS ~1.0-4.1 GB).  (4 CPUs; memory is the limit.)
+  target 4 3321|333 (its mirror) SKIPPED, target 54|5211 (12 members, size 6164, ~8210 tests) build done 07:40 (384 MB pkl, 8 min), at ~2120), and, since mid4_all finished at 20:08, d9_455_dir0_B_p5_mid6_all (dir 0, size 8000..11000, every
+  subset; 36 targets, 11..14 members; part1 started 20:10, @3; targets 1 621|3321 and 2 3321|621 done ~03:06 and ~11:12 on 12-11 (4113 tested each), target 3 5211|3222 done ~02:19 on 12-12 (8211 tested; 3 of 36, maxdrop 0); target 4 441|42111 (12 members, size 8252, ~8210 tests) build done 02:33 (651 MB pkl), resumed as part 4 at 07:36 from its checkpoint (1417 subsets), at ~2350, RSS ~1.0-4.1 GB).  (4 CPUs; memory is the limit.)
 * Since 2026-12-12 07:35 the dir-0 and 5x5x5 jobs run with --skip-mirror (a target (nu, mu) is skipped once its mirror (mu, nu)
   is done: the swap of the two C^5 target factors is a symmetry; README 2026-12-12 07:35); this halves their remaining work.
 * Queued (since 2026-12-07 09:20 at the end of jobs_d9.txt, after the fillers): d9_555_B_big and d9_455_dir1_B_big, each alone (sources lam_1 >= 7, size 6000..25000, ~12 GB each).

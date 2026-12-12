@@ -1141,6 +1141,21 @@ class LatticeFamily:
                 self._dims_save()
         return self._dims[key]
 
+    def dim_on(self, S, r):
+        """dim of the sum over S on the rank-r tensor only, computed as in dims() (which ranks every rank) but not cached
+        (comb_search.py --free-skip: dim of all members but one on the lowest rank, 2026-12-12)."""
+        key = tuple(sorted(S, key=repr)); ri = self.ctx.ranks.index(r)
+        if key in self._dims:
+            return self._dims[key][ri]
+        if max(self._dims[(s,)][ri] for s in key) >= self.rankcap:
+            return self.rankcap
+        c = min(self.ncols, sum(max(self._dims[(s,)]) for s in key) + EXTRA)
+        blocks = [self.mats[r][s][:, :c] for s in key]
+        nrows = sum(b.shape[0] for b in blocks)
+        if nrows > c + EXTRA and nrows * c > TALL:
+            return self._tall_rank(blocks, c, key, r)
+        return modrank(np.vstack(blocks))
+
     def _tall_rank(self, blocks, c, key, r):
         """rank of the stacked blocks (nrows x c, nrows >> c) without stacking them: rank of G @ stack with G a random
         (c + EXTRA) x nrows matrix, accumulated block by block in row chunks (G seeded by the subset).  Equal to the rank of

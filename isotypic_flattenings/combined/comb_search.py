@@ -17,6 +17,7 @@ usage: python3 comb_search.py n d r_1,r_2[,r_3..] [options]   (separations r_i v
   --enum-undo        with --exhaust: one working basis per rank, undone on the way back (memory ~ncols^2, not depth x that)
   --direct-skip      skip the subsets of a lattice whose full sum is direct on the lowest rank (no drop possible)
   --free-skip        also drop the members that are free on the lowest rank of a lattice that is not direct
+  --prune-sat        with --exhaust: count, not walk, the subtrees of prefixes that reach the full sum's dim
   --emax E           family E: skip (k, l) whose sampled matrix has more than E entries (default 4e7)
 Every subset S tested is a flattening; '*** SEPARATES' marks dim on rank r_low < dim on rank r_high (exact = the
 sample sizes guarantee the exact rank).  Ranks are nondecreasing in r (semicontinuity); every consecutive pair of the rank list is checked.
@@ -50,6 +51,7 @@ ap.add_argument('--only-lam', default=''); ap.add_argument('--only-mn', default=
 ap.add_argument('--resume', default='', help='log1:log2: skip lattices / components already summarised there')
 ap.add_argument('--direct-skip', action='store_true', help='before --allsub / --exhaust / the sampled tests: if the full-level sum of the members is direct on the lowest rank and no single drops, report the lattice with maxdrop 0 and skip its subsets (no subset at any level can drop then; see search())')
 ap.add_argument('--free-skip', action='store_true', help='implies the --direct-skip check; for a lattice that is not direct, drop the members that are free on the lowest rank (their full-level subspace meets the sum of the others in 0: they never raise a drop) and walk the subsets of the others only (see search())')
+ap.add_argument('--prune-sat', action='store_true', help='with --exhaust (implies --enum-undo): rank the full sum at both levels first; where it has the same dim on every rank, skip the subtree of every prefix that already reaches that dim on the lowest rank (no subset in it can drop; counted as tested)')
 ap.add_argument('--enum-undo', action='store_true', help='with --exhaust: the depth-first walk keeps one working RREF basis per rank, updated in place and undone on the way back, instead of a copy per depth (same dims; memory about ncols^2 x 4 bytes per rank instead of up to depth times that: 4,5,5 d = 9 dir 0 family B 621|6111, 14 members, ncols 8588, was OOM-killed at 7.8 GB, 2026-12-12)')
 ap.add_argument('--skip-mirror', action='store_true', help='family B: skip target (nu, mu) once (mu, nu) is done in this run or in a --resume log.  Only when the two target factors have equal dimension (4,5,5 dir 0; n,n,n): swapping them is then a symmetry of the secant varieties, so a target and its mirror have the same members, sizes and ranks (all 1337 mirror pairs of the d9 logs of such formats agree, 2026-12-12)')
 args = ap.parse_args()
@@ -280,6 +282,16 @@ def search(fam, rng):
             nsave[0] += 1
             if nsave[0] == int(os.environ.get('COMB_TEST_ABORT_AFTER', '0') or 0):
                 os._exit(3)                          # test hook: simulate a container restart after that many saves
+        fdim = {}
+        if args.prune_sat:
+            # --prune-sat (2026-12-12): the dims of the full sum at both levels; where the full sum has the same dim on every
+            # rank, a prefix of the walk that reaches it on the lowest rank has a subtree without drops (see
+            # LatticeFamily.enumerate, full_dim): it is counted, not walked
+            for lv, S, nm in (('full', full, 'all'), (1, one, 'all:1')):
+                dd = test(S, nm)
+                named[nm] = dd
+                if len(set(dd)) == 1:
+                    fdim[lv] = dd[0]
         for lev in ('full', 1):
             def cb(S, dims, lev=lev):
                 tested[0] += 1
@@ -296,7 +308,8 @@ def search(fam, rng):
             fam.enumerate(lev, maxmembers=args.exhaust, callback=cb, maxsize=args.maxsub or None, members=members,
                           done_paths={as_path(q) for l, q in st['done'] if l == levname},
                           on_path=(lambda q, levname=levname: save_branch(levname, q)) if ck else None,
-                          every=float(os.environ.get('COMB_CKPT_EVERY', '600')), undo=args.enum_undo)
+                          every=float(os.environ.get('COMB_CKPT_EVERY', '600')), undo=args.enum_undo or args.prune_sat,
+                          full_dim=fdim.get(lev), on_prune=lambda S, n: tested.__setitem__(0, tested[0] + n))
         return tested[0], best, singles, named
     named = {'all': test(full, 'all'), 'all:1': test(one, 'all:1')}
     for x in members:

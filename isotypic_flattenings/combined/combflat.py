@@ -45,7 +45,7 @@ used, leave memory once their lattice block is stored (Context.release).
 Random streams: tensors as in sweep_fast.py (np.random.default_rng(seed), then rank by rank, factor by factor), so
 the same seed and rank list give the same tensors; points, fillings and Psi come from default_rng([seed, tag, ...]).
 """
-import os, sys, time, itertools, hashlib, pickle
+import os, sys, time, itertools, hashlib, pickle, math
 import numpy as np
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _PARENT = os.path.dirname(_HERE)
@@ -1213,7 +1213,7 @@ class LatticeFamily:
         return chain
 
     def enumerate(self, level, maxmembers=12, callback=None, maxsize=None, members=None, skip=(), on_branch=None,
-                  done_paths=(), on_path=None, every=600.0, undo=False):
+                  done_paths=(), on_path=None, every=600.0, undo=False, full_dim=None, on_prune=None):
         """every nonempty subset of the members (or of `members`, a sublist), each at level `level` ('full' = g_m, or
         an int, capped at the member's top level), by a depth-first walk that keeps one RREF basis per rank and adds one
         member at a time (reduce its basis modulo the current one, then back-substitute): 2^m - 1 incremental additions
@@ -1343,7 +1343,20 @@ class LatticeFamily:
                         count[0] += 1
                         if callback:
                             callback(S2, tuple(K[r] for r in ranks))
-                    dfs_undo(j + 1, S2, pj)
+                    if (full_dim is not None and K[ranks[0]] >= full_dim
+                            and not any(len(q) > len(pj) and q[:len(pj)] == pj for q in done)):
+                        # saturated prefix (full_dim, 2026-12-12): S2 already has the dim of the sum of ALL of sel on the
+                        # lowest rank, and that full sum has the same dim on every rank (the caller passes full_dim only
+                        # then).  Every T >= S2 has dim_r0(T) = full_dim (monotone, bounded by the full sum) and
+                        # dim_r(T) <= dim_r(all) = full_dim, so no T in this subtree can drop: count it, do not walk it.
+                        rest = len(sel) - j - 1
+                        top = rest if maxsize is None else max(0, min(rest, maxsize - len(S2)))
+                        nsub = sum(math.comb(rest, t) for t in range(1, top + 1))
+                        count[0] += nsub
+                        if on_prune:
+                            on_prune(S2, nsub)
+                    else:
+                        dfs_undo(j + 1, S2, pj)
                     for r in ranks:
                         pop(r, recs[r])
                 if not S and on_branch:

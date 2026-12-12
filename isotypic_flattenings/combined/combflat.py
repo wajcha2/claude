@@ -1213,7 +1213,7 @@ class LatticeFamily:
         return chain
 
     def enumerate(self, level, maxmembers=12, callback=None, maxsize=None, members=None, skip=(), on_branch=None,
-                  done_paths=(), on_path=None, every=600.0, undo=False, full_dim=None, on_prune=None):
+                  done_paths=(), on_path=None, every=600.0, undo=False, full_dim=None, on_prune=None, absorbed=False):
         """every nonempty subset of the members (or of `members`, a sublist), each at level `level` ('full' = g_m, or
         an int, capped at the member's top level), by a depth-first walk that keeps one RREF basis per rank and adds one
         member at a time (reduce its basis modulo the current one, then back-substitute): 2^m - 1 incremental additions
@@ -1343,7 +1343,12 @@ class LatticeFamily:
                         count[0] += 1
                         if callback:
                             callback(S2, tuple(K[r] for r in ranks))
-                    if (full_dim is not None and K[ranks[0]] >= full_dim
+                    sat = full_dim is not None and K[ranks[0]] >= full_dim
+                    # absorbed (2026-12-12): sel[j] adds nothing on any rank (its subspace lies in the sum over S on every
+                    # rank), so every S2 + T has the dims of S + T, a subset of S's own subtree (walked, pruned or done):
+                    # nothing new below S2.  (5x5x5 51111|33111: members 1..5 all lie in one 850-dim subspace at level g.)
+                    absb = absorbed and bool(S) and all(recs[r] is None for r in ranks)
+                    if ((sat or absb)
                             and not any(len(q) > len(pj) and q[:len(pj)] == pj for q in done)):
                         # saturated prefix (full_dim, 2026-12-12): S2 already has the dim of the sum of ALL of sel on the
                         # lowest rank, and that full sum has the same dim on every rank (the caller passes full_dim only

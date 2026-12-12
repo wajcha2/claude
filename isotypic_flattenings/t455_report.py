@@ -316,6 +316,8 @@ out.append('* 2026-12-10 ~05:38 UTC: machine reboot (uptime 0 at 05:40, filesyst
 out.append('  check-in; all four resumed from their checkpoints (lost work: <=17 min per worker).')
 out.append('* 2026-12-11 ~01:00 UTC: machine reboot (uptime 0 at 01:01, filesystem preserved). Runner + 4 workers relaunched 01:01 by the')
 out.append('  check-in; all four resumed from their checkpoints (lost work: <=13 min per worker).')
+out.append('* 2026-12-12 ~01:19 UTC: machine reboot (uptime 0 at 01:19, filesystem preserved). Runner + 4 workers relaunched 01:20 by the')
+out.append('  check-in; all four resumed from their checkpoints (lost work: <=10 min on three workers, ~46 min on 3-3-3-1|6-3-1|5-3-2).')
 out.append('')
 out.append('## Restart (fresh container, from the pushed logs alone)')
 out.append('```')

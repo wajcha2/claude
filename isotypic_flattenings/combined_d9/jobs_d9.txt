@@ -119,7 +119,12 @@ d9_455_dir0_B_p5_mid5_all @3 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 
 # rather than 5x5x5 / dir 1 size 4000..5000: those built their 16-member targets at 5.4-7.8 GB RSS (OOM kill of
 # d9_555_B_p5_mid3 on 11-23), too much next to three running jobs; d9_455_dir0_B_p5_mid6 ran at @2.  cache_gc PROTECT band
 # 8000..11000.  Before the big jobs so that it starts now (@3: 7.2 GB reserved + 3 <= 13.5).
-d9_455_dir0_B_p5_mid6_all @3 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 8000 --bmax 11000 --skip-mirror
+# 2026-12-12 19:45: mid6_all part4 was OOM-killed at 19:08 (7.8 GB RSS) in the exhaustive walk of 621|6111 (14 members,
+# ncols 8588): the walk kept one RREF basis copy per depth (~5.4 GB for both ranks).  --enum-undo keeps one working basis
+# per rank, undone on the way back (same dims: identical on 621|6111 restricted to 6 members, on 3 6 3,4 family B all 49
+# lattices).  The other running jobs keep their lines: the runner recognises running jobs by their exact arguments, so a
+# changed line would launch a duplicate.  Add --enum-undo to them only when none of them runs (e.g. at a container restart).
+d9_455_dir0_B_p5_mid6_all @4.5 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 --sources pattern:5 --bmin 8000 --bmax 11000 --skip-mirror --enum-undo
 # (2026-12-07 09:20) after the container restart of ~09:16 the runner, finding nothing running, started d9_555_B_big (first
 # waiting job; learned hint 12.0 GB, so it runs alone) and the four every-subset fillers, which were in the middle of
 # targets, had to wait with 3 cores idle.  The two big jobs are meant to run at the end (comment of 2026-11-10), so they

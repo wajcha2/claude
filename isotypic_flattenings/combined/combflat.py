@@ -1198,7 +1198,7 @@ class LatticeFamily:
         return chain
 
     def enumerate(self, level, maxmembers=12, callback=None, maxsize=None, members=None, skip=(), on_branch=None,
-                  done_paths=(), on_path=None, every=600.0):
+                  done_paths=(), on_path=None, every=600.0, undo=False):
         """every nonempty subset of the members (or of `members`, a sublist), each at level `level` ('full' = g_m, or
         an int, capped at the member's top level), by a depth-first walk that keeps one RREF basis per rank and adds one
         member at a time (reduce its basis modulo the current one, then back-substitute): 2^m - 1 incremental additions
@@ -1253,7 +1253,90 @@ class LatticeFamily:
                 if on_path and (not S or time.time() - last[0] >= every):
                     on_path(pj)
                     last[0] = time.time()
-        dfs(0, {r: (np.zeros((0, self.ncols)), []) for r in ranks}, [], ())
+        if not undo:
+            dfs(0, {r: (np.zeros((0, self.ncols)), []) for r in ranks}, [], ())
+            return count[0]
+        # undo (opt-in, comb_search.py --enum-undo; 2026-12-12): ONE working basis per rank, updated in place on the way
+        # down and restored on the way back, instead of a copy per depth.  A copy per depth held sum_k min(dim of the
+        # first k members, ncols) x ncols x 4 bytes per rank: ~5.4 GB on 14 members of 4,5,5 d = 9 dir 0 family B
+        # 621|6111 (ncols 8588), OOM-killed at 7.8 GB RSS.  Adding the reduced rows Rn (pivots pn) to (W[:k], piv) clears
+        # the pivot columns pn of the old rows, W[:k] -= W[:k][:, pn] Rn; the undo record is old = W[:k][:, pn] (k x |pn|)
+        # and the undo is W[:k] += old Rn (Rn = W[k:k + |pn|], unchanged by then: the deeper updates are undone first).
+        # Exact mod p, so every dim is the same as the copying walk's.  A leaf (last member, or maxsize reached) needs only
+        # the rank of the reduced rows: no update, no undo.  Memory: the working bases (<= ncols x ncols float32 per rank)
+        # and the undo records (<= one more), not depth times that.
+        cap = min(self.ncols, sum(max(self._dims[(s,)]) if (s,) in self._dims else self.ncols for s in sel))
+        W = {r: np.empty((max(cap, 1), self.ncols), dtype=np.float32) for r in ranks}
+        K = {r: 0 for r in ranks}
+        P = {r: [] for r in ranks}
+        step = max(1, CHUNK // max(1, self.ncols))
+        def addmul(Wr, k, A, Rn, sign):
+            # Wr[:k] <- Wr[:k] + sign * A Rn mod p, in row chunks (float64 temporaries of at most CHUNK elements)
+            for i in range(0, k, step):
+                Y = Wr[i:min(k, i + step)].astype(np.float64)
+                X = mulmod(A[i:min(k, i + step)], Rn)
+                if sign < 0:
+                    Y -= X
+                else:
+                    Y += X
+                np.mod(Y, p, out=Y)
+                Wr[i:min(k, i + step)] = Y
+        def reduced(r, V):
+            return reduce_rows(V, W[r][:K[r]], P[r])
+        def push(r, V):
+            red = reduced(r, V)
+            if not red.size or not red.any():
+                return None
+            Rn, pn = rref(red)
+            if not pn:
+                return None
+            k = K[r]
+            old = None
+            if k:
+                old = W[r][:k][:, pn].copy()
+                addmul(W[r], k, old, Rn, -1)
+            W[r][k:k + len(pn)] = Rn
+            K[r] = k + len(pn); P[r] = P[r] + list(pn)
+            return (k, old)
+        def pop(r, rec):
+            if rec is None:
+                return
+            k, old = rec
+            if old is not None:
+                addmul(W[r], k, old, W[r][k:K[r]], +1)
+            K[r] = k; P[r] = P[r][:k]
+        def leafdim(r, V):
+            red = reduced(r, V)
+            return K[r] + (modrank(red) if red.size and red.any() else 0)
+        def dfs_undo(i, S, path):
+            if maxsize is not None and len(S) >= maxsize:
+                return
+            for j in range(i, len(sel)):
+                pj = path + (j,)
+                if pj in done:
+                    continue
+                S2 = S + [sel[j]]
+                if j == len(sel) - 1 or (maxsize is not None and len(S2) >= maxsize):
+                    if pj not in partial:
+                        dims = tuple(leafdim(r, self.basis_rows(r, sel[j])) for r in ranks)
+                        count[0] += 1
+                        if callback:
+                            callback(S2, dims)
+                else:
+                    recs = {r: push(r, self.basis_rows(r, sel[j])) for r in ranks}
+                    if pj not in partial:
+                        count[0] += 1
+                        if callback:
+                            callback(S2, tuple(K[r] for r in ranks))
+                    dfs_undo(j + 1, S2, pj)
+                    for r in ranks:
+                        pop(r, recs[r])
+                if not S and on_branch:
+                    on_branch(j)
+                if on_path and (not S or time.time() - last[0] >= every):
+                    on_path(pj)
+                    last[0] = time.time()
+        dfs_undo(0, [], ())
         return count[0]
 
     def exact(self, S):

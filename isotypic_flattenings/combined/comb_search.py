@@ -14,6 +14,7 @@ usage: python3 comb_search.py n d r_1,r_2[,r_3..] [options]   (separations r_i v
   --only-lam "lam;lam"  restrict family A to these sources;  --only-mn "mu|nu;..."  restrict family B
   --resume L1:L2     skip lattices / components already summarised in these logs (after a restart)
   --skip-mirror      family B: skip (nu, mu) once (mu, nu) is done (equal target dimensions only: a symmetry)
+  --enum-undo        with --exhaust: one working basis per rank, undone on the way back (memory ~ncols^2, not depth x that)
   --emax E           family E: skip (k, l) whose sampled matrix has more than E entries (default 4e7)
 Every subset S tested is a flattening; '*** SEPARATES' marks dim on rank r_low < dim on rank r_high (exact = the
 sample sizes guarantee the exact rank).  Ranks are nondecreasing in r (semicontinuity); every consecutive pair of the rank list is checked.
@@ -45,6 +46,7 @@ ap.add_argument('--a-exclude', default='', help='family A: JSON file {source: ["
 ap.add_argument('--cache', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'cache'))
 ap.add_argument('--only-lam', default=''); ap.add_argument('--only-mn', default='')
 ap.add_argument('--resume', default='', help='log1:log2: skip lattices / components already summarised there')
+ap.add_argument('--enum-undo', action='store_true', help='with --exhaust: the depth-first walk keeps one working RREF basis per rank, updated in place and undone on the way back, instead of a copy per depth (same dims; memory about ncols^2 x 4 bytes per rank instead of up to depth times that: 4,5,5 d = 9 dir 0 family B 621|6111, 14 members, ncols 8588, was OOM-killed at 7.8 GB, 2026-12-12)')
 ap.add_argument('--skip-mirror', action='store_true', help='family B: skip target (nu, mu) once (mu, nu) is done in this run or in a --resume log.  Only when the two target factors have equal dimension (4,5,5 dir 0; n,n,n): swapping them is then a symmetry of the secant varieties, so a target and its mirror have the same members, sizes and ranks (all 1337 mirror pairs of the d9 logs of such formats agree, 2026-12-12)')
 args = ap.parse_args()
 LatticeFamily.skip_saturated = not args.keepsat
@@ -253,7 +255,7 @@ def search(fam, rng):
             fam.enumerate(lev, maxmembers=args.exhaust, callback=cb, maxsize=args.maxsub or None, members=members,
                           done_paths={as_path(q) for l, q in st['done'] if l == levname},
                           on_path=(lambda q, levname=levname: save_branch(levname, q)) if ck else None,
-                          every=float(os.environ.get('COMB_CKPT_EVERY', '600')))
+                          every=float(os.environ.get('COMB_CKPT_EVERY', '600')), undo=args.enum_undo)
         return tested[0], best, singles, named
     named = {'all': test(full, 'all'), 'all:1': test(one, 'all:1')}
     for x in members:

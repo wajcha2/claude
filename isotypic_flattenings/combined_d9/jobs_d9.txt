@@ -106,11 +106,11 @@ d9_455_dir0_B_p5_mid4_all @2 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 14 
 # 2026-12-12 23:10: --enum-undo --direct-skip --free-skip --prune-sat (README 2026-12-12 23:10): a prefix of the walk that
 # reaches the full sum's dim on the lowest rank (when the full sum does not drop) has a subtree without drops, counted
 # not walked; these saturated targets have members whose level-g single already has the full dim.
-d9_555_B_p5_mid2_all @2 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000 --skip-mirror --enum-undo --direct-skip --free-skip --prune-sat
+d9_555_B_p5_mid2_all @2 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000 --skip-mirror --enum-undo --direct-skip --prune-sat
 # (2026-12-01 20:13) queued ahead of d9_455_dir1_B_p5_mid_all's end (~21:00) so that its core passes straight on: every subset
 # for the 11 lam_1 >= 4 dir-1 targets of size 3000..4000 of d9_455_dir1_B_p5_mid2 (members 5, 5, 9, 10, 13, 14, 15, 16, 16,
 # 16, 16; the four 16-member targets take ~1.5-2 days each).  @2 so that it may start past the blocked @9/@10 jobs.
-d9_455_dir1_B_p5_mid2_all @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000 --enum-undo --direct-skip --free-skip --prune-sat
+d9_455_dir1_B_p5_mid2_all @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 3000 --bmax 4000 --enum-undo --direct-skip --prune-sat
 # (2026-12-08 00:20) queued ahead of the two big jobs so that d9_455_dir0_B_p5_mid3_all's core passes straight on when it
 # ends (target 30 of 30, expected ~12-08 morning) instead of idling (d9_555_B_big needs the machine alone): every subset for
 # the 57 lam_1 >= 4 dir-0 targets of size 6000..8000 of d9_455_dir0_B_p5_mid5 (11..14 members each), continuing the dir-0

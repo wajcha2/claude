@@ -1228,6 +1228,7 @@ class LatticeFamily:
         since the last call.  On a resume the subset of a path that is a proper prefix of a done path is not tested (or
         counted) again: it was tested before that done branch began."""
         ms = self.members if members is None else members
+        self.enum_dups = {}
         if len(ms) > maxmembers:
             raise ValueError('%d members > maxmembers %d' % (len(ms), maxmembers))
         sel = [(m, max(self.levels[m]) if level == 'full' else min(level, max(self.levels[m]))) for m in ms]
@@ -1323,6 +1324,44 @@ class LatticeFamily:
         def leafdim(r, V):
             red = reduced(r, V)
             return K[r] + (modrank(red) if red.size and red.any() else 0)
+        def subtree(q):
+            # subsets of the branch of path q other than q's own subset (q + T, T a nonempty set of later members),
+            # within maxsize
+            rest = len(sel) - q[-1] - 1
+            top = rest if maxsize is None else max(0, min(rest, maxsize - len(q)))
+            return sum(math.comb(rest, t) for t in range(1, top + 1))
+        def credit(pj, own):
+            # the number of subsets of pj's branch (with pj's own subset if own) that were NOT counted before: on a resume
+            # the done branches below pj (their own subsets and subtrees) and the proper prefixes of done paths (tested
+            # before those branches began) were counted in an earlier part already (2026-12-13)
+            n = subtree(pj) + (1 if own and pj not in partial else 0)
+            pre = set()
+            for q in done:
+                if len(q) > len(pj) and q[:len(pj)] == pj:
+                    n -= 1 + subtree(q)
+                    pre.update(q[:k] for k in range(len(pj) + 1, len(q)))
+            return n - len(pre - done)
+        # equal members (2026-12-13, with absorbed): V_j = V_i (i < j) at this level on every rank, so any subset with
+        # sel[j] has the dims of the one with sel[i] in its place (or without sel[j] if sel[i] is in it already).  Every
+        # pruning here maps the subsets it skips to subsets with a smaller sum of (index + 1) and the same dims (absorbed:
+        # drop j; dominant: drop S; equal: j -> i), so by induction each skipped subset has the dims of a walked one.
+        dup = {}
+        if absorbed:
+            for i in range(len(sel)):
+                if i in dup:
+                    continue
+                cand = [j for j in range(i + 1, len(sel)) if j not in dup and self._dims.get((sel[j],)) is not None
+                        and self._dims.get((sel[j],)) == self._dims.get((sel[i],))]
+                if not cand:
+                    continue
+                recs = {r: push(r, self.basis_rows(r, sel[i])) for r in ranks}
+                for j in cand:
+                    reds = [reduced(r, self.basis_rows(r, sel[j])) for r in ranks]
+                    if not any(red.size and red.any() for red in reds):     # V_j lies in V_i, of the same dim
+                        dup[j] = i
+                for r in ranks:
+                    pop(r, recs[r])
+        self.enum_dups = {sel[j]: sel[i] for j, i in dup.items()}
         def dfs_undo(i, S, path):
             if maxsize is not None and len(S) >= maxsize:
                 return
@@ -1331,7 +1370,12 @@ class LatticeFamily:
                 if pj in done:
                     continue
                 S2 = S + [sel[j]]
-                if j == len(sel) - 1 or (maxsize is not None and len(S2) >= maxsize):
+                if j in dup:
+                    nsub = credit(pj, True)
+                    count[0] += nsub
+                    if on_prune:
+                        on_prune(S2, nsub)
+                elif j == len(sel) - 1 or (maxsize is not None and len(S2) >= maxsize):
                     if pj not in partial:
                         dims = tuple(leafdim(r, self.basis_rows(r, sel[j])) for r in ranks)
                         count[0] += 1
@@ -1348,15 +1392,19 @@ class LatticeFamily:
                     # rank), so every S2 + T has the dims of S + T, a subset of S's own subtree (walked, pruned or done):
                     # nothing new below S2.  (5x5x5 51111|33111: members 1..5 all lie in one 850-dim subspace at level g.)
                     absb = absorbed and bool(S) and all(recs[r] is None for r in ranks)
-                    if ((sat or absb)
-                            and not any(len(q) > len(pj) and q[:len(pj)] == pj for q in done)):
+                    # dominant (2026-12-13): sel[j] contains the sum over S on every rank (the dim of S2 is sel[j]'s own),
+                    # so every S2 + T has the dims of {sel[j]} + T, a subset of top-level branch j.  (51111|33111: member 6
+                    # (2050) contains members 0..5.)
+                    domn = (absorbed and bool(S) and (sel[j],) in self._dims
+                            and all(K[r] == self._dims[(sel[j],)][ri] for ri, r in enumerate(ranks)))
+                    # done branches inside the pruned subtree do not matter for exactness (each pruning is exact by
+                    # itself); credit() only keeps them out of the count (until 2026-12-13 such a subtree was walked)
+                    if sat or absb or domn:
                         # saturated prefix (full_dim, 2026-12-12): S2 already has the dim of the sum of ALL of sel on the
                         # lowest rank, and that full sum has the same dim on every rank (the caller passes full_dim only
                         # then).  Every T >= S2 has dim_r0(T) = full_dim (monotone, bounded by the full sum) and
                         # dim_r(T) <= dim_r(all) = full_dim, so no T in this subtree can drop: count it, do not walk it.
-                        rest = len(sel) - j - 1
-                        top = rest if maxsize is None else max(0, min(rest, maxsize - len(S2)))
-                        nsub = sum(math.comb(rest, t) for t in range(1, top + 1))
+                        nsub = credit(pj, False)
                         count[0] += nsub
                         if on_prune:
                             on_prune(S2, nsub)

@@ -311,6 +311,9 @@ def search(fam, rng):
                           every=float(os.environ.get('COMB_CKPT_EVERY', '600')), undo=args.enum_undo or args.prune_sat,
                           full_dim=fdim.get(lev), on_prune=lambda S, n: tested.__setitem__(0, tested[0] + n),
                           absorbed=args.prune_sat)
+            if getattr(fam, 'enum_dups', None):
+                print('#   equal members at level %s (the same subspace on every rank; their subsets are not walked): %s'
+                      % (lev, ' '.join('%s=%s' % (fam.describe([j]), fam.describe([i])) for j, i in fam.enum_dups.items())), flush=True)
         return tested[0], best, singles, named
     named = {'all': test(full, 'all'), 'all:1': test(one, 'all:1')}
     for x in members:

@@ -49,11 +49,26 @@ PROTECT = {'d9_455_dir0_B_p5_all': ('n4-5-5_d9_s5_dir0_r8-9_*_ax1_srcb2a8ea26', 
            'd9_455_dir0_B_p5_mid6_all': ('n4-5-5_d9_s5_dir0_r8-9_*_ax1_srcb2a8ea26', 8000, 11000),
            'd9_555_B_p5_mid2_all': ('n5-5-5_d9_s5_dir0_r9-10_*_ax1_srccb9e46f4', 3000, 4000),
            'd9_455_dir1_B_p5_mid2_all': ('n4-5-5_d9_s5_dir1_r8-9_*_ax1_srccb9e46f4', 3000, 4000)}
+def summarised(job):
+    """targets (mu, nu) -> size with a lattice summary line (members=) in the logs of job"""
+    out = {}
+    for f in glob.glob(os.path.join(HERE, 'logs', 'jobs', '%s_part*.log' % job)):
+        for l in open(f):
+            m = re.match(r'famB mn=(\S+)\|(\S+) members=\d+ size=(\d+)', l)
+            if m:
+                out[(m.group(1), m.group(2))] = int(m.group(3))
+    return out
+# (2026-12-13) a protecting job's own finished targets are no longer protected: once it has summarised (mu, nu) (and so
+# also skipped its mirror) it needs those flattenings no more; the every-subset jobs are in JOBS too, so their finished
+# targets are freed (the dir-0 cache had grown to 19 GB with the finished targets of mid5_all and mid6_all)
 protected = {}
 for job, (pat, lo, hi) in PROTECT.items():
     if not any(' total ' in l for f in glob.glob(os.path.join(HERE, 'logs', 'jobs', '%s_part*.log' % job)) for l in open(f)):
+        own = set(summarised(job))
         for d in glob.glob(os.path.join(HERE, 'live', 'cache', pat)):
-            protected.setdefault(d, []).append((lo, hi))
+            protected.setdefault(d, []).append((lo, hi, own))
+for job, (pat, lo, hi) in PROTECT.items():
+    JOBS.setdefault(job, (pat, [1]))
 dry = '--dry' in sys.argv
 freed = 0
 size = {}
@@ -72,7 +87,7 @@ for job, (pat, auxes) in JOBS.items():
         for fn in os.listdir(d):
             m = re.match(r'r\d+_[^_]+_([^_]+)_([^_.]+)\.npy$', fn)
             mn = m and (m.group(1), m.group(2))
-            if mn and mn in fin and not any(lo <= size.get(mn, -1) <= hi for lo, hi in bands):
+            if mn and mn in fin and not any(lo <= size.get(mn, -1) <= hi and mn not in own for lo, hi, own in bands):
                 path = os.path.join(d, fn)
                 freed += os.path.getsize(path)
                 if not dry:

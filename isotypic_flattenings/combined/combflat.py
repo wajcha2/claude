@@ -1149,12 +1149,23 @@ class LatticeFamily:
             return self._dims[key][ri]
         if max(self._dims[(s,)][ri] for s in key) >= self.rankcap:
             return self.rankcap
+        # cached in _dims under ('__on__', r, key) (2026-12-13), so it goes into the lattice's dims checkpoint and a resumed
+        # job does not redo the free check (on 4,5,5 dir 0 size ~10600 the m tall ranks take ~30 min); no other code reads
+        # such a key (dims() and the lookups use tuples of (member, level))
+        ck = ('__on__', r, key)
+        if ck in self._dims:
+            return self._dims[ck]
         c = min(self.ncols, sum(max(self._dims[(s,)]) for s in key) + EXTRA)
         blocks = [self.mats[r][s][:, :c] for s in key]
         nrows = sum(b.shape[0] for b in blocks)
         if nrows > c + EXTRA and nrows * c > TALL:
-            return self._tall_rank(blocks, c, key, r)
-        return modrank(np.vstack(blocks))
+            out = self._tall_rank(blocks, c, key, r)
+        else:
+            out = modrank(np.vstack(blocks))
+        self._dims[ck] = out
+        if self.ckpt_dir:
+            self._dims_save()
+        return out
 
     def _tall_rank(self, blocks, c, key, r):
         """rank of the stacked blocks (nrows x c, nrows >> c) without stacking them: rank of G @ stack with G a random

@@ -200,6 +200,8 @@ def search(fam, rng):
             # One rank of the lowest rank per member; the core is walked as before.
             free = [x for x in members
                     if dfull[0] - fam.dim_on([s for s in full if s[0] != x], ranks[0]) == singles[fam.full(x)][0]]
+            if getattr(fam, 'ckpt_dir', None):
+                fam._dims_save(force=True)      # the free check's ranks (cached by dim_on) survive a restart (2026-12-13)
             if free:
                 core = [x for x in members if x not in free]
                 print('#   free on rank %d: %d of %d members meet the sum of the others in 0 (the full sum has dim %d, '

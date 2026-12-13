@@ -288,22 +288,19 @@ def search(fam, rng):
                 os._exit(3)                          # test hook: simulate a container restart after that many saves
         fdim = {}
         cdim = {}
-        if args.enum_cols:
+        if args.prune_sat or args.enum_cols:
+            # --prune-sat (2026-12-12): the dims of the full sum at both levels; where the full sum has the same dim on every
+            # rank, a prefix of the walk that reaches it on the lowest rank has a subtree without drops (see
+            # LatticeFamily.enumerate, full_dim): it is counted, not walked.
             # --enum-cols (2026-12-13): every sum walked at a level lies in the full sum at that level, so the first
             # (its largest dim) + EXTRA generic coordinates are injective on all of them (as in dims())
             for lv, S, nm in (('full', full, 'all'), (1, one, 'all:1')):
                 dd = test(S, nm)
                 named[nm] = dd
-                cdim[lv] = max(dd) + combflat.EXTRA
-        if args.prune_sat:
-            # --prune-sat (2026-12-12): the dims of the full sum at both levels; where the full sum has the same dim on every
-            # rank, a prefix of the walk that reaches it on the lowest rank has a subtree without drops (see
-            # LatticeFamily.enumerate, full_dim): it is counted, not walked
-            for lv, S, nm in (('full', full, 'all'), (1, one, 'all:1')):
-                dd = test(S, nm)
-                named[nm] = dd
-                if len(set(dd)) == 1:
+                if args.prune_sat and len(set(dd)) == 1:
                     fdim[lv] = dd[0]
+                if args.enum_cols:
+                    cdim[lv] = max(dd) + combflat.EXTRA
         for lev in ('full', 1):
             def cb(S, dims, lev=lev):
                 tested[0] += 1

@@ -1224,7 +1224,8 @@ class LatticeFamily:
         return chain
 
     def enumerate(self, level, maxmembers=12, callback=None, maxsize=None, members=None, skip=(), on_branch=None,
-                  done_paths=(), on_path=None, every=600.0, undo=False, full_dim=None, on_prune=None, absorbed=False):
+                  done_paths=(), on_path=None, every=600.0, undo=False, full_dim=None, on_prune=None, absorbed=False,
+                  cols=None):
         """every nonempty subset of the members (or of `members`, a sublist), each at level `level` ('full' = g_m, or
         an int, capped at the member's top level), by a depth-first walk that keeps one RREF basis per rank and adds one
         member at a time (reduce its basis modulo the current one, then back-substitute): 2^m - 1 incremental additions
@@ -1292,11 +1293,20 @@ class LatticeFamily:
         # Exact mod p, so every dim is the same as the copying walk's.  A leaf (last member, or maxsize reached) needs only
         # the rank of the reduced rows: no update, no undo.  Memory: the working bases (<= ncols x ncols float32 per rank)
         # and the undo records (<= one more), not depth times that.
-        cap = min(self.ncols, sum(max(self._dims[(s,)]) if (s,) in self._dims else self.ncols for s in sel))
-        W = {r: np.empty((max(cap, 1), self.ncols), dtype=np.float32) for r in ranks}
+        # cols (2026-12-13, comb_search.py --enum-cols): walk on the first cols coordinates only.  The coordinates are
+        # generic (see Storage above), so a prefix of c coordinates is injective on any space of dim <= c - EXTRA; every
+        # sum in this walk lies in the sum of all of sel, so c = (max over ranks of that dim) + EXTRA gives the same dims
+        # except with probability < p^-EXTRA per subset, as in dims().  Each push costs ~ rows x c: 4,5,5 dir 0 5111|4311
+        # (ncols 10592, full sum 6684 at level g, 2856 at level 1) walks on 6692 / 2864 columns instead.
+        c = self.ncols if cols is None else max(1, min(self.ncols, int(cols)))
+        def rows(r, s):
+            B = self.basis_rows(r, s)
+            return B if c >= B.shape[1] else B[:, :c]
+        cap = min(c, sum(max(self._dims[(s,)]) if (s,) in self._dims else c for s in sel))
+        W = {r: np.empty((max(cap, 1), c), dtype=np.float32) for r in ranks}
         K = {r: 0 for r in ranks}
         P = {r: [] for r in ranks}
-        step = max(1, CHUNK // max(1, self.ncols))
+        step = max(1, CHUNK // max(1, c))
         def addmul(Wr, k, A, Rn, sign):
             # Wr[:k] <- Wr[:k] + sign * A Rn mod p, in row chunks (float64 temporaries of at most CHUNK elements)
             for i in range(0, k, step):
@@ -1365,9 +1375,9 @@ class LatticeFamily:
                         and self._dims.get((sel[j],)) == self._dims.get((sel[i],))]
                 if not cand:
                     continue
-                recs = {r: push(r, self.basis_rows(r, sel[i])) for r in ranks}
+                recs = {r: push(r, rows(r, sel[i])) for r in ranks}
                 for j in cand:
-                    reds = [reduced(r, self.basis_rows(r, sel[j])) for r in ranks]
+                    reds = [reduced(r, rows(r, sel[j])) for r in ranks]
                     if not any(red.size and red.any() for red in reds):     # V_j lies in V_i, of the same dim
                         dup[j] = i
                 for r in ranks:
@@ -1388,12 +1398,12 @@ class LatticeFamily:
                         on_prune(S2, nsub)
                 elif j == len(sel) - 1 or (maxsize is not None and len(S2) >= maxsize):
                     if pj not in partial:
-                        dims = tuple(leafdim(r, self.basis_rows(r, sel[j])) for r in ranks)
+                        dims = tuple(leafdim(r, rows(r, sel[j])) for r in ranks)
                         count[0] += 1
                         if callback:
                             callback(S2, dims)
                 else:
-                    recs = {r: push(r, self.basis_rows(r, sel[j])) for r in ranks}
+                    recs = {r: push(r, rows(r, sel[j])) for r in ranks}
                     if pj not in partial:
                         count[0] += 1
                         if callback:

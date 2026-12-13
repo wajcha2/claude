@@ -26,6 +26,7 @@ import pickle, sys, os, re, time, itertools, argparse
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json
+import combflat
 from combflat import Context, LatticeFamily, fmt, p
 
 ap = argparse.ArgumentParser()
@@ -52,6 +53,7 @@ ap.add_argument('--resume', default='', help='log1:log2: skip lattices / compone
 ap.add_argument('--direct-skip', action='store_true', help='before --allsub / --exhaust / the sampled tests: if the full-level sum of the members is direct on the lowest rank and no single drops, report the lattice with maxdrop 0 and skip its subsets (no subset at any level can drop then; see search())')
 ap.add_argument('--free-skip', action='store_true', help='implies the --direct-skip check; for a lattice that is not direct, drop the members that are free on the lowest rank (their full-level subspace meets the sum of the others in 0: they never raise a drop) and walk the subsets of the others only (see search())')
 ap.add_argument('--prune-sat', action='store_true', help='with --exhaust (implies --enum-undo): rank the full sum at both levels first; where it has the same dim on every rank, skip the subtree of every prefix that already reaches that dim on the lowest rank (no subset in it can drop; counted as tested); also skip the subtree below a member that adds nothing on any rank (its subsets repeat the dims of subsets walked elsewhere)')
+ap.add_argument('--enum-cols', action='store_true', help='with --exhaust (implies --enum-undo): rank the full sum at both levels first and walk on the first (its largest dim over the ranks) + EXTRA of the generic coordinates only, as dims() does (the same dims except with probability < p^-EXTRA per subset); each step costs ~ that many columns instead of ncols (4,5,5 dir 0 5111|4311: 6692 / 2864 columns at levels g / 1 instead of 10592, 2026-12-13)')
 ap.add_argument('--enum-undo', action='store_true', help='with --exhaust: the depth-first walk keeps one working RREF basis per rank, updated in place and undone on the way back, instead of a copy per depth (same dims; memory about ncols^2 x 4 bytes per rank instead of up to depth times that: 4,5,5 d = 9 dir 0 family B 621|6111, 14 members, ncols 8588, was OOM-killed at 7.8 GB, 2026-12-12)')
 ap.add_argument('--skip-mirror', action='store_true', help='family B: skip target (nu, mu) once (mu, nu) is done in this run or in a --resume log.  Only when the two target factors have equal dimension (4,5,5 dir 0; n,n,n): swapping them is then a symmetry of the secant varieties, so a target and its mirror have the same members, sizes and ranks (all 1337 mirror pairs of the d9 logs of such formats agree, 2026-12-12)')
 args = ap.parse_args()
@@ -285,6 +287,14 @@ def search(fam, rng):
             if nsave[0] == int(os.environ.get('COMB_TEST_ABORT_AFTER', '0') or 0):
                 os._exit(3)                          # test hook: simulate a container restart after that many saves
         fdim = {}
+        cdim = {}
+        if args.enum_cols:
+            # --enum-cols (2026-12-13): every sum walked at a level lies in the full sum at that level, so the first
+            # (its largest dim) + EXTRA generic coordinates are injective on all of them (as in dims())
+            for lv, S, nm in (('full', full, 'all'), (1, one, 'all:1')):
+                dd = test(S, nm)
+                named[nm] = dd
+                cdim[lv] = max(dd) + combflat.EXTRA
         if args.prune_sat:
             # --prune-sat (2026-12-12): the dims of the full sum at both levels; where the full sum has the same dim on every
             # rank, a prefix of the walk that reaches it on the lowest rank has a subtree without drops (see
@@ -310,7 +320,7 @@ def search(fam, rng):
             fam.enumerate(lev, maxmembers=args.exhaust, callback=cb, maxsize=args.maxsub or None, members=members,
                           done_paths={as_path(q) for l, q in st['done'] if l == levname},
                           on_path=(lambda q, levname=levname: save_branch(levname, q)) if ck else None,
-                          every=float(os.environ.get('COMB_CKPT_EVERY', '600')), undo=args.enum_undo or args.prune_sat,
+                          every=float(os.environ.get('COMB_CKPT_EVERY', '600')), undo=args.enum_undo or args.prune_sat or args.enum_cols, cols=cdim.get(lev),
                           full_dim=fdim.get(lev), on_prune=lambda S, n: tested.__setitem__(0, tested[0] + n),
                           absorbed=args.prune_sat)
             if getattr(fam, 'enum_dups', None):

@@ -31,9 +31,10 @@ JOBS = {'d9_455_dir1_B': ('n4-5-5_d9_s5_dir1_r8-9_*_ax1_srca3d7b922', [1]), 'd9_
         'd9_455_dir1_B_p5': ('n4-5-5_d9_s5_dir1_r8-9_*_ax1_srccb9e46f4', [1]),
         'd9_455_dir1_B_p5_mid': ('n4-5-5_d9_s5_dir1_r8-9_*_ax1_srccb9e46f4', [1]),
         'd9_455_dir1_B_p5_mid2': ('n4-5-5_d9_s5_dir1_r8-9_*_ax1_srccb9e46f4', [1]),
-        'd9_455_dir1_B_p5_mid3': ('n4-5-5_d9_s5_dir1_r8-9_*_ax1_srccb9e46f4', [1]),
+        'd9_455_dir1_B_p5_mid3': ('n4-5-5_d9_s5_dir1_r8-9_*_ax1_srccb9e46f4', [1]),     # its own cache only (the pattern:2 cache is in use by d9_555_B_big)
         'd9_555_D': ('n5-5-5_d9_s5_dir0_r9-10_*_ax2_srca3d7b922', [2]),     # family D (aux 2), its own caches
-        'd9_455_dir1_D': ('n4-5-5_d9_s5_dir1_r8-9_*_ax2_srca3d7b922', [2])}     # its own cache only (the pattern:2 cache is in use by d9_555_B_big)
+        'd9_455_dir1_D': ('n4-5-5_d9_s5_dir1_r8-9_*_ax2_srca3d7b922', [2]),
+        'd9_555_D_mid': ('n5-5-5_d9_s5_dir0_r9-10_*_ax2_srca3d7b922', [2])}
 # unfinished jobs that re-test targets other jobs already finished (e.g. all subsets where those used at most 3 members):
 # while such a job has no final summary line, the flattenings in its cache directories of targets whose compressed size lies
 # in its band [bmin, bmax] are kept (2026-11-21; per band since 2026-11-23, so that large finished targets of other jobs

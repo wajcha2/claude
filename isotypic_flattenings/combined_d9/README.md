@@ -517,6 +517,11 @@ running jobs' 9.5 GB): family D (family B with --aux 2, Y = C^2 shared on the ta
 aux 2, --direct-skip.  Check for --skip-mirror at aux 2: all 141 mirror pairs among the 304 aux-2 lattices of d9_455_dir0_B have
 equal members, sizes, tested, maxdrop, singles and named values.  d9_555_D started 10:56 (new cache *_ax2_srca3d7b922, registered
 in cache_gc.py); cache_gc freed 3.4 GB (the finished 3000..4000 5x5x5 targets), 48 GB free.
+2026-12-13 15:45 UTC: d9_555_D (family D, 5x5x5) done at 15:36 (16928 s): 98 lattices (sizes 58..5783 at aux 2; 17 with 3
+members; 52 direct on rank 9), 92 mirrors skipped, 356 subsets, maxdrop 0 everywhere, no separation; peak RSS 1.42 GB.  It
+skipped 114 targets above size 6000 at aux 2 (6308..22063: 23 in 6000..9000, 47 in 9000..12000, 36 in 12000..16000, 8 above).
+d9_455_dir1_D started at 15:36 on its core.  Queued after it: d9_555_D_mid (aux 2, sizes 6000..9000, @2.5: RSS ~size^1.6 as in
+the aux-1 big job gives ~2.9 GB at 9000).
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

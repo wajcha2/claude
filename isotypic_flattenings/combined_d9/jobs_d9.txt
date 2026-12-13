@@ -140,6 +140,11 @@ d9_455_dir0_B_p5_mid6_all @4.5 | 4,5,5 9 8,9 --dir 0 --fam B --aux 1 --exhaust 1
 # has direct sub-sums at every level.  New caches *_ax2_srca3d7b922 (flattenings with columns for aux 2).
 d9_555_D @2 | 5 9 9,10 --fam B --aux 2 --allsub 3 --sources pattern:2 --bmax 6000 --skip-mirror --direct-skip
 d9_455_dir1_D @2 | 4,5,5 9 8,9 --dir 1 --fam B --aux 2 --allsub 3 --sources pattern:2 --bmax 6000 --direct-skip
+# (2026-12-13 15:45) d9_555_D done 15:36 (98 lattices up to size 5783, 92 mirrors, no separation; peak RSS 1.42 GB); it skipped
+# 114 targets of aux-2 size 6308..22063 (23 in 6000..9000, 47 in 9000..12000, 36 in 12000..16000, 8 above).  The next band
+# (half of it mirrors): RSS grew ~size^1.6 in the aux-1 big job, so ~2.9 GB expected at 9000.  @2.5 so that it fits next to
+# mid5/mid6/dir1 mid2_all (10.96 GB counted) when d9_455_dir1_D ends.
+d9_555_D_mid @2.5 | 5 9 9,10 --fam B --aux 2 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 9000 --skip-mirror --direct-skip
 # (2026-12-07 09:20) after the container restart of ~09:16 the runner, finding nothing running, started d9_555_B_big (first
 # waiting job; learned hint 12.0 GB, so it runs alone) and the four every-subset fillers, which were in the middle of
 # targets, had to wait with 3 cores idle.  The two big jobs are meant to run at the end (comment of 2026-11-10), so they

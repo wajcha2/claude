@@ -508,6 +508,15 @@ jobs ran, resumed in parts 2..4; 49404 s since the 01:43 resume); target 2 (333|
 2026-12-13 07:50 UTC: dir1 5211|32211 (15 members, size 3788; full sum 3750 on both ranks at both levels) done ~07:10: 65567 tested (every subset), maxdrop 0, 23375 s in part 13 (was at 9701 after ~23 h of walking under the old code; equal members [711]=[72] [5211]=[531] [4221]=[432] at level g, only [711]=[72] at level 1, so level 1 was the slower half).  mid5 522|33111 (11 members, size 7172) direct, maxdrop 0, 1182 s, 33111|522 SKIPPED.  mid6 5111|4311 at 954 at 07:46.
 2026-12-13 08:45 UTC: mid5 6111|4221 (12 members, size 7196; 6 free, full sum 6828, deficiency 360, core 711 621 6111 531 5211 4311): 150 tested, maxdrop 0, 1973 s; 4221|6111 SKIPPED.  555's next target (size 3608) walking (2820 at 08:35); dir1 building target 5 of 11; mid6 5111|4311 at 1232 at 08:31 (~370/h).
 2026-12-13 10:25 UTC: mid5 51111|42111 (14 members, size 7358; full sum 2273 / 1725 at levels g / 1, flat; equal members [621]=[63] at level g): 32796 tested (every subset), maxdrop 0, 5511 s with --enum-cols; 42111|51111 SKIPPED.  555's target of size 3608 (equal members [5211]=[531] [432]=[531] [4311]=[531] at level g) at 15361 at 10:21; dir1 target 5 (size 3788, full sum 3725 flat) at 57346 at 10:17; mid6 5111|4311 at 1917 at 10:13.
+2026-12-13 10:55 UTC: d9_555_B_p5_mid2_all done at 10:48 (part 14, 36538 s; its last targets 4311|22221 (13 members, 16408
+tested) and 711|3222 (5 members, 8 tested), maxdrop 0; 14 targets in all, 8 walked (311527 subsets), 6 mirrors skipped; no
+separation).  Every subset is now done for all lam_1 >= 4 5x5x5 targets of size <= 4000.  The freed core: a different
+flattening rather than the next 5x5x5 band (4000..5000 built its 16-member targets at 7.8-8.45 GB, too much beside the three
+running jobs' 9.5 GB): family D (family B with --aux 2, Y = C^2 shared on the target side), until now only on 4x5x5 dir 0
+(d9_455_dir0_B), queued for 5x5x5 (d9_555_D) and 4x5x5 dir 1 (d9_455_dir1_D), sources lam_1 >= 7, --allsub 3, sizes <= 6000 at
+aux 2, --direct-skip.  Check for --skip-mirror at aux 2: all 141 mirror pairs among the 304 aux-2 lattices of d9_455_dir0_B have
+equal members, sizes, tested, maxdrop, singles and named values.  d9_555_D started 10:56 (new cache *_ax2_srca3d7b922, registered
+in cache_gc.py); cache_gc freed 3.4 GB (the finished 3000..4000 5x5x5 targets), 48 GB free.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

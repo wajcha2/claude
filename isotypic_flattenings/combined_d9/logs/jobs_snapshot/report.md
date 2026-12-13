@@ -42,12 +42,12 @@
 | d9_455_dir0_B_p5_mid4_all | 24 | 21 | 212 | 0 | yes | 536747 |
 | d9_555_B_p5_mid2_all | 6 | 3 | 4 | 0 | no | 125318 |
 | d9_455_dir1_B_p5_mid2_all | 4 | 3 | 0 | 0 | no | 156298 |
-| d9_455_dir0_B_p5_mid5_all | 25 | 22 | 23 | 0 | no | 98999 |
+| d9_455_dir0_B_p5_mid5_all | 26 | 22 | 24 | 0 | no | 104510 |
 | d9_455_dir0_B_p5_mid6_all | 16 | 14 | 14 | 0 | no | 94926 |
 | d9_555_B_big | 99 | 57 | 0 | 0 | no | 298535 |
 | d9_455_dir1_B_big | 75 | 46 | 0 | 0 | no | 226783 |
 
-family B, aux 1, not saturated at the lower rank: 1085 lattices (gap = size bound - lower-rank value; values lower/higher rank)
+family B, aux 1, not saturated at the lower rank: 1086 lattices (gap = size bound - lower-rank value; values lower/higher rank)
   d9_455_dir0_B_p5_mid7 famB mn=441|4311 bound 14124 gap 11244 max 2880/2880
   d9_455_dir0_B_p5_mid7 famB mn=4311|441 bound 14124 gap 11244 max 2880/2880
   d9_455_dir0_B_p5_mid7 famB mn=4221|3222 bound 14124 gap 11244 max 2880/2880

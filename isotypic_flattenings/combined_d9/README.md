@@ -526,6 +526,9 @@ the aux-1 big job gives ~2.9 GB at 9000).
 with 3 members; 87 direct on rank 8), 624 subsets, maxdrop 0 everywhere, no separation; peak RSS 1.39 GB.  Skipped above size
 6000 at aux 2: 82 targets (6008..22063: 15 in 6000..9000, 33 in 9000..12000, 28 in 12000..16000, 6 above).  d9_555_D_mid
 (aux 2, 5x5x5, 6000..9000) started at 21:30 on its core; d9_455_dir1_D_mid (aux 2, dir 1, 6000..9000, @2.5) queued after it.
+2026-12-13 23:13 UTC: dir1 mid2_all target 5 4221|42111 (16 members, size 3788) done ~22:56 in part 13: 131104 tested (every
+subset at both levels), maxdrop 0, 56764 s; equal members at level g [711]=[72] [5211]=[531] [4311]=[432] [4221]=[432], none at
+level 1.  Target 6 of 11 3222|5211 building.  d9_555_D_mid: 7 lattices of size 7323..8258 (maxdrop 0), peak RSS 2.64 GB (hint 2.5).
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

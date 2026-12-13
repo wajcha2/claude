@@ -522,6 +522,10 @@ members; 52 direct on rank 9), 92 mirrors skipped, 356 subsets, maxdrop 0 everyw
 skipped 114 targets above size 6000 at aux 2 (6308..22063: 23 in 6000..9000, 47 in 9000..12000, 36 in 12000..16000, 8 above).
 d9_455_dir1_D started at 15:36 on its core.  Queued after it: d9_555_D_mid (aux 2, sizes 6000..9000, @2.5: RSS ~size^1.6 as in
 the aux-1 big job gives ~2.9 GB at 9000).
+2026-12-13 21:35 UTC: d9_455_dir1_D (family D, 4x5x5 dir 1) done at 21:29 (21190 s): 160 lattices (sizes 33..5783 at aux 2; 29
+with 3 members; 87 direct on rank 8), 624 subsets, maxdrop 0 everywhere, no separation; peak RSS 1.39 GB.  Skipped above size
+6000 at aux 2: 82 targets (6008..22063: 15 in 6000..9000, 33 in 9000..12000, 28 in 12000..16000, 6 above).  d9_555_D_mid
+(aux 2, 5x5x5, 6000..9000) started at 21:30 on its core; d9_455_dir1_D_mid (aux 2, dir 1, 6000..9000, @2.5) queued after it.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

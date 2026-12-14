@@ -611,6 +611,10 @@ values.  Timing: ((6,2,1), (7,2), (7,2)) (g = 2, N1 2633, K 16468; skipped by d9
 flattenings 26 s, ranks 114 s, peak RSS 1.5 GB; 5250/5250 = its bound 2 n1.  Every 2 x 2 grid of the lam_1 >= 6 components
 of 5x5x5 and of 4x5x5 dir 1 is <= 5.6e7 entries trimmed.  Queued first: d9_555_E_trim and d9_455_dir1_E_trim (--emax 6e7).
 
+2026-12-14 12:10 UTC: no change in outcome.  d9_555_D_mid2: 3 aux-2 lattices of size 9458..10508 (3 members, 18 subsets
+each), maxdrop 0.  d9_455_dir1_E 214 components (483 grids tested, 655 skipped), d9_455_dir0_E_p3 427 (1765, none
+skipped), all equal.  mid6 51111|4221: 3011.
+
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,
 242).  The two-pass build needs the flattenings of all targets of λ on disk (~100 GB) or in memory, and the thin matrices of

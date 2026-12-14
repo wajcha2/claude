@@ -551,6 +551,10 @@ tested = every subset; equal members at level full [72]=[711]=[63]=[54]=[441]=[8
 of 11 6111|3222 building.  d9_555_E: 65 components with g >= 2 (42, 15, 7, 1 with g = 2, 3, 4, 6), all grids equal on ranks 9
 and 10.  d9_455_dir1_D_mid: 14 of 15 lattices, maxdrop 0.
 
+2026-12-14 04:40 UTC: d9_455_dir1_D_mid (family D, dir 1, aux-2 sizes 6000..9000) done at 04:36 (10866 s, peak 2.67 GB): 15
+lattices of size 6008..8258, 13 direct on rank 8, 114 subsets, maxdrop 0.  d9_455_dir1_E started 04:37.  Queued
+d9_455_dir1_D_mid2 (aux 2, dir 1, 9000..12000, 33 targets) after d9_555_D_mid2.
+
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,
 242).  The two-pass build needs the flattenings of all targets of λ on disk (~100 GB) or in memory, and the thin matrices of

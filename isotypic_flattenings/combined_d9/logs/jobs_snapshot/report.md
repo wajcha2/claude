@@ -47,7 +47,7 @@
 | d9_555_D | 98 | 0 | 206 | 0 | yes | 16927 |
 | d9_455_dir1_D | 160 | 0 | 82 | 0 | yes | 21188 |
 | d9_555_D_mid | 15 | 0 | 99 | 0 | yes | 14718 |
-| d9_455_dir1_D_mid | 1 | 0 | 0 | 0 | no | 126 |
+| d9_455_dir1_D_mid | 2 | 0 | 3 | 0 | no | 340 |
 | d9_555_E | not started | | | | | |
 | d9_455_dir1_E | not started | | | | | |
 | d9_455_dir0_E_p3 | not started | | | | | |

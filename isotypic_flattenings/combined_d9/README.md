@@ -590,6 +590,14 @@ d9_455_dir1_E 162 (460 / 273), d9_455_dir0_E_p3 321 (1143 / 0); every tested gri
 components now skip every grid), d9_455_dir1_E 173 (471 / 387), d9_455_dir0_E_p3 400 (1390 / 0); every tested grid equal.
 mid6 51111|4221: 2700.
 
+2026-12-14 11:45 UTC: d9_555_E (family E, 5x5x5, sources lam_1 >= 6) done at 11:32 (33210 s): 933 components with g >= 2,
+299 grids tested, all equal on ranks 9 and 10 (no separation), but 11663 grids skipped as above --emax 4e7: 803 components
+had no grid tested.  The sampled matrix of a k x l grid is (k N1) x (l K) with K the family-B column sample of the target
+(up to ~10^5 for 5x5x5), while exactness needs only min(n23, k n1) + EXTRA columns per block (Context.exact), and
+compressed_rank then multiplies the columns down to that anyway.  Next: an opt-in family-E variant that evaluates the
+flattenings at only that many target sample points (the same points, sliced), to test the skipped grids.
+d9_555_D_mid2 (family D, aux 2, 9000..12000) started 11:32 in the freed slot.
+
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,
 242).  The two-pass build needs the flattenings of all targets of λ on disk (~100 GB) or in memory, and the thin matrices of

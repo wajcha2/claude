@@ -529,6 +529,12 @@ with 3 members; 87 direct on rank 8), 624 subsets, maxdrop 0 everywhere, no sepa
 2026-12-13 23:13 UTC: dir1 mid2_all target 5 4221|42111 (16 members, size 3788) done ~22:56 in part 13: 131104 tested (every
 subset at both levels), maxdrop 0, 56764 s; equal members at level g [711]=[72] [5211]=[531] [4311]=[432] [4221]=[432], none at
 level 1.  Target 6 of 11 3222|5211 building.  d9_555_D_mid: 7 lattices of size 7323..8258 (maxdrop 0), peak RSS 2.64 GB (hint 2.5).
+2026-12-14 01:45 UTC: d9_555_D_mid (family D, 5x5x5, aux-2 sizes 6000..9000) done at 01:35 (14722 s): 15 lattices of size
+6308..8258 (3 members each; 12 direct on rank 9), 8 mirrors, 114 subsets, maxdrop 0, no separation; peak RSS 2.64 GB (1.42 GB at
+5783: ~size^1.74, so ~5 GB at 12000).  d9_455_dir1_D_mid started 01:35.  Queued next (next-free-core fillers, @1.5): family E
+(reshaped single components: generic Psi in M^* (x) X^* (x) Y, every k x l grid with 2 <= k, l <= g and <= 4e7 entries; so far only
+dir 0 with lam_1 >= 7) for 5x5x5, dir 1 and dir 0, sources lam_1 >= 6, --no-cache-write; smoke test 3 6 3,4 --fam E finds the
+known reshaped rank-3-vs-4 separations.  Then d9_555_D_mid2 (aux 2, 9000..12000, @5) when memory allows.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

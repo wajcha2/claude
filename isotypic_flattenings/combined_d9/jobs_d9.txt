@@ -148,6 +148,18 @@ d9_555_D_mid @2.5 | 5 9 9,10 --fam B --aux 2 --allsub 3 --sources pattern:2 --bm
 # (2026-12-13 21:35) d9_455_dir1_D done 21:29 (160 lattices up to size 5783, no separation; peak RSS 1.39 GB); it skipped 82
 # targets of aux-2 size 6008..22063 (15 in 6000..9000, 33 in 9000..12000, 28 in 12000..16000, 6 above).  Its next band, as for 5x5x5:
 d9_455_dir1_D_mid @2.5 | 4,5,5 9 8,9 --dir 1 --fam B --aux 2 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 9000 --direct-skip
+# (2026-12-14 01:45) d9_555_D_mid done 01:35 (15 lattices of aux-2 size 6308..8258, 8 mirrors, no separation; peak RSS 2.64 GB,
+# ~size^1.74 from 5783 -> 8258, so ~5 GB at 12000: the 9000..12000 band waits for memory, see d9_555_D_mid2 below).
+# Family E (a single isotypic component, reshaped: Psi generic in M^* (x) X^* (x) Y, dim X = k, dim Y = l, 2 <= k, l <= g, every
+# k x l grid with at most --emax 4e7 entries) was run only for 4x5x5 dir 0 with the lam_1 >= 7 sources (d9_455_dir0_AE: 238
+# components, 2228 s of ranks, no separation).  Now for 5x5x5 and dir 1, and with the lam_1 >= 6 sources (pattern:3) for all
+# three; cheap (one block matrix per grid, <= 4e7 entries), --no-cache-write (no disk growth).  Smoke test 3 6 3,4 --fam E:
+# finds the known reshaped separations of rank 3 vs 4 (39 lines).
+d9_555_E @1.5 | 5 9 9,10 --fam E --sources pattern:3 --no-cache-write
+d9_455_dir1_E @1.5 | 4,5,5 9 8,9 --dir 1 --fam E --sources pattern:3 --no-cache-write
+d9_455_dir0_E_p3 @1.5 | 4,5,5 9 8,9 --dir 0 --fam E --sources pattern:3 --no-cache-write
+# aux-2 5x5x5 band 9000..12000 (24 targets after mirrors), ~5 GB expected: starts when memory allows (before the big jobs)
+d9_555_D_mid2 @5 | 5 9 9,10 --fam B --aux 2 --allsub 3 --sources pattern:2 --bmin 9000 --bmax 12000 --skip-mirror --direct-skip
 # (2026-12-07 09:20) after the container restart of ~09:16 the runner, finding nothing running, started d9_555_B_big (first
 # waiting job; learned hint 12.0 GB, so it runs alone) and the four every-subset fillers, which were in the middle of
 # targets, had to wait with 3 cores idle.  The two big jobs are meant to run at the end (comment of 2026-11-10), so they

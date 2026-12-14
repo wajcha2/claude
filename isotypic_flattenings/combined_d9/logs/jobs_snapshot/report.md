@@ -46,8 +46,12 @@
 | d9_455_dir0_B_p5_mid6_all | 16 | 14 | 14 | 0 | no | 94926 |
 | d9_555_D | 98 | 0 | 206 | 0 | yes | 16927 |
 | d9_455_dir1_D | 160 | 0 | 82 | 0 | yes | 21188 |
-| d9_555_D_mid | 12 | 0 | 14 | 0 | no | 12151 |
-| d9_455_dir1_D_mid | not started | | | | | |
+| d9_555_D_mid | 15 | 0 | 99 | 0 | yes | 14718 |
+| d9_455_dir1_D_mid | 1 | 0 | 0 | 0 | no | 126 |
+| d9_555_E | not started | | | | | |
+| d9_455_dir1_E | not started | | | | | |
+| d9_455_dir0_E_p3 | not started | | | | | |
+| d9_555_D_mid2 | not started | | | | | |
 | d9_555_B_big | 99 | 57 | 0 | 0 | no | 298535 |
 | d9_455_dir1_B_big | 75 | 46 | 0 | 0 | no | 226783 |
 

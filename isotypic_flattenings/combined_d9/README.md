@@ -565,6 +565,9 @@ subsets by 06:02; mid6 51111|4221: 799; d9_555_E 93 components with g >= 2, d9_4
 2026-12-14 07:00 UTC: no change in outcome.  dir1 3222|441: 8193 subsets by 06:49; mid6 51111|4221: 1116; d9_555_E 99
 components with g >= 2, d9_455_dir1_E 84; all maxdrop 0 / all grids equal.
 
+2026-12-14 07:50 UTC: no change in outcome.  dir1 3222|441: 15873 subsets by 07:48; mid6 51111|4221: 1438; d9_555_E 108
+components with g >= 2, d9_455_dir1_E 99; all maxdrop 0 / all grids equal.
+
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,
 242).  The two-pass build needs the flattenings of all targets of λ on disk (~100 GB) or in memory, and the thin matrices of

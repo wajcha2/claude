@@ -644,6 +644,56 @@ class Context:
                 os.path.join(self.cache, 'r%d_%s_%s_%s.npy' % (r, fmt(tri[0]), fmt(tri[1]), fmt(tri[2])))):
             del self._F[(tri, r)]
 
+    # trimmed samples for family E (2026-12-14).  The k x l grid of a component has rank <= min(k n1, l n23), and its
+    # sampled matrix is exact once each row block has min(n1, l n23) + EXTRA source points and each column block
+    # min(n23, k n1) + EXTRA target points (exact()).  N1 and K are sized for families A and B (K up to ~16000 for
+    # 5x5x5 d = 9, i.e. 3x the 2 n1 + EXTRA a 2 x l grid needs).  These use the FIRST nrows / ncols of the same shared
+    # sample points (generated in full and sliced), so their values are those of flats() at those points.
+    def pm_rows(self, lam, nrows):
+        rng = np.random.default_rng([self.seed, 11, self.dirn, self.pidx[0][lam]])
+        G = rng.integers(0, p, (self.N1[lam], self.ns[0], self.ns[0]))[:nrows]
+        return {l: minors_of_points(G, l) for l in range(1, self.ns[0] + 1)}
+    def pm_cols(self, mn, ncols):
+        rng = np.random.default_rng([self.seed, 12, self.dirn, self.pidx[1][mn[0]], self.pidx[2][mn[1]]])
+        Gs = [rng.integers(0, p, (self.K[mn], self.ns[t], self.ns[t]))[:ncols] for t in (1, 2)]
+        return [{l: minors_of_points(G, l) for l in range(1, self.ns[t] + 1)} for G, t in zip(Gs, (1, 2))]
+    def flats_trim(self, tri, r, nrows, ncols):
+        """flats(tri, r)[:, :nrows, :ncols]: sliced from the disk cache if it holds the full array (memory-mapped),
+        else evaluated at those sample points only (not cached)."""
+        if (tri, r) in self._F:
+            return np.ascontiguousarray(self._F[(tri, r)][:, :nrows, :ncols])
+        if self.cache:
+            fn = os.path.join(self.cache, 'r%d_%s_%s_%s.npy' % (r, fmt(tri[0]), fmt(tri[1]), fmt(tri[2])))
+            if os.path.exists(fn):
+                return np.ascontiguousarray(np.load(fn, mmap_mode='r')[:, :nrows, :ncols])
+        fills = self.basis(tri)
+        pm = [self.pm_rows(tri[0], nrows)] + self.pm_cols(tri[1:], ncols)
+        F = np.empty((len(fills), nrows, ncols), dtype=np.uint32)
+        for i, f in enumerate(fills):
+            eval_F(f, self.vm(r), pm, out=F[i])
+        return F
+    def trim_sizes(self, tri, k, l):
+        """(rows per row block, columns per column block, exact) of the trimmed k x l grid of tri."""
+        lam, mn = tri[0], tri[1:]
+        nr = min(self.N1[lam], l * self.n23(mn) + EXTRA)
+        nc = min(self.K[mn], k * self.n1(lam) + EXTRA)
+        ex = nr - EXTRA >= min(self.n1(lam), l * self.n23(mn)) and nc - EXTRA >= min(self.n23(mn), k * self.n1(lam))
+        return nr, nc, ex
+    def grid_rank_trim(self, tri, k, l, Fr):
+        """ranks on self.ranks of the k x l grid of tri (generic Psi = psi(tri, k, l), as in block_rank) from trimmed
+        flattenings Fr[r] (g, >= nr, >= nc); and whether they are exact."""
+        nr, nc, ex = self.trim_sizes(tri, k, l)
+        Psi = self.psi(tri, k, l)
+        out = []
+        for r in self.ranks:
+            M = np.zeros((k * nr, l * nc), dtype=np.float64)
+            for x in range(k):
+                for y in range(l):
+                    M[x * nr:(x + 1) * nr, y * nc:(y + 1) * nc] = fcombine(Psi[:, x, y], Fr[r], slice(0, nr), slice(0, nc))
+            out.append(compressed_rank(M, np.random.default_rng([self.seed, 15, r])))
+            del M
+        return tuple(out), ex
+
     # random coefficient tensors Psi in M^* (x) X^* (x) Y (generic; nested in the last index when sliced)
     def psi(self, tri, k, l, tag=0):
         rng = np.random.default_rng([self.seed, 14, self.dirn, tag, k, l] + self.tri_index(tri))

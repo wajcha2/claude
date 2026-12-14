@@ -19,6 +19,8 @@ usage: python3 comb_search.py n d r_1,r_2[,r_3..] [options]   (separations r_i v
   --free-skip        also drop the members that are free on the lowest rank of a lattice that is not direct
   --prune-sat        with --exhaust: count, not walk, the subtrees of prefixes that reach the full sum's dim
   --emax E           family E: skip (k, l) whose sampled matrix has more than E entries (default 4e7)
+  --etrim            family E: trimmed samples (Context.trim_sizes: min(n23, k n1) + EXTRA columns per block instead of K),
+                     emax applied to the trimmed matrix; same points, same exactness (2026-12-14)
 Every subset S tested is a flattening; '*** SEPARATES' marks dim on rank r_low < dim on rank r_high (exact = the
 sample sizes guarantee the exact rank).  Ranks are nondecreasing in r (semicontinuity); every consecutive pair of the rank list is checked.
 Per lattice a summary line: members, number of subsets tested, singles/all/natural values, max drop."""
@@ -43,6 +45,7 @@ ap.add_argument('--maxsub', type=int, default=0, help='with --exhaust: only subs
 ap.add_argument('--exhaust', type=int, default=0, help='lattices with at most this many members: ALL subsets (levels full and 1) by incremental enumeration instead of sampling')
 ap.add_argument('--allsub', type=int, default=0, help='lattices with at most this many members: every subset with every combination of levels (1, g), each by a direct rank (checked before --exhaust)')
 ap.add_argument('--keepsat', action='store_true', help='build the thin matrices of saturated members too (by default they are skipped: search() drops them anyway, see LatticeFamily.skip_saturated)')
+ap.add_argument('--etrim', action='store_true', help='family E: evaluate only the sample points a grid needs (Context.trim_sizes); emax applies to the trimmed matrix')
 ap.add_argument('--no-cache-write', action='store_true', help='read existing flattenings from --cache but do not write new ones (with --single-pass: no disk growth)')
 ap.add_argument('--no-ckpt', action='store_true', help='no checkpoints (default: with --single-pass per-member ones in <cache>/<tag>/ckpt_single, see LatticeFamily._ckpt_file; otherwise the built lattice and the enumeration progress in <cache>/<tag>/ckpt_lattice)')
 ap.add_argument('--single-pass', action='store_true', help='lattices built in one pass over the members, each member\'s flattenings freed after use (no disk cache needed; see LatticeFamily._build_single)')
@@ -474,8 +477,26 @@ if 'E' in fams:
             continue
         lam, mn = tri[0], tri[1:]
         t0 = time.time(); out = []
+        if args.etrim:
+            # the grids within emax, and one trimmed flattening array per rank covering all of them (sliced per grid)
+            fit = [(k, l) for k in range(2, g + 1) for l in range(2, g + 1)
+                   if k * ctx.trim_sizes(tri, k, l)[0] * l * ctx.trim_sizes(tri, k, l)[1] <= args.emax]
+            Fr = {}
+            if fit:
+                nrm = max(ctx.trim_sizes(tri, k, l)[0] for k, l in fit); ncm = max(ctx.trim_sizes(tri, k, l)[1] for k, l in fit)
+                Fr = {r: ctx.flats_trim(tri, r, nrm, ncm) for r in ranks}
         for k in range(2, g + 1):
             for l in range(2, g + 1):
+                if args.etrim:
+                    if (k, l) not in fit:
+                        out.append('%dx%d:skip' % (k, l)); continue
+                    dims, ex = ctx.grid_rank_trim(tri, k, l, Fr)
+                    out.append('%dx%d:%s%s' % (k, l, '/'.join(map(str, dims)), '' if ex else '(inexact)'))
+                    for i in range(len(dims) - 1):
+                        if dims[i] < dims[i + 1]:
+                            line = '*** SEPARATES r%d<r%d famE %s g=%d k=%d l=%d %s ranks %s exact=%s' % (ranks[i], ranks[i + 1], tri, g, k, l, '/'.join(map(str, dims)), '/'.join(map(str, ranks)), ex)
+                            print(line); FOUND.append(line)
+                    continue
                 if k * ctx.N1[lam] * l * ctx.K[mn] > args.emax:
                     out.append('%dx%d:skip' % (k, l)); continue
                 dims, ex = ctx.block_rank([(lam, k)], [(mn, l)])
@@ -487,6 +508,8 @@ if 'E' in fams:
         print('famE %s g=%d dims=(%d,%d) %s (%.1fs)' % (tri, g, ctx.n1(lam), ctx.n23(mn), ' '.join(out), time.time() - t0))
         sys.stdout.flush()
         ctx.drop([tri])
+        if args.etrim:
+            Fr = None
 for i in range(len(ranks) - 1):
     nnew = sum(v[0] for k, v in NHITS.items() if k[3] == i); nold = sum(v[1] for k, v in NHITS.items() if k[3] == i)
     nsing = sum(1 for s in SEPSINGLE if s[3] == i)

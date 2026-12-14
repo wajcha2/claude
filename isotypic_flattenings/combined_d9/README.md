@@ -637,6 +637,10 @@ skipped).  mid6 51111|4221: 3921.
 agreeing with d9_555_E on all 227 common grids, 18 grids newly covered so far, RSS 1.2 GB.  d9_555_D_mid2: 12 lattices,
 maxdrop 0.  d9_455_dir0_E_p3 591 components (2768 grids, 24 skipped).  mid6 51111|4221: 4252.
 
+2026-12-14 16:25 UTC: no change in outcome.  d9_555_E_trim 99 of 933 components (195 computed, 81 (sat), 2 skipped; 32
+grids newly covered, the rest equal to d9_555_E); d9_555_D_mid2 14 lattices; d9_455_dir0_E_p3 632 components (2959 grids,
+30 skipped); mid6 51111|4221: 4530.
+
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,
 242).  The two-pass build needs the flattenings of all targets of λ on disk (~100 GB) or in memory, and the thin matrices of

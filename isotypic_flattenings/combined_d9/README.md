@@ -535,6 +535,11 @@ level 1.  Target 6 of 11 3222|5211 building.  d9_555_D_mid: 7 lattices of size 7
 (reshaped single components: generic Psi in M^* (x) X^* (x) Y, every k x l grid with 2 <= k, l <= g and <= 4e7 entries; so far only
 dir 0 with lam_1 >= 7) for 5x5x5, dir 1 and dir 0, sources lam_1 >= 6, --no-cache-write; smoke test 3 6 3,4 --fam E finds the
 known reshaped rank-3-vs-4 separations.  Then d9_555_D_mid2 (aux 2, 9000..12000, @5) when memory allows.
+2026-12-14 02:25 UTC: d9_455_dir0_B_p5_mid5_all done at 02:18 (part 12, 74350 s; its last walked target 42111|3222, 14 members,
+size 7358, took 58397 s; the remaining targets were direct on rank 8 or mirrors): 57 targets, 30 walked (169773 subsets), 27 mirrors,
+maxdrop 0, no separation.  Every subset is now done for all lam_1 >= 4 dir-0 targets of size <= 8000.  d9_555_E (family E, 5x5x5,
+lam_1 >= 6: 1764 ordered components, those with g >= 2 tested) started 02:18 on the freed core; its first component
+((6,1,1,1), (3,2,2,1,1), (2,2,2,2,1)) g=2: 2x2 450/450 in 94 s (flattenings included).
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

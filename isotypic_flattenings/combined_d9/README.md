@@ -577,6 +577,12 @@ targets at 7.8-8.45 GB), after the aux-2 bands and before the big jobs; cache_gc
 2026-12-14 08:45 UTC: no change in outcome.  Family E (all grids equal on both ranks): d9_555_E 129 components with g >= 2,
 d9_455_dir1_E 114, d9_455_dir0_E_p3 148 (31 min).  mid6 51111|4221: 1764 subsets by 08:32, maxdrop 0.
 
+2026-12-14 09:35 UTC: no change in outcome.  Family E, every grid tested equal on both ranks: d9_555_E 168 components with
+g >= 2 (281 grids tested, 202 skipped as above --emax 4e7 entries, in 79 components: the 5x5x5 components are large),
+d9_455_dir1_E 136 (444 tested, 191 skipped; g up to 10: ((6,2,1), (3,3,2,1), (3,2,2,1,1)), dims 2625 x 900, every 2 x l
+grid with l >= 5 at 4290), d9_455_dir0_E_p3 244 (781 tested, none skipped).  The skipped grids are a candidate follow-up
+(a larger --emax once the jobs end).  mid6 51111|4221: 2087 subsets by 09:23.
+
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,
 242).  The two-pass build needs the flattenings of all targets of λ on disk (~100 GB) or in memory, and the thin matrices of

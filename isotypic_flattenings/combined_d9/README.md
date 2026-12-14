@@ -574,6 +574,9 @@ targets of size <= 4000 in all three settings.  d9_455_dir0_E_p3 started 08:09 i
 every subset at 4000..5000 (d9_455_dir1_B_p5_mid3_all and d9_555_B_p5_mid3_all, @9: the maxsub-3 runs built their 16-member
 targets at 7.8-8.45 GB), after the aux-2 bands and before the big jobs; cache_gc protects their band.
 
+2026-12-14 08:45 UTC: no change in outcome.  Family E (all grids equal on both ranks): d9_555_E 129 components with g >= 2,
+d9_455_dir1_E 114, d9_455_dir0_E_p3 148 (31 min).  mid6 51111|4221: 1764 subsets by 08:32, maxdrop 0.
+
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,
 242).  The two-pass build needs the flattenings of all targets of λ on disk (~100 GB) or in memory, and the thin matrices of

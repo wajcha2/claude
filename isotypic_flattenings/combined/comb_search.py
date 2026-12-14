@@ -470,6 +470,60 @@ if 'B' in fams:
             fam.ckpt_cleanup()
             seen.add((aux, mn))
         ctx.drop()
+def etrim_grids(tri, g):
+    """family E with --etrim (2026-12-14): the k x l grids of tri (2 <= k, l <= g) on trimmed samples, rank by rank.
+    A grid's rank is at most its bound min(k n1, l n23) and nondecreasing in the tensor rank (semicontinuity), so once
+    an exact grid reaches its bound on a rank it has it on every higher rank (not recomputed).  A grid at full row rank
+    k n1 forces every k x l' grid, l' > l, to k n1 on every rank (restricting a generic Psi to l of the l' columns
+    of Y gives a block of the k x l' matrix), and one at full column rank l n23 every k' x l grid, k' > k; those are
+    reported as 'a/b(sat)' without computing them, inside or beyond emax.  The flattenings are evaluated one tensor rank
+    at a time, at the sample points of the grids still open on that rank only."""
+    lam, mn = tri[0], tri[1:]
+    n1, n23 = ctx.n1(lam), ctx.n23(mn)
+    grids = [(k, l) for k in range(2, g + 1) for l in range(2, g + 1)]
+    size = {kl: ctx.trim_sizes(tri, *kl) for kl in grids}
+    bound = {(k, l): min(k * n1, l * n23) for k, l in grids}
+    fit = {kl for kl in grids if kl[0] * size[kl][0] * kl[1] * size[kl][1] <= args.emax}
+    dims = {kl: [] for kl in grids}
+    sat = {}                                      # (k, l) -> value forced by a smaller grid
+    for ir, r in enumerate(ranks):
+        todo = []
+        for kl in grids:
+            if kl in sat or kl not in fit:
+                continue
+            if ir and dims[kl] and dims[kl][-1] == bound[kl] and size[kl][2]:
+                dims[kl].append(bound[kl]); continue
+            if ir == 0 or len(dims[kl]) == ir:
+                todo.append(kl)
+        if todo:
+            F = ctx.flats_trim(tri, r, max(size[kl][0] for kl in todo), max(size[kl][1] for kl in todo))
+            for kl in grids:                      # in order, so that forced grids are known before they are reached
+                if kl not in todo or kl in sat:
+                    continue
+                dims[kl].append(ctx.grid_rank_trim_one(tri, kl[0], kl[1], F, r))
+                if ir == 0 and size[kl][2]:
+                    k, l = kl
+                    if dims[kl][0] == k * n1:
+                        for l2 in range(l + 1, g + 1):
+                            sat.setdefault((k, l2), k * n1)
+                    if dims[kl][0] == l * n23:
+                        for k2 in range(k + 1, g + 1):
+                            sat.setdefault((k2, l), l * n23)
+            del F
+    out = []
+    for kl in grids:
+        k, l = kl
+        if kl in sat and not dims[kl]:
+            out.append('%dx%d:%s(sat)' % (k, l, '/'.join([str(sat[kl])] * len(ranks)))); continue
+        if not dims[kl]:
+            out.append('%dx%d:skip' % (k, l)); continue
+        d, ex = dims[kl], size[kl][2]
+        out.append('%dx%d:%s%s' % (k, l, '/'.join(map(str, d)), '' if ex else '(inexact)'))
+        for i in range(len(d) - 1):
+            if d[i] < d[i + 1]:
+                line = '*** SEPARATES r%d<r%d famE %s g=%d k=%d l=%d %s ranks %s exact=%s' % (ranks[i], ranks[i + 1], tri, g, k, l, '/'.join(map(str, d)), '/'.join(map(str, ranks)), ex)
+                print(line); FOUND.append(line)
+    return out
 if 'E' in fams:
     for tri in sorted(ctx.g, key=lambda t: ctx.g[t] * ctx.N1[t[0]] * ctx.K[t[1:]]):
         g = ctx.g[tri]
@@ -478,24 +532,10 @@ if 'E' in fams:
         lam, mn = tri[0], tri[1:]
         t0 = time.time(); out = []
         if args.etrim:
-            # the grids within emax, and one trimmed flattening array per rank covering all of them (sliced per grid)
-            fit = [(k, l) for k in range(2, g + 1) for l in range(2, g + 1)
-                   if k * ctx.trim_sizes(tri, k, l)[0] * l * ctx.trim_sizes(tri, k, l)[1] <= args.emax]
-            Fr = {}
-            if fit:
-                nrm = max(ctx.trim_sizes(tri, k, l)[0] for k, l in fit); ncm = max(ctx.trim_sizes(tri, k, l)[1] for k, l in fit)
-                Fr = {r: ctx.flats_trim(tri, r, nrm, ncm) for r in ranks}
+            out = etrim_grids(tri, g)
         for k in range(2, g + 1):
             for l in range(2, g + 1):
                 if args.etrim:
-                    if (k, l) not in fit:
-                        out.append('%dx%d:skip' % (k, l)); continue
-                    dims, ex = ctx.grid_rank_trim(tri, k, l, Fr)
-                    out.append('%dx%d:%s%s' % (k, l, '/'.join(map(str, dims)), '' if ex else '(inexact)'))
-                    for i in range(len(dims) - 1):
-                        if dims[i] < dims[i + 1]:
-                            line = '*** SEPARATES r%d<r%d famE %s g=%d k=%d l=%d %s ranks %s exact=%s' % (ranks[i], ranks[i + 1], tri, g, k, l, '/'.join(map(str, dims)), '/'.join(map(str, ranks)), ex)
-                            print(line); FOUND.append(line)
                     continue
                 if k * ctx.N1[lam] * l * ctx.K[mn] > args.emax:
                     out.append('%dx%d:skip' % (k, l)); continue
@@ -508,8 +548,6 @@ if 'E' in fams:
         print('famE %s g=%d dims=(%d,%d) %s (%.1fs)' % (tri, g, ctx.n1(lam), ctx.n23(mn), ' '.join(out), time.time() - t0))
         sys.stdout.flush()
         ctx.drop([tri])
-        if args.etrim:
-            Fr = None
 for i in range(len(ranks) - 1):
     nnew = sum(v[0] for k, v in NHITS.items() if k[3] == i); nold = sum(v[1] for k, v in NHITS.items() if k[3] == i)
     nsing = sum(1 for s in SEPSINGLE if s[3] == i)

@@ -598,6 +598,19 @@ compressed_rank then multiplies the columns down to that anyway.  Next: an opt-i
 flattenings at only that many target sample points (the same points, sliced), to test the skipped grids.
 d9_555_D_mid2 (family D, aux 2, 9000..12000) started 11:32 in the freed slot.
 
+2026-12-14 12:00 UTC: **`--etrim`** (comb_search, opt-in; combflat Context.trim_sizes / flats_trim / grid_rank_trim_one).
+Family E on trimmed samples: a k x l grid gets min(n1, l n23) + EXTRA source points per row block and min(n23, k n1) +
+EXTRA target points per column block (the first ones of the same shared samples, so the same values and the same
+exactness condition as Context.exact), and emax applies to that matrix.  Rank by rank: an exact grid at its bound
+min(k n1, l n23) on one tensor rank keeps it on the higher ones (semicontinuity), so it is not recomputed; a grid at full
+row rank k n1 forces every k x l', l' > l, and one at full column rank l n23 every k' x l, k' > k (a generic Psi restricted
+to fewer columns of Y / rows of X gives a block): reported as a/b(sat), inside or beyond emax.  Checks: 3 6 3,4 --fam E
+gives the same 80 grid values (16 of them now (sat)) and the same 39 separations as without it; 6 d = 9 components
+(4 tested by d9_555_E / d9_455_dir1_E with rows trimmed, 2 with columns trimmed, K 2408 / 3158 -> 1128) give the logged
+values.  Timing: ((6,2,1), (7,2), (7,2)) (g = 2, N1 2633, K 16468; skipped by d9_555_E) 2 x 2 on 2633 x 5258 samples:
+flattenings 26 s, ranks 114 s, peak RSS 1.5 GB; 5250/5250 = its bound 2 n1.  Every 2 x 2 grid of the lam_1 >= 6 components
+of 5x5x5 and of 4x5x5 dir 1 is <= 5.6e7 entries trimmed.  Queued first: d9_555_E_trim and d9_455_dir1_E_trim (--emax 6e7).
+
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,
 242).  The two-pass build needs the flattenings of all targets of λ on disk (~100 GB) or in memory, and the thin matrices of

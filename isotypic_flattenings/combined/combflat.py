@@ -664,8 +664,10 @@ class Context:
             return np.ascontiguousarray(self._F[(tri, r)][:, :nrows, :ncols])
         if self.cache:
             fn = os.path.join(self.cache, 'r%d_%s_%s_%s.npy' % (r, fmt(tri[0]), fmt(tri[1]), fmt(tri[2])))
-            if os.path.exists(fn):
+            try:                                   # (cache_gc may delete it meanwhile: then evaluate)
                 return np.ascontiguousarray(np.load(fn, mmap_mode='r')[:, :nrows, :ncols])
+            except (OSError, ValueError):
+                pass
         fills = self.basis(tri)
         pm = [self.pm_rows(tri[0], nrows)] + self.pm_cols(tri[1:], ncols)
         F = np.empty((len(fills), nrows, ncols), dtype=np.uint32)
@@ -679,20 +681,19 @@ class Context:
         nc = min(self.K[mn], k * self.n1(lam) + EXTRA)
         ex = nr - EXTRA >= min(self.n1(lam), l * self.n23(mn)) and nc - EXTRA >= min(self.n23(mn), k * self.n1(lam))
         return nr, nc, ex
-    def grid_rank_trim(self, tri, k, l, Fr):
-        """ranks on self.ranks of the k x l grid of tri (generic Psi = psi(tri, k, l), as in block_rank) from trimmed
-        flattenings Fr[r] (g, >= nr, >= nc); and whether they are exact."""
+    def grid_rank_trim_one(self, tri, k, l, F, r):
+        """rank for the rank-r tensor of the k x l grid of tri (generic Psi = psi(tri, k, l), as in block_rank) from a
+        trimmed flattening array F (g, >= nr, >= nc) of that tensor."""
         nr, nc, ex = self.trim_sizes(tri, k, l)
         Psi = self.psi(tri, k, l)
-        out = []
-        for r in self.ranks:
-            M = np.zeros((k * nr, l * nc), dtype=np.float64)
-            for x in range(k):
-                for y in range(l):
-                    M[x * nr:(x + 1) * nr, y * nc:(y + 1) * nc] = fcombine(Psi[:, x, y], Fr[r], slice(0, nr), slice(0, nc))
-            out.append(compressed_rank(M, np.random.default_rng([self.seed, 15, r])))
-            del M
-        return tuple(out), ex
+        M = np.zeros((k * nr, l * nc), dtype=np.float64)
+        for x in range(k):
+            for y in range(l):
+                M[x * nr:(x + 1) * nr, y * nc:(y + 1) * nc] = fcombine(Psi[:, x, y], F, slice(0, nr), slice(0, nc))
+        return compressed_rank(M, np.random.default_rng([self.seed, 15, r]))
+    def grid_rank_trim(self, tri, k, l, Fr):
+        """ranks on self.ranks of the k x l grid of tri from trimmed flattenings Fr[r]; and whether they are exact."""
+        return tuple(self.grid_rank_trim_one(tri, k, l, Fr[r], r) for r in self.ranks), self.trim_sizes(tri, k, l)[2]
 
     # random coefficient tensors Psi in M^* (x) X^* (x) Y (generic; nested in the last index when sliced)
     def psi(self, tri, k, l, tag=0):

@@ -160,6 +160,12 @@ d9_455_dir1_E @1.5 | 4,5,5 9 8,9 --dir 1 --fam E --sources pattern:3 --no-cache-
 d9_455_dir0_E_p3 @1.5 | 4,5,5 9 8,9 --dir 0 --fam E --sources pattern:3 --no-cache-write
 # aux-2 5x5x5 band 9000..12000 (24 targets after mirrors), ~5 GB expected: starts when memory allows (before the big jobs)
 d9_555_D_mid2 @5 | 5 9 9,10 --fam B --aux 2 --allsub 3 --sources pattern:2 --bmin 9000 --bmax 12000 --skip-mirror --direct-skip
+# (2026-12-14 12:00) family E again with --etrim (README 2026-12-14 12:00): d9_555_E could test only 299 of its grids (803 of
+# 933 components none) under --emax 4e7, the samples being sized for family B; trimmed, every 2 x 2 grid is <= 5.6e7
+# entries (~2.5 min, ~2.3 GB for the largest), grids forced by saturation are filled in without computing.  First in
+# the queue (more untested ground than the next aux-2 band).
+d9_555_E_trim @3 | 5 9 9,10 --fam E --sources pattern:3 --no-cache-write --etrim --emax 6e7
+d9_455_dir1_E_trim @3 | 4,5,5 9 8,9 --dir 1 --fam E --sources pattern:3 --no-cache-write --etrim --emax 6e7
 # (2026-12-14 04:40) aux-2 dir-1 band 9000..12000 (33 targets; d9_455_dir1_D_mid, 6000..9000, found 13 of its 15 lattices direct
 # and maxdrop 0), ~5 GB expected; no --skip-mirror (target C^4 (x) C^5)
 d9_455_dir1_D_mid2 @5 | 4,5,5 9 8,9 --dir 1 --fam B --aux 2 --allsub 3 --sources pattern:2 --bmin 9000 --bmax 12000 --direct-skip

@@ -555,6 +555,10 @@ and 10.  d9_455_dir1_D_mid: 14 of 15 lattices, maxdrop 0.
 lattices of size 6008..8258, 13 direct on rank 8, 114 subsets, maxdrop 0.  d9_455_dir1_E started 04:37.  Queued
 d9_455_dir1_D_mid2 (aux 2, dir 1, 9000..12000, 33 targets) after d9_555_D_mid2.
 
+2026-12-14 05:20 UTC: dir1 6111|3222 done (10 members, 2064 tested, 3599 s, maxdrop 0); its last target (11 of 11) building.
+Family E, all grids equal on both ranks: d9_555_E 79 components with g >= 2 (54, 15, 7, 3 with g = 2, 3, 4, 6), d9_455_dir1_E
+48 (26, 15, 1, 4, 2 with g = 2..6).  mid6 51111|4221: 475 subsets walked, maxdrop 0.
+
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,
 242).  The two-pass build needs the flattenings of all targets of λ on disk (~100 GB) or in memory, and the thin matrices of

@@ -615,6 +615,10 @@ of 5x5x5 and of 4x5x5 dir 1 is <= 5.6e7 entries trimmed.  Queued first: d9_555_E
 each), maxdrop 0.  d9_455_dir1_E 214 components (483 grids tested, 655 skipped), d9_455_dir0_E_p3 427 (1765, none
 skipped), all equal.  mid6 51111|4221: 3011.
 
+2026-12-14 13:00 UTC: no change in outcome.  d9_555_D_mid2: 6 lattices, maxdrop 0.  d9_455_dir1_E 238 of 727 components
+(489 grids tested, 880 skipped; the remaining components skip every grid), d9_455_dir0_E_p3 480 (1961, none skipped), all
+equal.  mid6 51111|4221: 3351.  The E_trim jobs wait for a slot.
+
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,
 242).  The two-pass build needs the flattenings of all targets of λ on disk (~100 GB) or in memory, and the thin matrices of

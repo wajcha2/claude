@@ -540,6 +540,11 @@ size 7358, took 58397 s; the remaining targets were direct on rank 8 or mirrors)
 maxdrop 0, no separation.  Every subset is now done for all lam_1 >= 4 dir-0 targets of size <= 8000.  d9_555_E (family E, 5x5x5,
 lam_1 >= 6: 1764 ordered components, those with g >= 2 tested) started 02:18 on the freed core; its first component
 ((6,1,1,1), (3,2,2,1,1), (2,2,2,2,1)) g=2: 2x2 450/450 in 94 s (flattenings included).
+2026-12-14 03:30 UTC: finished, all maxdrop 0: mid6 51111|4311 (13 members, size 10592; 16413 tested = every subset, 76022 s in
+all; earlier notes called it 5111|4311, corrected), dir1 3222|5211 (14 members, 32794 tested, 15970 s; equal members at level g
+[4311]=[432]) and 711|3222 (5 members, 71 tested, 360 s).  mid6: 31 of its 36 targets done or skipped, 51111|4221 building; dir1:
+target 8 of 11 3222|711 building.  d9_555_E: 48 components with g >= 2 (up to g = 4; 4x4 grids of the largest ones above --emax
+skipped), all with equal dims on ranks 9 and 10.
 
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,

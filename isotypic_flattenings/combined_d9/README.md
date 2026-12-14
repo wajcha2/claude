@@ -586,6 +586,10 @@ grid with l >= 5 at 4290), d9_455_dir0_E_p3 244 (781 tested, none skipped).  The
 2026-12-14 10:25 UTC: no change in outcome.  Family E: d9_555_E 173 components (284 grids tested, 242 skipped),
 d9_455_dir1_E 162 (460 / 273), d9_455_dir0_E_p3 321 (1143 / 0); every tested grid equal on both ranks.  mid6 51111|4221: 2370.
 
+2026-12-14 11:15 UTC: no change in outcome.  Family E: d9_555_E 228 components (295 grids tested, 507 skipped: its larger
+components now skip every grid), d9_455_dir1_E 173 (471 / 387), d9_455_dir0_E_p3 400 (1390 / 0); every tested grid equal.
+mid6 51111|4221: 2700.
+
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,
 242).  The two-pass build needs the flattenings of all targets of λ on disk (~100 GB) or in memory, and the thin matrices of

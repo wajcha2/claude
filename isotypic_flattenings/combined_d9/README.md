@@ -628,6 +628,11 @@ idle: 11.0 of 13.5 GB reserved (hints mid6 4.5, d9_555_D_mid2 5, d9_455_dir0_E_p
 hint 3; lowered to 2.5 (measured 1.5 GB for a g = 2 component; 16 GB physical, ~10 GB available), and d9_555_E_trim
 started at 14:01.
 
+2026-12-14 14:40 UTC: no change in outcome.  d9_555_E_trim: 47 components in 37 min (88 grids computed, 56 (sat), none
+skipped; e.g. ((6,1,1,1), (4,2,1,1,1), (3,3,1,1,1)) g = 4: all 9 grids, 3 of them forced), values equal to d9_555_E where
+both have them, RSS 0.4 GB.  d9_555_D_mid2: 10 lattices, maxdrop 0.  d9_455_dir0_E_p3 557 components (2606 grids, 8
+skipped).  mid6 51111|4221: 3921.
+
 **Family A of a C^5 source** (2026-11-03; for 5x5x5 and 4x5x5 dir 1, which so far had family B only).  A family-A lattice
 of a source λ lives in S_λ C^5 (n1 = 1760, 2475, 1540 for (8,1), (7,2), (7,1,1)) and has one member per target (106, 233,
 242).  The two-pass build needs the flattenings of all targets of λ on disk (~100 GB) or in memory, and the thin matrices of

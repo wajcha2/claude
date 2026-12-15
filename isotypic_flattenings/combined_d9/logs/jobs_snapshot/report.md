@@ -43,17 +43,17 @@
 | d9_555_B_p5_mid2_all | 8 | 5 | 431 | 0 | yes | 139398 |
 | d9_455_dir1_B_p5_mid2_all | 11 | 4 | 309 | 0 | yes | 246183 |
 | d9_455_dir0_B_p5_mid5_all | 30 | 25 | 182 | 0 | yes | 164554 |
-| d9_455_dir0_B_p5_mid6_all | 17 | 14 | 14 | 0 | no | 170948 |
+| d9_455_dir0_B_p5_mid6_all | 18 | 14 | 16 | 0 | no | 178176 |
 | d9_555_D | 98 | 0 | 206 | 0 | yes | 16927 |
 | d9_455_dir1_D | 160 | 0 | 82 | 0 | yes | 21188 |
 | d9_555_D_mid | 15 | 0 | 99 | 0 | yes | 14718 |
 | d9_455_dir1_D_mid | 15 | 0 | 67 | 0 | yes | 10862 |
 | d9_555_E | 933 | 0 | 0 | 0 | yes | 33210 |
 | d9_455_dir1_E | 727 | 0 | 0 | 0 | yes | 33773 |
-| d9_455_dir0_E_p3 | 822 | 0 | 0 | 0 | no | 66189 |
+| d9_455_dir0_E_p3 | 830 | 0 | 0 | 0 | no | 68816 |
 | d9_555_D_mid2 | 24 | 0 | 67 | 0 | yes | 38388 |
-| d9_555_E_trim | 323 | 0 | 0 | 0 | no | 45040 |
-| d9_455_dir1_E_trim | 171 | 0 | 0 | 0 | no | 15120 |
+| d9_555_E_trim | 343 | 0 | 0 | 0 | no | 48107 |
+| d9_455_dir1_E_trim | 191 | 0 | 0 | 0 | no | 18559 |
 | d9_455_dir1_D_mid2 | not started | | | | | |
 | d9_555_D_mid3 | not started | | | | | |
 | d9_455_dir1_B_p5_mid3_all | not started | | | | | |
@@ -61,7 +61,7 @@
 | d9_555_B_big | 99 | 57 | 0 | 0 | no | 298535 |
 | d9_455_dir1_B_big | 75 | 46 | 0 | 0 | no | 226783 |
 
-family B, aux 1, not saturated at the lower rank: 1094 lattices (gap = size bound - lower-rank value; values lower/higher rank)
+family B, aux 1, not saturated at the lower rank: 1095 lattices (gap = size bound - lower-rank value; values lower/higher rank)
   d9_455_dir0_B_p5_mid7 famB mn=441|4311 bound 14124 gap 11244 max 2880/2880
   d9_455_dir0_B_p5_mid7 famB mn=4311|441 bound 14124 gap 11244 max 2880/2880
   d9_455_dir0_B_p5_mid7 famB mn=4221|3222 bound 14124 gap 11244 max 2880/2880

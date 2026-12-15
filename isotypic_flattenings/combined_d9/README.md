@@ -669,6 +669,7 @@ maxdrop 0.  d9_455_dir0_E_p3 591 components (2768 grids, 24 skipped).  mid6 5111
 2026-12-15 15:20 UTC: no change in outcome.  d9_555_E_trim 531 of 933 components (854 computed, 690 (sat), 836 skipped; 1245 newly covered, 0 mismatches on 2380 common grids); d9_455_dir1_E_trim 515 (958 computed, 1190 (sat), 1042 skipped; 1654 newly covered, 0 mismatches on 3190); d9_455_dir0_E_p3 917 (5125 grids, 4725 skipped); d9_455_dir1_D_mid2 27 lattices, maxdrop 0.
 2026-12-15 16:15 UTC: no change in outcome.  d9_555_E_trim 540 of 933 components (863 computed, 690 (sat), 866 skipped; 1254 newly covered, 0 mismatches on 2419 common grids); d9_455_dir1_E_trim 525 (972 computed, 1226 (sat), 1090 skipped; 1704 newly covered, 0 mismatches on 3288); d9_455_dir0_E_p3 920 (5136 grids, 4992 skipped); d9_455_dir1_D_mid2 28 lattices, maxdrop 0.
 2026-12-15 17:05 UTC: no change in outcome. 555 E_trim 558/933 components, 455 dir1 E_trim 550, 455 dir0 E_p3 924/933, 455 dir1 D_mid2 30 lattices; every grid a=b, maxdrop 0, 0 mismatches with the earlier E runs.
+2026-12-15 17:56 UTC: no change in outcome. 555 E_trim 563/933 components, 455 dir1 E_trim 571, 455 dir0 E_p3 927/933, 455 dir1 D_mid2 31 lattices; every grid a=b, maxdrop 0, 0 mismatches with the earlier E runs.
 grids newly covered, the rest equal to d9_555_E); d9_555_D_mid2 14 lattices; d9_455_dir0_E_p3 632 components (2959 grids,
 30 skipped); mid6 51111|4221: 4530.
 

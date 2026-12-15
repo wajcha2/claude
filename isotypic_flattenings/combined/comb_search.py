@@ -52,7 +52,7 @@ ap.add_argument('--single-pass', action='store_true', help='lattices built in on
 ap.add_argument('--a-exclude', default='', help='family A: JSON file {source: ["mu|nu", ...]}, or GLOB[;GLOB] of family-B logs of the same tensors, of members known to be saturated at level 1 on the lowest rank (e.g. from family-B logs, same tensors and flattenings): left out of the lattice (search() would drop them)')
 ap.add_argument('--cache', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'cache'))
 ap.add_argument('--only-lam', default=''); ap.add_argument('--only-mn', default='')
-ap.add_argument('--resume', default='', help='log1:log2: skip lattices / components already summarised there')
+ap.add_argument('--resume', default=[], action='append', help='log1:log2: skip lattices / components already summarised there (repeatable: the lists are joined, so a job line can name another job\'s logs and the runner still adds its own parts)')
 ap.add_argument('--direct-skip', action='store_true', help='before --allsub / --exhaust / the sampled tests: if the full-level sum of the members is direct on the lowest rank and no single drops, report the lattice with maxdrop 0 and skip its subsets (no subset at any level can drop then; see search())')
 ap.add_argument('--free-skip', action='store_true', help='implies the --direct-skip check; for a lattice that is not direct, drop the members that are free on the lowest rank (their full-level subspace meets the sum of the others in 0: they never raise a drop) and walk the subsets of the others only (see search())')
 ap.add_argument('--prune-sat', action='store_true', help='with --exhaust (implies --enum-undo): rank the full sum at both levels first; where it has the same dim on every rank, skip the subtree of every prefix that already reaches that dim on the lowest rank (no subset in it can drop; counted as tested); also skip the subtree below a member that adds nothing on any rank (its subsets repeat the dims of subsets walked elsewhere)')
@@ -376,7 +376,7 @@ def summary(fam, tested, best, singles, named, secs):
 # --resume: lattices and family-E components that already have a summary (or SKIPPED) line in an earlier log of the
 # same command are skipped (a container restart kills the run); the final totals then count this run's hits only
 DONE = set()
-for lf in args.resume.split(':'):
+for lf in ':'.join(args.resume).split(':'):
     if lf and os.path.exists(lf):
         for l in open(lf):
             m = re.match(r'fam([AB])(?:\(aux=(\d+)\))? (?:lam|mn)=(\S+) (?:members=|aux=(\d+) SKIPPED)', l)

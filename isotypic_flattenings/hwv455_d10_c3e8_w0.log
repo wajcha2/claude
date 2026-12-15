@@ -8165,3 +8165,10 @@ lam=((5, 2, 2, 1), (7, 2, 1), (5, 2, 2, 1)) g=14 dims=(70, 4400, 1050)  H1:70/70
 # resuming ((4, 4, 1, 1), (6, 3, 1), (4, 2, 2, 1, 1)) direction 1 at rank 1 after filling 9 (checkpoint file)
 # blocks: Y-first (10 x 4733) of 4733 x 4733, 4.05e+11 flops, largest intermediate 1.53e+07
 # blocks: Y-first (1 x 4733) of 4733 x 4733, 3.03e+12 flops, largest intermediate 2.56e+07
+# blocks: Y-first (1 x 4733) of 4733 x 4733, 2.89e+12 flops, largest intermediate 2.56e+07
+#partial ((4, 4, 1, 1), (6, 3, 1), (4, 2, 2, 1, 1)) next=2 res={(0, 'gen'): (50, 50), (0, 'Hstack'): (50, 50), (1, 'gen'): (4725, 4725), (1, 'Hstack'): (4725, 4725)} spans=[13, 13] secs=3663.7 state={'bit_generator': 'PCG64', 'state': {'state': 162940507572420549522351661882942575340, 'inc': 19190556561878329517203814275540380225}, 'has_uint32': 1, 'uinteger': 2096695294}
+lam=((4, 4, 1, 1), (6, 3, 1), (4, 2, 2, 1, 1)) g=13 dims=(50, 4725, 126)  H1:50/50 g1:50/50 H2:4725/4725 g2:4725/4725 H3:126/126 g3:126/126  span=13,13,13 cost=2.91e+08 (3674.9s)
+#partial ((6, 2, 1, 1), (7, 2, 1), (6, 2, 1, 1)) next=1 res={(0, 'gen'): (140, 140), (0, 'Hstack'): (140, 140)} spans=[13] secs=3.3 state={'bit_generator': 'PCG64', 'state': {'state': 167087651829420625922920621060284465111, 'inc': 295150337399966616752019149767691863159}, 'has_uint32': 1, 'uinteger': 2487822821}
+# blocks: Z-first (4408 x 18) of 4408 x 4408, 7.14e+10 flops, largest intermediate 9.92e+06
+# blocks: Y-first (18 x 4408) of 4408 x 4408, 1.69e+11 flops, largest intermediate 3.17e+07
+# blocks: Y-first (5 x 4408) of 4408 x 4408, 6.98e+11 flops, largest intermediate 2.12e+07

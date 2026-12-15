@@ -50,11 +50,12 @@
 | d9_455_dir1_D_mid | 15 | 0 | 67 | 0 | yes | 10862 |
 | d9_555_E | 933 | 0 | 0 | 0 | yes | 33210 |
 | d9_455_dir1_E | 727 | 0 | 0 | 0 | yes | 33773 |
-| d9_455_dir0_E_p3 | 837 | 0 | 0 | 0 | no | 71019 |
+| d9_455_dir0_E_p3 | 841 | 0 | 0 | 0 | no | 72116 |
 | d9_555_D_mid2 | 24 | 0 | 67 | 0 | yes | 38388 |
-| d9_555_E_trim | 350 | 0 | 0 | 0 | no | 50018 |
-| d9_455_dir1_E_trim | 201 | 0 | 0 | 0 | no | 20147 |
+| d9_555_E_trim | 353 | 0 | 0 | 0 | no | 50815 |
+| d9_455_dir1_E_trim | 205 | 0 | 0 | 0 | no | 21462 |
 | d9_455_dir1_D_mid2 | 0 | 0 | 0 | 0 | no | 0 |
+| d9_455_dir0_E_trim | not started | | | | | |
 | d9_555_D_mid3 | not started | | | | | |
 | d9_455_dir1_B_p5_mid3_all | not started | | | | | |
 | d9_555_B_p5_mid3_all | not started | | | | | |

@@ -175,6 +175,11 @@ d9_455_dir1_D_mid2 @5 | 4,5,5 9 8,9 --dir 1 --fam B --aux 2 --allsub 3 --sources
 # queued before d9_555_D_mid3 (@8.5), which does not fit next to D_mid2 (5) and the two E_trim jobs (2.5 each) anyway; it takes the
 # first slot that frees (most likely d9_455_dir0_E_p3, at ~841 of its ~933 components).
 d9_455_dir0_E_trim @2.5 | 4,5,5 9 8,9 --dir 0 --fam E --sources pattern:3 --no-cache-write --etrim --emax 6e7
+# 2026-12-16 02:55: d9_455_dir0_E_trim finished 02:50 (no separation).  Its slot cannot take d9_555_D_mid3 (8.5 GB next to the two
+# E_trim jobs and d9_455_dir0_E_p5, 6.5 GB of hints).  Family E with the wider sources lam_1 >= 4 for 5x5x5 (pattern:5: 16 sources,
+# 5947 ordered components), with --etrim (d9_555_E without it could test only 299 of its 11962 grids), skipping the 933 pattern:3
+# components (d9_555_E, being re-run by d9_555_E_trim).  Placed before d9_555_D_mid3 so that it starts now.
+d9_555_E_p5 @2.5 | 5 9 9,10 --fam E --sources pattern:5 --no-cache-write --etrim --emax 6e7 --resume ../combined_d9/logs/jobs/d9_555_E_part1.log
 # (2026-12-14 22:20) d9_555_D_mid2 done 22:12 (24 lattices of aux-2 size 9458..11338, 16 direct, 255 subsets, no separation;
 # peak RSS 4.59 GB at size 11338, ~size^1.74 as before, so ~8.5 GB at 16000): the next 5x5x5 aux-2 band.
 d9_555_D_mid3 @8.5 | 5 9 9,10 --fam B --aux 2 --allsub 3 --sources pattern:2 --bmin 12000 --bmax 16000 --skip-mirror --direct-skip

@@ -238,3 +238,16 @@ lam=((6, 2, 2), (6, 3, 1), (5, 4, 1)) g=10 dims=(270, 4725, 3024)  H1:270/270 g1
 # blocks: Y-first (3 x 3032) of 3032 x 3032, 6.88e+11 flops, largest intermediate 2.18e+07
 # blocks: Y-first (2 x 3032) of 3032 x 3032, 5.74e+11 flops, largest intermediate 1.46e+07
 # blocks: Y-first (3 x 3032) of 3032 x 3032, 5.51e+11 flops, largest intermediate 2.18e+07
+# blocks: Y-first (3 x 3032) of 3032 x 3032, 7.35e+11 flops, largest intermediate 2.18e+07
+# blocks: Y-first (3 x 3032) of 3032 x 3032, 6.22e+11 flops, largest intermediate 2.18e+07
+# blocks: Y-first (3 x 3032) of 3032 x 3032, 5.79e+11 flops, largest intermediate 2.18e+07
+# blocks: Y-first (3 x 3032) of 3032 x 3032, 5.84e+11 flops, largest intermediate 2.18e+07
+# blocks: Y-first (3 x 3032) of 3032 x 3032, 3.04e+11 flops, largest intermediate 9.82e+06
+# blocks: Y-first (3 x 3032) of 3032 x 3032, 8.76e+11 flops, largest intermediate 2.18e+07
+# blocks: Y-first (3 x 3032) of 3032 x 3032, 6.66e+11 flops, largest intermediate 2.18e+07
+#partial ((4, 3, 2, 1), (5, 4, 1), (4, 2, 2, 1, 1)) next=2 res={(0, 'gen'): (64, 64), (0, 'Hstack'): (64, 64), (1, 'gen'): (3024, 3024), (1, 'Hstack'): (3024, 3024)} spans=[35, 35] secs=22599.3 state={'bit_generator': 'PCG64', 'state': {'state': 253578897573080171959091453623406713798, 'inc': 92588742074605237153319968913308684353}, 'has_uint32': 1, 'uinteger': 3168722139}
+lam=((4, 3, 2, 1), (5, 4, 1), (4, 2, 2, 1, 1)) g=35 dims=(64, 3024, 126)  H1:64/64 g1:64/64 H2:3024/3024 g2:3024/3024 H3:126/126 g3:126/126  span=35,35,35 cost=3.23e+08 (22631.0s)
+#partial ((4, 2, 2, 2), (6, 3, 1), (5, 3, 1, 1)) next=1 res={(0, 'gen'): (10, 10), (0, 'Hstack'): (10, 10)} spans=[13] secs=2.1 state={'bit_generator': 'PCG64', 'state': {'state': 304763655269375718981010381290607272900, 'inc': 203400205261551145815659835781061994307}, 'has_uint32': 1, 'uinteger': 873367599}
+# blocks: Z-first (4733 x 19) of 4733 x 4733, 2.55e+11 flops, largest intermediate 1.80e+07
+# blocks: Y-first (5 x 4733) of 4733 x 4733, 4.89e+11 flops, largest intermediate 1.89e+07
+# blocks: Y-first (10 x 4733) of 4733 x 4733, 4.25e+11 flops, largest intermediate 3.03e+07

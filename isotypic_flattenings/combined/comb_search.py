@@ -548,6 +548,11 @@ if 'E' in fams:
         print('famE %s g=%d dims=(%d,%d) %s (%.1fs)' % (tri, g, ctx.n1(lam), ctx.n23(mn), ' '.join(out), time.time() - t0))
         sys.stdout.flush()
         ctx.drop([tri])
+        # the full-size target sample-point minors (Context.pm_tgt, ~8 MB per target at K = 16000 for 5x5x5, used here
+        # only for basis()'s cost estimates) are cached per target forever, and components come in size order with the
+        # targets interleaved, so they piled up (d9_555_E_p5 grew to 5.9 GB and was OOM-killed): free them after each
+        # component; they are recomputed from the same seed in ~0.2 s when needed (2026-12-16).
+        ctx._pm_tgt.clear()
 for i in range(len(ranks) - 1):
     nnew = sum(v[0] for k, v in NHITS.items() if k[3] == i); nold = sum(v[1] for k, v in NHITS.items() if k[3] == i)
     nsing = sum(1 for s in SEPSINGLE if s[3] == i)

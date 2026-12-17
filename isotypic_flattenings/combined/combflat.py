@@ -630,9 +630,12 @@ class Context:
         return F
 
     def drop(self, tris=None):
-        """free the in-memory flattenings (all, or those of the given components)."""
+        """free the in-memory flattenings (all, or those of the given components).  Freeing all also frees the full-size
+        target sample-point minors (pm_tgt, ~8 MB per target at K = 16000; recomputed from the same seed in ~0.2 s),
+        which otherwise accumulate over every target a run visits (2026-12-16)."""
         if tris is None:
             self._F.clear()
+            self._pm_tgt.clear()
         else:
             for k in [k for k in self._F if k[0] in tris]:
                 del self._F[k]

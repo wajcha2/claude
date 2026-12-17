@@ -325,6 +325,8 @@ out.append('  check-in; all four resumed from their checkpoints (lost work: <=6 
 out.append('* 2026-12-16 ~00:48 UTC: machine reboot (uptime 0 at 00:48, filesystem preserved). Runner + 4 crest workers relaunched 00:48 by the')
 out.append('  check-in; all four resumed from their checkpoints (lost work: ~12 min on two workers, ~40 min on 5-3-1-1|7-2-1|5-2-2-1,')
 out.append('  ~56 min on 5-3-2|6-3-1|4-4-2; both were inside long rank blocks between checkpoints).')
+out.append('* 2026-12-17 ~00:36 UTC: machine reboot (uptime 0 at 00:37, filesystem preserved). Runner + 4 crest workers relaunched 00:37 by the')
+out.append('  check-in; all four resumed from their checkpoints (lost work: <=12 min on three workers, ~27 min on 4-2-2-2|6-3-1|5-3-2).')
 out.append('')
 out.append('## Restart (fresh container, from the pushed logs alone)')
 out.append('```')

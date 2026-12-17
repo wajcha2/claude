@@ -192,7 +192,7 @@ d9_555_E_p5b @1.5 | 5 9 9,10 --fam E --sources pattern:5 --no-cache-write --etri
 d9_455_dir1_E_p5 @2 | 4,5,5 9 8,9 --dir 1 --fam E --sources pattern:5 --no-cache-write --etrim --emax 6e7 --resume ../combined_d9/logs/jobs/d9_455_dir1_E_part1.log
 # (2026-12-14 22:20) d9_555_D_mid2 done 22:12 (24 lattices of aux-2 size 9458..11338, 16 direct, 255 subsets, no separation;
 # peak RSS 4.59 GB at size 11338, ~size^1.74 as before, so ~8.5 GB at 16000): the next 5x5x5 aux-2 band.
-# 2026-12-17 01:45: hints lowered after the pm_tgt fix (comb_search / Context.drop free the target point minors): since the
+# 2026-12-17 01:41: hints lowered after the pm_tgt fix (comb_search / Context.drop free the target point minors): since the
 # 01:14 restart the family E jobs peak at 0.8..1.5 GB RSS (before: 2.5..5.9 GB), so d9_555_E_trim 2.5 -> 2, d9_555_E_p5b 4.5 -> 1.5,
 # d9_455_dir1_E_p5 2.5 -> 2, and the D_mid3 jobs 8.5 -> 8 (estimate ~8.4 GB before the fix, which also trims family B), so that a
 # D_mid3 job can start next to any three of the E jobs (5.5 + 8 <= 13.5) instead of leaving the freed slot idle.

@@ -1237,3 +1237,25 @@ lam=((5, 3, 1, 1), (5, 4, 1), (4, 3, 2, 1)) g=35 dims=(126, 3024, 1024)  H1:126/
 # blocks: Y-first (5 x 4408) of 4408 x 4408, 4.84e+11 flops, largest intermediate 2.38e+07
 # blocks: Y-first (3 x 4408) of 4408 x 4408, 6.30e+11 flops, largest intermediate 2.38e+07
 # blocks: Y-first (3 x 4408) of 4408 x 4408, 1.09e+12 flops, largest intermediate 3.17e+07
+# blocks: Y-first (5 x 4408) of 4408 x 4408, 4.96e+11 flops, largest intermediate 2.38e+07
+# blocks: Y-first (5 x 4408) of 4408 x 4408, 3.55e+11 flops, largest intermediate 1.76e+07
+# blocks: Y-first (5 x 4408) of 4408 x 4408, 7.09e+11 flops, largest intermediate 2.38e+07
+# blocks: Y-first (3 x 4408) of 4408 x 4408, 1.07e+12 flops, largest intermediate 3.17e+07
+#partial ((4, 3, 2, 1), (7, 2, 1), (4, 2, 2, 1, 1)) next=2 res={(0, 'gen'): (64, 64), (0, 'Hstack'): (64, 64), (1, 'gen'): (4400, 4400), (1, 'Hstack'): (4400, 4400)} spans=[19, 19] secs=7423.6 state={'bit_generator': 'PCG64', 'state': {'state': 213006071401139977250564732343126931560, 'inc': 4210099045400557460942110430828378363}, 'has_uint32': 1, 'uinteger': 3091590610}
+lam=((4, 3, 2, 1), (7, 2, 1), (4, 2, 2, 1, 1)) g=19 dims=(64, 4400, 126)  H1:64/64 g1:64/64 H2:4400/4400 g2:4400/4400 H3:126/126 g3:126/126  span=19,19,19 cost=3.70e+08 (7430.7s)
+# blocks: Z-first (648 x 324) of 648 x 648, 7.90e+08 flops, largest intermediate 2.02e+07
+# blocks: Z-first (648 x 324) of 648 x 648, 9.85e+08 flops, largest intermediate 2.02e+07
+# blocks: Z-first (648 x 162) of 648 x 648, 2.11e+09 flops, largest intermediate 2.69e+07
+# blocks: Z-first (648 x 162) of 648 x 648, 1.90e+09 flops, largest intermediate 2.69e+07
+# blocks: Z-first (648 x 81) of 648 x 648, 1.83e+09 flops, largest intermediate 1.34e+07
+# blocks: Z-first (648 x 324) of 648 x 648, 1.03e+09 flops, largest intermediate 2.02e+07
+# blocks: Z-first (648 x 324) of 648 x 648, 1.19e+09 flops, largest intermediate 2.02e+07
+# blocks: Z-first (648 x 324) of 648 x 648, 1.05e+09 flops, largest intermediate 1.34e+07
+# blocks: Y-first (324 x 648) of 648 x 648, 1.49e+09 flops, largest intermediate 2.02e+07
+# blocks: Z-first (648 x 162) of 648 x 648, 2.36e+09 flops, largest intermediate 2.69e+07
+# blocks: Z-first (648 x 162) of 648 x 648, 2.03e+09 flops, largest intermediate 2.69e+07
+# blocks: Z-first (648 x 81) of 648 x 648, 1.91e+09 flops, largest intermediate 1.34e+07
+#partial ((7, 2, 1), (7, 2, 1), (6, 3, 1)) next=1 res={(0, 'gen'): (640, 640), (0, 'Hstack'): (640, 640)} spans=[9] secs=35.8 state={'bit_generator': 'PCG64', 'state': {'state': 31788926486097413905356502468074180143, 'inc': 115651806349353367265652014978241700813}, 'has_uint32': 0, 'uinteger': 3637394689}
+# blocks: Z-first (4408 x 5) of 4408 x 4408, 5.42e+11 flops, largest intermediate 2.76e+07
+# blocks: Z-first (4408 x 5) of 4408 x 4408, 5.42e+11 flops, largest intermediate 2.76e+07
+# blocks: Z-first (4408 x 5) of 4408 x 4408, 5.42e+11 flops, largest intermediate 2.76e+07

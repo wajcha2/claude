@@ -116,7 +116,7 @@ Started 2026-10-22 20:54 UTC (runner `d9_jobs.py jobs_d9.txt 4`).  Live logs in 
   and 12-19 ~19:51, the second cost ~1.5 h of 3321|432), 104637 s of target time, 300 s to 6854 s each (the size-15353 targets
   4607..6854 s), peak RSS 7.4 GB).  With d9_455_dir1_D, _mid and _mid2: family D done for every dir-1 target of aux-2 size
   <= 16000.  The 6 above remain, all diagonal: 621|621, 432|432 (size 19588), 531|531, 5211|5211, 4311|4311, 4221|4221 (22063);
-  by the size^1.74 growth of the peak RSS ~10 and ~12 GB, i.e. a machine to themselves (not queued).
+  by the size^1.74 growth of the peak RSS ~11 and ~14 GB, i.e. a machine to themselves (not queued).
 
 * **d9_555_D_mid3** (5x5x5, rank 9 vs 10; sources lam_1 >= 7; family D, aux 2): the targets of aux-2 compressed size
   12000..16000 (18 lattices: 15 of size 13813, 3 of size 15353 (432|4311, 4311|4221, 4221|3321), 3 members each; 18 mirrors

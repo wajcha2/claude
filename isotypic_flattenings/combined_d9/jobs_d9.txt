@@ -213,7 +213,11 @@ d9_455_dir0_E_p5 @1.5 | 4,5,5 9 8,9 --dir 0 --fam E --sources pattern:5 --no-cac
 # family E job ends (days).  The maxsub-3 runs peaked at 7.8..8.45 GB for these targets, so @8.5 (5 + 8.5 = 13.5) lets it start;
 # an OOM kill would raise its learned hint to 1.25 x peak and it resumes from its checkpoint.
 d9_455_dir1_B_p5_mid3_all @8.5 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 4000 --bmax 5000 --enum-undo --direct-skip --prune-sat --enum-cols
-d9_555_B_p5_mid3_all @9 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 4000 --bmax 5000 --skip-mirror --enum-undo --direct-skip --prune-sat --enum-cols
+# 2026-12-21 03:25: d9_455_dir1_B_p5_mid3_all is on its last target (3222|522, ~7 h left).  When it ends, this @9 job would not fit
+# beside the three family E jobs (5 + 9 > 13.5) and the fourth core would idle, as on 12-20.  Its 16-member targets were built at
+# 7.8..8.45 GB in the maxsub-3 run (d9_555_B_p5_mid3), and the family E jobs use 0.2..1.4 GB each, so @8.5 (5 + 8.5 = 13.5) lets it
+# start with real use near 11 GB of the 14.3 GB limit; an OOM kill would raise its learned hint and it resumes from its checkpoint.
+d9_555_B_p5_mid3_all @8.5 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources pattern:5 --bmin 4000 --bmax 5000 --skip-mirror --enum-undo --direct-skip --prune-sat --enum-cols
 # (2026-12-07 09:20) after the container restart of ~09:16 the runner, finding nothing running, started d9_555_B_big (first
 # waiting job; learned hint 12.0 GB, so it runs alone) and the four every-subset fillers, which were in the middle of
 # targets, had to wait with 3 cores idle.  The two big jobs are meant to run at the end (comment of 2026-11-10), so they

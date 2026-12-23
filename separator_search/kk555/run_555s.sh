@@ -12,5 +12,5 @@ run() { d=$1; au=$2; shift 2
   done
 }
 for d in 5 6 7 8; do run $d 4,24; done
-for d in 5 6 7 8; do run $d 5,16; done
 run 9 4,24
+for d in 5 6 7 8; do run $d 5,16; done

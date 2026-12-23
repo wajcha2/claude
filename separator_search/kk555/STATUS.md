@@ -38,7 +38,9 @@ rank at r=9) has been 0 for every 555 component/merge scanned so far.
 ## 555 scans (r = 8,9,10), family tang1, k=1,2, cap 3000, 4 balanced masks
 - d=5 g=2 (32|311|311), (311|311|221), merges 0/1/2, ms 555, 388, 838 (logs/s555_d5_*): 0 SEP, 0 sensitive.
 - small-factor components (2nd smallest dim <= 45, smallest >= 4; largest factor -> 4 points, others min(dim,24)),
-  merges gen + 0/1/2 when g>=2: d=5 all 4 done (0 SEP, 0 sensitive), d=6.. running (logs/s555small_*).
+  merges gen + 0/1/2 when g>=2: d=5 (4 comps), d=6 (16), d=7 (54), d=8 (121, one skipped: no nonzero filling found
+  for (32111|32111|22211)) all DONE: 0 SEP and 0 flattenings sensitive even to 8|9 (logs/s555small_d{5,6,7,8}_auto4_24.log).
+  d=9 (61 comps) running, then quotient variant (largest factor -> 5 points, others <= 16) for d=5..8.
 
 ## Side study: level-1 commutator covariant (METHODS sec. 7), C(T) = ([X_i,X_j]) in L^2 L (x) M (x) M', X_i = T_i T_0^-1
 sigma_9 maps into R_4 = sigma_4 of {Alt_L(u (x) v)} (codim 6).  Generalised KK flattenings (gkk.py: blocks may wedge

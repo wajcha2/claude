@@ -26,8 +26,24 @@ Remaining (component, direction, side) items:
  555 d6: 0 | 555 d7: 0 | 555 d8: 32 (+ 6 with missing VN)
 Queues (stages.txt order): saturated full stack first (stack rank = min(rows, cols) on both tensors), cheapest first.
 
-## Results
-See RESULTS section below (updated by hand from `python3 summarize.py`).
+## Results (final, 2026-12-23 19:35Z; ~11 h, 2 workers)
+NO SEPARATION. 662 k-profiles (515 V, 147 H) on 604 (component, queue) entries; for every one the profile at
+r_low equals the profile at r_high for ALL k = 1..g (summary.txt; per-profile lines in logs/*.log).
+Coverage (python3 coverage.py; items = components after pruning, each with its list of directions/sides):
+| queue | done |
+|---|---|
+| 455 d6, 555 d6, 555 d7 | nothing to do (all g>=3 items pruned: gN = stack, or full stacked rank) |
+| 455 d7 sat / rest | 4/4, 18/18 |
+| 455 d8 sat / rest | 57/57, 167/190 (remaining 23 = most expensive, log estimate > 1200 s) |
+| 455 d9 H (sat / rest) | 73/73, 40/40 (4 single directions skipped by MAXELEM 6e7, below) |
+| 455 d9 V (VN from v455a/b/c logs, pruned) | sat 63/92, rest 161/272 (queue grows with v455* progress) |
+| 555 d8 sat / rest | 5/5, 16/16; 2 with missing VN (q_555_d8_rest_Vmiss) not run |
+Skipped by MAXELEM (H2 of 455 d9): ((4,2,2,1),(5,3,1),(3,2,2,1,1)), ((4,3,1,1),(6,2,1),(3,2,2,1,1)),
+((3,3,2,1),(5,3,1),(4,2,1,1,1)), ((4,2,2,1),(6,2,1),(4,2,1,1,1)) (rerun with MAXELEM=1e8 in a new stage).
+Shape of the profiles: mostly rank_k = min(k rank_1, rank_g); 122 profiles have a non-trivial shape (e.g. 455 d8
+((3,2,2,1),(6,1,1),(3,2,2,1)) V2 945,1720,1915,1915; 455 d9 ((3,2,2,2),(5,1,1,1,1),(4,3,1,1)) H3 280,455,630,720)
+but always identical on the rank-8 and rank-9 (rank-9 / rank-10) tensors: the deficiencies are structural.
+No near-miss: there is no k with a_k < b_k anywhere.
 
 ## Restart
   cd separator_search/partial && bash launch.sh       (drops claims without a result line, starts 2 workers run2.sh)

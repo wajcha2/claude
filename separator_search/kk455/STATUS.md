@@ -60,7 +60,7 @@ flattenings separate 6|7, with larger gaps: V1:{1}+1; V2:{1}+1 (945x700) 259/585
 ## Results so far (455)
 - d=7 mid (28 components, all placements, cap 1000, k=1 + tang1): ~6000 flattenings, no hit, and no flattening where
   Y(T_8), Y(T_9) differ from a random tensor of the same shape.
-- d=8 mid, k=1 multi-shift, cap 2500 (run455b): in progress (19 of 64 components at 15:00 UTC), no hit.
+- d=8 mid, k=1 multi-shift, cap 2500, 2 masks (run455b): 41 of 64 components done by 19:10 UTC (~3200 flattenings), no hit.
   Near-miss family: (8|22211|22211), (7,1|22211|22211), (5,3|22211|22211) (Y concise 20x10x10).  Here Y(T) is special:
   e.g. Koszul V2:{1}+2 (1200x900) ranks 360/705/800/800/800 at r=5..9 vs 900 for a random tensor, double Koszul
   V1:{1}+1; V2:{1}+1 (2025x2000) 765/1415/1575/1575 at r=5,6,7,8(,9), random 1810.  These SEPARATE 455 rank 6|7 but
@@ -73,7 +73,18 @@ flattenings separate 6|7, with larger gaps: V1:{1}+1; V2:{1}+1 (945x700) 259/585
   ranks; scan.py --oppose 1 (default now) drops them.
 
 ## Hits
-None so far.
+None (final, 2026-12-23 19:15 UTC, ~11 h).
+
+## Final summary
+- Scope covered: 444 calibration (KK of T; Koszul / multi-shift Koszul of isotypic d=5,6; KK scans d=4 all, d=5 the g=2
+  and the known component); 455 r8|9: d=5 g>=2 (all placements, k=1 + tang1, cap 1000), d=6 5 small g=1 components,
+  d=7 all 28 "mid" components (concise dims >= 8, product <= 3e4, all placements, cap 1000), d=8 41/64 mid components
+  (k=1 multi-shift configs, cap 2500).  ~12000 455 flattenings, no 8|9 separator.
+- In almost all 455 flattenings Y(T_8), Y(T_9) and a random tensor of the same shape have the same rank.  The exceptions
+  (Y special) are components (8|22211|22211), (7,1|..), (5,3|..), (5,1,1,1|2222|41111) at d=8, where the Koszul and
+  double-Koszul flattenings separate 455 rank 6|7 but saturate from r=7 on (image of T -> Y(T) is rank-7-like).
+- Remaining: d=8 mid components 42-64 (restart run455b.sh; stages d7midK/d6midK queued after it), larger caps for the
+  Y-special components with stacking/other shifts, d=9 components (none have small concise dims).
 
 ## Restart
     cd separator_search/kk455 && nohup setsid sh run455b.sh > /home/user/kk455_runs/logs/run455b.out 2>&1 &

@@ -13,21 +13,21 @@ Code: sweep_fast.py at [method] commits f37bd6b + 48d9731 (by v455b; adopted, my
 `bash separator_search/v455a/launch.sh` (kills own runners, restarts the 4 slices; resumes from logs/, including
 '#partial' direction checkpoints). `watch.sh` relaunches if the workers died. Logs: logs/d9V_s<k>_max<M>_<part>.log.
 
-## Progress (2026-12-23 15:25 UTC)
+## Progress (2026-12-23 17:23 UTC)
 | slice | components done (of ~191) | sum of times (h) |
 |---|---|---|
-| 0 | 84 | 5.43 |
-| 3 | 70 | 5.31 |
-| 6 | 80 | 6.36 |
-| 9 | 78 | 5.54 |
-| all | 312 | 22.64 |
+| 0 | 87 | 7.41 |
+| 3 | 75 | 7.11 |
+| 6 | 84 | 7.88 |
+| 9 | 81 | 7.82 |
+| all | 327 | 30.21 |
 
 ## Hits
 None: every V-stack has the same rank on the rank-8 and rank-9 tensors.
 
 ## Directions with span < g and unsaturated rank (NOT DONE, to redo with more tries): 0
 
-## Unsaturated directions (V-stack rank below min(g n1, n23), equal on both tensors): 132 of 936 directions
+## Unsaturated directions (V-stack rank below min(g n1, n23), equal on both tensors): 137 of 981 directions
 Rank deficit = bound - rank; the 40 smallest deficits (closest to full rank) and nothing else are listed.
 | lam | g | dims | dir | V r8/r9 | bound | deficit |
 |---|---|---|---|---|---|---|

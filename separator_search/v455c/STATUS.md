@@ -12,14 +12,17 @@ the V-stack is streamed (one flattening in memory at a time) and, when taller th
 Calibration (logs/): 444 d=8 ((6,2),(3,2,2,1),(3,2,2,1)) H1 304/309 reproduced (calib_444_d8.log); 455 d=8 V-stacks
 of three components equal to hwv455V_d8*.log (check_d8_V.log: 30/80/20, 90/420/420, 680/350/20).
 
-Restart: `bash separator_search/v455c/launch.sh` (starts the missing slice workers; they resume from logs/).
+Restart: copy separator_search/v455c/logs/v455_d9_* to /home/user/v455c_run/logs/ (the workers write there, outside the
+git tree, because `git pull --rebase` replaces tracked log files under running processes), then
+`bash separator_search/v455c/launch.sh` (starts the missing slice workers; they resume from the logs). `checkin.sh`
+relaunches, copies the logs back here, refreshes this file and pushes.
 Needs `pip install numpy sympy opt_einsum`. Summary: `python3 report.py` in this directory.
 
 ## Progress (output of report.py at the last push)
 
-2026-12-23 08:26 UTC
+2026-12-23 08:27 UTC
 ```
-done per slice: {'11': 10, '2': 13, '5': 11, '8': 10} total 44 core-h 0.3
+done per slice: {'11': 10, '2': 13, '5': 13, '8': 13} total 49 core-h 0.4
 HITS: 0
 span<g: 0
 non-full V-stacks (rank-9 value below min(g n1, n23)): 15

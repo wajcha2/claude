@@ -36,12 +36,32 @@ plain Koszul configs (k = 1, one dp) are skipped (agent kstack does them).
     ~20 s of output incl. the final #END were lost): no 6|7 separator.  So for 444 stacking + KK (k<=2 tang1) does not
     separate below the known Koszul-of-isotypic degree 5.
 
-## 455 runs
-run455.sh stages: d=5 g>=2, d=6 g>=2, d=7 g>=2, d=5 g=1, d=6 g=1 (cap 1000, tang1, 4 masks), logs/s455_*.log.
+## 455 runs (logs/s455_*.log, summary logs/SUMMARY.txt via summ.py)
+Columns of a scan line: component | placement | config | quotient dims m | mask | sides | ranks [r=7, r=8, r=9(, gen=rank of
+a random tensor of the same shape when rank(8) = rank(9) < side)]; '-' = not computed (rank(8) already full),
+'.' = r=7 skipped (side > 300 and no hit).
+- d=5 g>=2 (4 components, placements 0/1/2, cap 1000, 3 masks; plain Koszul skipped = kstack): 1800 flattenings, no hit;
+  only 12 have full rank at r=8, all others have rank(8) = rank(9) (deficiency independent of the rank).
+- d=6 "small" g=1 (concise dims product <= 2e4): 5 of 22 components (logs/s455_d6small_1.log), no hit.  The
+  components ((6)|(21111)|(21111)), ((5,1)|..) have a 4x5x5 concise Y and reproduce the KK profile of T itself
+  (e.g. 90/94/94, 360/376/376), so they carry nothing new; stage dropped in favour of:
+- "mid" components (all concise dims >= 8, product <= 3e4; d=7: 28, d=8: 64, d=6: 4), all placements: running.
+  So far every deficient flattening has rank(Y(T_8)) = rank(Y(T_9)) = rank(random tensor of the same shape):
+  the KK flattenings (k=1 multi-shift, k=2 tang1, sides <= 1000-1500) do not see rank 8 at all in these components.
+
+Size matters (calibration): 444 d=5 (311|221|221) Koszul p=2 on B separates at m=8 (1120x1008: 692/996/1008) but NOT
+at m=7 (756x700: 510/700/700) or m=6 (354/400/400).  So cap 1000 can be blind; from 13:00 the driver run455b.sh scans
+the mid components with k=1 configs only (26 multi-shift configs), the 2 most balanced masks, sides <= 2500.
+
+Insight from 444 (logs/cal444_d6_k1.log): for (3111|222|222) d=6 not only plain Koszul but also the k=1 multi-shift
+flattenings separate 6|7, with larger gaps: V1:{1}+1; V2:{1}+1 (945x700) 259/585/655, V0:{1}+1; V1:{1}+1; V2:{1}+1
+548/866/888, V0:{1}+1; V2:{1}+2 270/439/450, Koszul p=2 139/334/360 (vs p=1 40/98/100).
 
 ## Hits
 None so far.
 
 ## Restart
-    cd separator_search/kk455 && nohup setsid sh run455.sh > logs/run455.out 2>&1 &
+    cd separator_search/kk455 && nohup setsid sh run455b.sh > /home/user/kk455_runs/logs/run455b.out 2>&1 &
+(logs are written to /home/user/kk455_runs/logs and copied here by sync_push.sh; never write running logs into the git
+tree: a `git pull --rebase` replaces the file and the output goes to a deleted inode.)
 (stages resume from their logs via #END lines).

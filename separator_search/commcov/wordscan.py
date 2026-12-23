@@ -12,12 +12,12 @@ from kkgen import masks_of, flat, modrank
 import lammod
 from lammod import P
 ap = argparse.ArgumentParser()
-ap.add_argument('word'); ap.add_argument('--n', type=int, default=5); ap.add_argument('--rs', default='8,9,10')
+ap.add_argument('word'); ap.add_argument('--n', type=int, default=5); ap.add_argument('--nL', type=int, default=0); ap.add_argument('--rs', default='8,9,10')
 ap.add_argument('--dpmax', type=int, default=2); ap.add_argument('--dpM', type=int, default=2); ap.add_argument('--cap', type=int, default=4000)
 ap.add_argument('--seed', type=int, default=1); ap.add_argument('--maxtot', type=float, default=4e7); ap.add_argument('--minside', type=int, default=6); ap.add_argument('--maxmasks', type=int, default=8)
 a = ap.parse_args()
 rng = np.random.default_rng(a.seed)
-m = a.n; nL = a.n - 1
+m = a.n; nL = a.nL if a.nL else a.n - 1
 rs = [int(x) for x in a.rs.split(',')]
 
 def word_tensor(X, C, word):

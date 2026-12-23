@@ -41,8 +41,37 @@ r1ideal.py (torus weight spaces) and r4eq.py (HIL fillings, copy from opus/):
 level1rn.py (= kk555/level1r.py with general n): k=1 2381 flattenings, k=2 1400 flattenings (partial), all
 saturate at R_2: no 6|7 separation of 444 by (KK-)flattenings of C.  (log calib444_kk2.log)
 
-## 4. Word covariants (C_ab C_cd, C_ab X_c, X_c C_ab, X_a X_b X_c, X_a C_bc X_d) with gkk blocks on the L slots
-wordscan.py, running (logs word_*.log).  444 XX (n=4): 3557 flattenings, no 6|7.
+## 4. Projected Kronecker products of module flattenings (kronmod.py, log kronmod.log)
+(Phi_{Q,p} (x) Phi_{Q',p'})(C) restricted to (Q_p (x) Q'_p') (x) S^2M or Lambda^2 M (and S^2 / Lambda^2 of Q_p (x) Q_p
+for Q = Q'), Q, Q' in {Lambda_0,1,2, Omega^1, Omega^2}: all saturate by R_2/R_3 (e.g. Lam_1 (x) Lam_1, S^2M, all:
+35/132/240/240/240).  As expected: on R_k the Kronecker factors through (G (x) G') (x) (K (x) K) and the projections
+to S^2/Lambda^2 do not see Lambda^2 K (the K-legs carry different L-indices).
+
+## 5. Word covariants (C_ab C_cd, C_ab X_c, X_c C_ab, X_a X_b X_c, X_a C_bc X_d) with gkk blocks on the L slots
+wordscan.py (L-slots of the word wedged in arbitrary blocks with Koszul shifts, M, M' Koszul shifts; T-points only).
+* 444 (n=4, XX): 3557 flattenings, no 6|7.
+* 445 calibration (sliced along C^5: L = C^4, M = M' = C^4, r = 6,7,8; the d=8 separator 332|3221 of sec. 8 has
+  the shape of a quadratic in the commutators): CC dpmax 2 partial (173 lines) and dpmax 1 (running): every
+  flattening saturated at r = 7 (e.g. 48/64/64, 380/384/384, 624/704/704): no 7|8.
+* 555: XX partial (dpmax 2), chain run_words.sh queued after the 445 chain.
+
+## 6. 455 r8|9
+Level 1 is vacuous for 455 r8 (METHODS sec. 7: codim 0; for L = C^3, M = C^5, k = 3, R_3 = W), so NO polynomial
+in C(T) (A-slicing) can separate 8|9; padding 455 into 555 (X_4 = 0) does not help (U_4 V_i = U_i V_4 relaxes it
+further).  Slices along C^5 are 4x5 (no X).  Any 455 separator from commuting extensions must use level-2 blocks
+(TR: K(X)K(U) = -K(U)K(W)), i.e. it is not a flattening of C.
+
+## 7. Structural remarks
+* C-flattenings only use commutativity of the extension Z (not diagonalisability), so they vanish on every tensor
+  whose X_i are compressions of commuting 9x9 matrices; for 4-tuples (555) this variety is reducible (Hilb^8,9(A^4)
+  reducible), but level 1 already has codim 6 in X-space, so C-separators are not excluded by this - they would be
+  equations of the level-1 variety Y_1, which have C-degree >= 9 (METHODS: none <= 8).
+* Linear C-flattenings: R_k-rank <= k G and generic = 5 rank mu(omega) <= (10/3) G (sec. 1) - the 10/3 is attained by
+  the Lambda^2-Koszul map; this is why kk555 found it capped.
+* Quadratic: the only quadric vanishing on R_1 is Psi (S^2M (x) S^2M' part of C^C); R_2, R_3 have no equations up to
+  degree 4 resp. 6, so KK-style 'kill the diagonal' tricks (rank ~ C(k, j+1) c) are not available in low degree.
+* randmod3.py: random low-rank 3-step modules give Phi = 0 (structure is necessary); no hit.
 
 ## Restart
-    cd separator_search/commcov && nohup setsid timeout 7100 ./run_words.sh > /dev/null 2>&1 &
+    cd separator_search/commcov && nohup setsid timeout 7100 ./run_words445.sh > /dev/null 2>&1 &
+(resumes: skips words with a .done marker in /home/user/commcov_logs; then runs the 555 chain run_words.sh)

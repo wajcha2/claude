@@ -1,7 +1,7 @@
 # v455a: 455 (C^4 x C^5 x C^5, rank 8 vs 9) degree 9 V-stack pass, slices k = 0, 3, 6, 9 of 12
 
 Scope: VN only (U = full multiplicity space on the source side), components with g >= 2, seed 5, p = 524287,
-`ONLYV=1 SLICE=k/12 MAXTRYMULT=20 VLOCK_GB=1` (+ `VSAT=1` from 10:05Z, [method] 6f6d049: saturated directions closed early, field xN), stages MAXDIM = 400, 1000, 3000, inf (cheapest first). 192 components per slice.
+`ONLYV=1 SLICE=k/12 MAXTRYMULT=20 VLOCK_GB=1` (+ `VSAT=1` from 10:05Z, `POOLMULT=5` from 11:36Z, hwv_fast._fmod 686991e from 14:01Z, [method] 6f6d049: saturated directions closed early, field xN), stages MAXDIM = 400, 1000, 3000, inf (cheapest first). 192 components per slice.
 Code: sweep_fast.py at [method] commits f37bd6b + 48d9731 (by v455b; adopted, my own equivalent edit dropped).
 
 ## Calibration (2026-12-23)
@@ -13,21 +13,21 @@ Code: sweep_fast.py at [method] commits f37bd6b + 48d9731 (by v455b; adopted, my
 `bash separator_search/v455a/launch.sh` (kills own runners, restarts the 4 slices; resumes from logs/, including
 '#partial' direction checkpoints). `watch.sh` relaunches if the workers died. Logs: logs/d9V_s<k>_max<M>_<part>.log.
 
-## Progress (2026-12-23 13:30 UTC)
+## Progress (2026-12-23 15:25 UTC)
 | slice | components done (of ~191) | sum of times (h) |
 |---|---|---|
-| 0 | 79 | 4.01 |
-| 3 | 66 | 3.93 |
-| 6 | 71 | 4.22 |
-| 9 | 74 | 4.48 |
-| all | 290 | 16.64 |
+| 0 | 84 | 5.43 |
+| 3 | 70 | 5.31 |
+| 6 | 80 | 6.36 |
+| 9 | 78 | 5.54 |
+| all | 312 | 22.64 |
 
 ## Hits
 None: every V-stack has the same rank on the rank-8 and rank-9 tensors.
 
 ## Directions with span < g and unsaturated rank (NOT DONE, to redo with more tries): 0
 
-## Unsaturated directions (V-stack rank below min(g n1, n23), equal on both tensors): 120 of 870 directions
+## Unsaturated directions (V-stack rank below min(g n1, n23), equal on both tensors): 132 of 936 directions
 Rank deficit = bound - rank; the 40 smallest deficits (closest to full rank) and nothing else are listed.
 | lam | g | dims | dir | V r8/r9 | bound | deficit |
 |---|---|---|---|---|---|---|
@@ -41,6 +41,7 @@ Rank deficit = bound - rank; the 40 smallest deficits (closest to full rank) and
 | ((6, 1, 1, 1), (4, 3, 1, 1), (3, 2, 2, 1, 1)) | 5 | (56, 720, 45) | 1 | 272/272 | 280 | 8 |
 | ((4, 2, 2, 1), (6, 1, 1, 1), (6, 1, 1, 1)) | 2 | (36, 560, 560) | 2 | 1110/1110 | 1120 | 10 |
 | ((4, 2, 2, 1), (6, 1, 1, 1), (6, 1, 1, 1)) | 2 | (36, 560, 560) | 3 | 1110/1110 | 1120 | 10 |
+| ((5, 2, 1, 1), (6, 1, 1, 1), (5, 2, 1, 1)) | 6 | (84, 560, 945) | 2 | 3350/3350 | 3360 | 10 |
 | ((4, 4, 1), (3, 2, 2, 1, 1), (3, 2, 2, 1, 1)) | 8 | (140, 45, 45) | 1 | 1100/1100 | 1120 | 20 |
 | ((6, 2, 1), (3, 3, 2, 1), (2, 2, 2, 2, 1)) | 3 | (420, 280, 5) | 1 | 1240/1240 | 1260 | 20 |
 | ((6, 2, 1), (4, 2, 2, 1), (3, 2, 2, 2)) | 6 | (420, 480, 70) | 1 | 2500/2500 | 2520 | 20 |
@@ -52,6 +53,7 @@ Rank deficit = bound - rank; the 40 smallest deficits (closest to full rank) and
 | ((3, 3, 2, 1), (5, 1, 1, 1, 1), (4, 2, 1, 1, 1)) | 6 | (20, 70, 105) | 3 | 600/600 | 630 | 30 |
 | ((3, 3, 3), (4, 3, 1, 1), (4, 2, 1, 1, 1)) | 5 | (20, 720, 105) | 3 | 495/495 | 525 | 30 |
 | ((4, 3, 2), (4, 2, 1, 1, 1), (3, 3, 2, 1)) | 16 | (140, 105, 280) | 2 | 1650/1650 | 1680 | 30 |
+| ((4, 3, 2), (4, 2, 2, 1), (4, 2, 1, 1, 1)) | 20 | (140, 480, 105) | 3 | 2070/2070 | 2100 | 30 |
 | ((4, 4, 1), (4, 2, 1, 1, 1), (3, 2, 2, 1, 1)) | 8 | (140, 105, 45) | 2 | 810/810 | 840 | 30 |
 | ((5, 2, 1, 1), (4, 2, 2, 1), (3, 2, 2, 1, 1)) | 19 | (84, 480, 45) | 2 | 3750/3750 | 3780 | 30 |
 | ((5, 2, 2), (4, 2, 1, 1, 1), (2, 2, 2, 2, 1)) | 3 | (160, 105, 5) | 2 | 285/285 | 315 | 30 |
@@ -59,6 +61,7 @@ Rank deficit = bound - rank; the 40 smallest deficits (closest to full rank) and
 | ((5, 3, 1), (4, 2, 1, 1, 1), (3, 2, 2, 2)) | 8 | (360, 105, 70) | 2 | 810/810 | 840 | 30 |
 | ((6, 2, 1), (4, 2, 1, 1, 1), (3, 2, 2, 1, 1)) | 11 | (420, 105, 45) | 2 | 1125/1125 | 1155 | 30 |
 | ((6, 3), (4, 2, 2, 1), (4, 2, 1, 1, 1)) | 6 | (480, 480, 105) | 1 | 2840/2840 | 2880 | 40 |
+| ((5, 2, 1, 1), (4, 3, 1, 1), (3, 2, 2, 1, 1)) | 18 | (84, 720, 45) | 2 | 3735/3735 | 3780 | 45 |
 | ((6, 1, 1, 1), (4, 2, 1, 1, 1), (2, 2, 2, 2, 1)) | 2 | (56, 105, 5) | 1 | 67/67 | 112 | 45 |
 | ((6, 1, 1, 1), (5, 1, 1, 1, 1), (3, 2, 2, 1, 1)) | 2 | (56, 70, 45) | 1 | 67/67 | 112 | 45 |
 | ((3, 2, 2, 2), (5, 2, 1, 1), (4, 4, 1)) | 3 | (4, 945, 980) | 3 | 2885/2885 | 2940 | 55 |
@@ -68,6 +71,3 @@ Rank deficit = bound - rank; the 40 smallest deficits (closest to full rank) and
 | ((4, 2, 2, 1), (4, 2, 1, 1, 1), (3, 3, 2, 1)) | 19 | (36, 105, 280) | 3 | 3720/3720 | 3780 | 60 |
 | ((4, 3, 1, 1), (3, 3, 2, 1), (3, 3, 1, 1, 1)) | 12 | (60, 280, 50) | 2 | 2940/2940 | 3000 | 60 |
 | ((4, 3, 2), (4, 2, 1, 1, 1), (3, 2, 2, 1, 1)) | 15 | (140, 105, 45) | 2 | 1515/1515 | 1575 | 60 |
-| ((4, 3, 2), (4, 2, 1, 1, 1), (4, 2, 1, 1, 1)) | 17 | (140, 105, 105) | 2 | 1725/1725 | 1785 | 60 |
-| ((4, 3, 2), (4, 2, 1, 1, 1), (4, 2, 1, 1, 1)) | 17 | (140, 105, 105) | 3 | 1725/1725 | 1785 | 60 |
-| ((5, 2, 1, 1), (4, 2, 2, 1), (3, 2, 2, 1, 1)) | 19 | (84, 480, 45) | 1 | 1536/1536 | 1596 | 60 |

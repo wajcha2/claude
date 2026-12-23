@@ -23,6 +23,7 @@ ap.add_argument('--skip_koszul_stacked', type=int, default=1, help='plain Koszul
 ap.add_argument('--generic', type=int, default=1, help='rank of a random tensor of the same shape when rank(q)=rank(q+1)<side')
 ap.add_argument('--concmin', type=int, default=0, help='only components whose smallest concise dim >= this')
 ap.add_argument('--concmax', type=float, default=0, help='only components whose concise-dims product <= this (0 = all)')
+ap.add_argument('--oppose', type=int, default=1, help='J and I of a shifted block on opposite sides')
 ap.add_argument('--pad', type=int, default=0)
 ap.add_argument('--koszul_only', type=int, default=0)
 ap.add_argument('--masks', default='all', help="all | bal (only the most balanced mask per config)")
@@ -105,8 +106,14 @@ for lam in lams:
                 nsp = 2 * len(cfg)
                 nsp = len(space_sizes(cfg, nz))
                 allm = []
+                # positions of (J, I) for blocks with dp > 0: J and I must be on opposite sides (else trivial ranks)
+                pairs, pos = [], 0
+                for (_, _, dpb) in cfg:
+                    if dpb: pairs.append((pos, pos + 1)); pos += 2
+                    else: pos += 1
                 for mask in range(1 << nsp):
                     if mask & 1: continue
+                    if a.oppose and any((mask >> u & 1) == (mask >> v & 1) for u, v in pairs): continue
                     ch = choose_dims(cfg, nz, a.cap, mask, a.minside, a.pad)
                     if ch is None: continue
                     allm.append((ch[0], mask, ch[1], ch[2]))

@@ -1,5 +1,7 @@
 #!/bin/bash
 # s555b worker for slice k (1,3,5,7): 555 d=9, rank 9 vs 10.  Resumable (skips components already in the logs).
+# Logs are written to LOGDIR (default /home/user/work/s555b_logs, outside the git tree: git pull --rebase replaces tracked
+# files, and a running worker would keep writing to the replaced file); push.sh copies them to logs/. After a rebuild: mkdir -p $LOGDIR; cp logs/* $LOGDIR/
 # Stage order since 12:30Z (V-stacks of the larger components cost 10-60 min each, so breadth first):
 #   1. promV (V only)                                  -> logs/k<k>_promV.log   (done)
 #   2. new components, MAXDIM 400, gN+HN+VN            -> logs/k<k>_new.log     (done; also holds the MAXDIM 1000 ones
@@ -12,7 +14,7 @@ here=$(cd "$(dirname "$0")" && pwd); iso=$here/../../isotypic_flattenings; com=$
 export OPENBLAS_NUM_THREADS=1
 cd "$iso"
 cl=/home/user/work/claims_k$k; mkdir -p /home/user/work
-new=$here/logs/k${k}_new.log; nov=$here/logs/k${k}_noV.log; vlog=$here/logs/k${k}_V.log; err=$here/logs/k${k}.err
+new=${LOGDIR:-/home/user/work/s555b_logs}/k${k}_new.log; nov=${LOGDIR:-/home/user/work/s555b_logs}/k${k}_noV.log; vlog=${LOGDIR:-/home/user/work/s555b_logs}/k${k}_V.log; err=${LOGDIR:-/home/user/work/s555b_logs}/k${k}.err
 grep -h '^lam=' $new > /home/user/work/newdone_k$k.txt
 for md in 1000 3000; do
   rm -rf $cl

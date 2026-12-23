@@ -57,6 +57,19 @@ Insight from 444 (logs/cal444_d6_k1.log): for (3111|222|222) d=6 not only plain 
 flattenings separate 6|7, with larger gaps: V1:{1}+1; V2:{1}+1 (945x700) 259/585/655, V0:{1}+1; V1:{1}+1; V2:{1}+1
 548/866/888, V0:{1}+1; V2:{1}+2 270/439/450, Koszul p=2 139/334/360 (vs p=1 40/98/100).
 
+## Results so far (455)
+- d=7 mid (28 components, all placements, cap 1000, k=1 + tang1): ~6000 flattenings, no hit, and no flattening where
+  Y(T_8), Y(T_9) differ from a random tensor of the same shape.
+- d=8 mid, k=1 multi-shift, cap 2500 (run455b): in progress (19 of 64 components at 15:00 UTC), no hit.
+  Near-miss family: (8|22211|22211), (7,1|22211|22211), (5,3|22211|22211) (Y concise 20x10x10).  Here Y(T) is special:
+  e.g. Koszul V2:{1}+2 (1200x900) ranks 360/705/800/800/800 at r=5..9 vs 900 for a random tensor, double Koszul
+  V1:{1}+1; V2:{1}+1 (2025x2000) 765/1415/1575/1575 at r=5,6,7,8(,9), random 1810.  These SEPARATE 455 rank 6|7 but
+  saturate at r=7: the whole image of T -> Y(T) is 'rank-7-like' for these flattenings, so 8|9 cannot be seen there
+  (smaller quotients m=9,8 behave the same: 630/630, 480/480).  (tgt.py reproduces: see command below.)
+      python3 tgt.py 4,5,5 '((8,),(2,2,2,1,1),(2,2,2,1,1))' gen '((0,(0,),0),(1,(0,),0),(2,(0,),2))' '20,10,10' 0110 5,6,7,8,9
+- Mask selection fix (15:10): masks where a shifted block has its Lambda^{m+dp} and Lambda^dp* on the same side give trivial
+  ranks; scan.py --oppose 1 (default now) drops them.
+
 ## Hits
 None so far.
 

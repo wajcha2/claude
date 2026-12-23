@@ -62,7 +62,12 @@ for lam in comps:
         ib = int(np.argmax(dims)); ms = [min(dims[i], mb if i == ib else msm) for i in range(3)]
     rv = lambda r: tuple(rng.integers(0, P, (r, n)) for _ in range(3))
     V = {'hi': rv(rhi), 'mid': rv(rmid), 'mid2': rv(rmid), 'lo': rv(rlo)}
-    fills = find_fills(lam, n, g, rng, V['hi'])
+    try:
+        fills = find_fills(lam, n, g, rng, V['hi'])
+    except AssertionError:
+        for s in (['gen'] if g == 1 else ([0, 1, 2] if a.merge == 'all' else [x if x == 'gen' else int(x) for x in a.merge.split(',')])):
+            print('lam=%s g=%d dims=%s ms=%s merge=%s Y(): SKIPPED (no nonzero filling found)' % ('|'.join(''.join(map(str, l)) for l in lam), g, dims, ms, s))
+        sys.stdout.flush(); continue
     gs = [rng.integers(0, P, (ms[i], n, n)) for i in range(3)]
     Y4 = {key: stacked_Y4(lam, fills, v, *gs) for key, v in V.items()}
     tY = time.time() - t0

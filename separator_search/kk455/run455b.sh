@@ -17,7 +17,7 @@ stage() {  # name d gmin gmax places
   done
 }
 COMMON="--cap 1000 --family tang1 --maxmasks 3 --concmax 3e4 --concmin 8"
-stage s455_d7mid 7 1 99 gen,0,1,2
+# d7mid (cap 1000, tang1) done
 COMMON="--cap 2500 --k 1 --maxmasks 2 --concmax 3e4 --concmin 8"
 stage s455_d8midK 8 1 99 gen,0,1,2
 stage s455_d7midK 7 1 99 gen,0,1,2

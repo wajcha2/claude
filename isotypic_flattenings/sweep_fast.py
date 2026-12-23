@@ -72,6 +72,11 @@ ONLYV = os.environ.get('ONLYV', '0') == '1'
 if ONLYV:
     assert not NOV, 'ONLYV=1 is a V-stack pass: do not pass noV'
     VONLY = True
+# MAXTRYMULT (default 1 = old behaviour): multiplies the cap 60 g + 100 on the number of random fillings tried per direction.
+# With the default cap a direction sometimes ends with span < g (most random fillings vanish for hook-like shapes), e.g.
+# C^4 d=9 ((6,3),(6,1,1,1),(6,1,1,1)) seed 5 direction 3: span 1, V3 56/56 instead of 112/112.  Results are unchanged
+# whenever the old cap already reached span = g (the extra tries are drawn only after the old cap would have stopped).
+MAXTRYMULT = int(os.environ.get('MAXTRYMULT', '1'))
 SLICE = tuple(int(x) for x in os.environ['SLICE'].split('/')) if os.environ.get('SLICE') else None
 VLOCK_GB = float(os.environ.get('VLOCK_GB', '0'))
 # Restarts (2026-10-22): with CKPT_SECS > 0 the noV streaming path below saves the partial sums of a direction (Fgen, H,
@@ -238,7 +243,7 @@ def direction(lam, g, dirn, crng):
     pre = {r: prepare(V[r], gs, lams=lam_p) for r in ranks}
     prb = prepare(V[rhi], gp, lams=lam_p)
     ech, chosen, tried = Echelon(), [], 0
-    maxtry = 60 * g + 100
+    maxtry = MAXTRYMULT * (60 * g + 100)
     while len(chosen) < g and tried < maxtry:
         batch = []
         while len(batch) < 2 * (g - len(chosen)) + 4 and tried < maxtry:

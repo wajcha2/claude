@@ -14,4 +14,4 @@ while [ $(date +%s) -lt $end ]; do
   [ "$(grep -c 'ALL DONE' logs/runner.log 2>/dev/null)" = 4 ] && { echo ALLDONE; break; }
   sleep 30
 done
-echo "$(date -u +%H:%M) done=$(grep -h '^lam=' logs/d9*_part*.log | wc -l) per-k=$(for k in 0 2 4 6; do grep -h '^lam=' logs/d9_k${k}_part*.log | wc -l; done | tr '\n' ' ') mem=$(free -m | awk 'NR==2{print $3}')MB spanlt=$(grep -h '^lam=' logs/d9*_part*.log | grep -c 'span=.*<') stages: $(tail -n 2 logs/runner.log 2>/dev/null | tr '\n' ';')"
+echo "$(date -u +%H:%M) full=$(grep -h '^lam=' logs/d9_k*_part*.log | wc -l) noV=$(grep -h '^lam=' logs/d9nov_k*_part*.log 2>/dev/null | wc -l) [$(for k in 0 2 4 6; do grep -h '^lam=' logs/d9nov_k${k}_part*.log 2>/dev/null | wc -l; done | tr '\n' ' ')] V=$(grep -h '^lam=' logs/d9V_k*_part*.log 2>/dev/null | wc -l) mem=$(free -m | awk 'NR==2{print $3}')MB; $(tail -n 3 logs/runner.log 2>/dev/null | cut -c12- | tr '\n' ';')"

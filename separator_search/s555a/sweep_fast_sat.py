@@ -359,6 +359,11 @@ def direction(lam, g, dirn, crng):
                 H = H.astype(np.int64)
                 res[(dirn, 'Hstack')] = res.get((dirn, 'Hstack'), ()) + (modrank(H),)
             del H
+            if SAT and r == rlo and len(ranks) > 1 and res[(dirn, 'gen')][0] == min(n1, n23) and res[(dirn, 'Hstack')][0] == min(n1, g * n23):
+                for key in [k for k in res if k[0] == dirn]:      # SAT (streaming noV path): r_low saturated, r_high skipped
+                    res[key] = res[key] * 2
+                res[(dirn, 'sat')] = (1, 1)
+                break
             continue
         if ONLYV and VSAT and g >= 2:
             def vrank(Fl):

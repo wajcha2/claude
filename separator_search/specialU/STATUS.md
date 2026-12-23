@@ -30,10 +30,10 @@ Calibration (logs/control_444_d8.log): C^4 d=8 ((6,2),(3,2,2,1),(3,2,2,1)) dir 1
 |---|---|---|---|---|---|
 | 5 | 2 | 6 | 6 | 0 | 0 |
 | 6 | 52 | 140 | 140 | 7 | 0 |
-| 7 | 269 | 762 | running | | |
-| 8 | 887 | 2535 | running (cheapest first) | | |
+| 7 | 269 | 762 | 762 | 53 | 0 |
+| 8 | 887 | 2535 | 2535 | 136 | 0 |
 
-Every tensor-independent drop point found so far lowers the rank-8 and the rank-9 tensor by the same amount
+Every tensor-independent drop point found (also over 555 d=9/10 below; 0 extension-field points of degree 2-3 occurred) lowers the rank-8 and the rank-9 tensor by the same amount
 (e.g. d=7 ((3,3,1),(4,2,1),(3,1,1,1,1)) dir 2: generic 610, drop points 430/430/430/430 and 200/200/200/200).
 Since rank-9 tensors are general in 455, these are loci where the functional degenerates on every tensor.
 
@@ -41,3 +41,19 @@ Since rank-9 tensors are general in 455, these are loci where the functional deg
 `cd separator_search/specialU; pip install numpy sympy opt_einsum python-flint; rm -rf claims_<tag>;`
 `NOGENHV=1 STACKGB=1.0 ./run.sh 4,5,5 <d> 8 s455_d<d> 4` (resumes from logs/s455_d<d>_w*.log).
 Single component: `OPENBLAS_NUM_THREADS=1 DIRS=1 python3 spline.py 4 8 6 "((6,2),(3,2,2,1),(3,2,2,1))"`.
+
+## 555 rank 9|10 beyond the earlier special agent (promising lists, g >= 2)
+| d | components | directions | done | drop points | separating |
+|---|---|---|---|---|---|
+| 9 | 20 (only555_d9.txt) | 51 | 51 | 20 | 0 |
+| 10 | 26 (only555_d10.txt) | 70 | see logs/s555_d10_* | | 0 so far |
+
+## Notes
+- Every drop point in every log (455 d=5..8, 555 d=9, 10) has IDENTICAL rank on all four test tensors (two/three rank-r
+  and one rank-(r+1)): the drop loci on lines are loci where the functional degenerates on every tensor (rank r+1 is the generic
+  rank in both formats: 9 for 455, 10 for 555).  So the codim-1 part of the
+  special locus of P(M^*) never sees sigma_r here.
+- Small special U (<v, generic>, spans of drop points, H and V) were tested in the first 1149 d=8 directions and
+  all d<=7 (STACKGB=1); none separates.  The remaining d=8 directions (and 555) ran single-functional only (STACKGB=0)
+  for speed, since all drop points were uniform anyway.
+- Not covered: codim >= 2 special loci for g >= 3 (plane resultants), Grassmannian pencils of 2-dim U.

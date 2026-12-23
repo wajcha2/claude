@@ -1,5 +1,5 @@
 """build the work queues (ONLY files with per-component spec) from candidates.json"""
-import json, collections, sys
+import json, collections, sys, os
 from parse_logs import refine
 C = json.load(open('candidates.json'))
 stages = collections.defaultdict(list)    # (fmt, d, sat) -> {lam: [specs], est}
@@ -9,6 +9,8 @@ for key, v in C.items():
         keep, sat, cap = refine(x, None)
         if not keep: continue
         fmt, d, lam, g, dims, t, S, gv, sv, st, tm = x
+        if S == 'V' and sv is None and d == 9 and os.environ.get('D9V_MISSING', '0') != '1':
+            continue                      # wait for the v455* agents' VN results (pruning)
         if S == 'V' and sv is None and d == 9:
             # 455 d9 V never computed: estimate by size; tm = noV time
             n1 = dims[t]; n23 = dims[(t + 1) % 3] * dims[(t + 2) % 3]
@@ -20,10 +22,12 @@ for key, v in C.items():
         e['Vmiss'] |= (sv is None)
     for lam, e in per.items():
         if isinstance(lam, tuple): lam = lam[0]
-        stages[(e['fmt'], e['d'], e['sat'], e['Vmiss'])].append((e['est'], lam, e['spec']))
-for k in sorted(stages):
+        tag = e['Vmiss'] if e['d'] != 9 else ('V' if any(x[0] == 'V' for x in e['spec']) else False)
+        stages[(e['fmt'], e['d'], e['sat'], tag)].append((e['est'], lam, e['spec']))
+for k in sorted(stages, key=str):
     L = sorted(stages[k])
-    fn = 'q_%s_d%d_%s%s.txt' % (k[0], k[1], 'sat' if k[2] else 'rest', '_Vmiss' if k[3] else '')
+    fn = 'q_%s_d%d_%s%s.txt' % (k[0], k[1], 'sat' if k[2] else 'rest', {True: '_Vmiss', 'V': '_V9', False: ''}[k[3]])
+    assert len(set(x[1] for x in L)) == len(L)
     with open(fn, 'w') as f:
         for est, lam, spec in L:
             f.write('%s\t%s\n' % (lam, ' '.join(spec)))

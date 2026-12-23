@@ -21,7 +21,7 @@ SETS = {
  ('455', 6): ['hwv455_d6_w*.log', 'hwv455V_d6.log'],
  ('455', 7): ['hwv455_d7_w*.log', 'hwv455V_d7.log'],
  ('455', 8): ['hwv455_d8*_w*.log', 'hwv455V_d8*.log'],
- ('455', 9): ['hwv455_d9*_w*.log'],
+ ('455', 9): ['hwv455_d9*_w*.log', '../separator_search/v455*/logs/*.log'],
  ('555', 6): ['hwv5_gap_done.log'],
  ('555', 7): ['hwv5_gap_done.log', 'hwv5_d7_V_done.log'],
  ('555', 8): ['hwv5_d8_full*.log', 'hwv5_d8_prom*.log', 'hwv5_d8_V_done.log'],
@@ -45,7 +45,7 @@ if __name__ == '__main__':
                     if status != 'flat':
                         cand.append((fmt, d, str(lam), e['g'], list(e['dims']), t, S, gv, sv, status, e['t'].get(S, e['t'].get('H'))))
         print(fmt, d, 'files', len(files), 'components', len(D), 'g>=3', n3, 'candidates', len(cand),
-              'gap', sum(c[-1] == 'gap' for c in cand), 'missing', sum(c[-1] == 'missing' for c in cand))
+              'gap', sum(c[9] == 'gap' for c in cand), 'missing', sum(c[9] == 'missing' for c in cand))
         out['%s_%d' % (fmt, d)] = cand
     json.dump(out, open('candidates.json', 'w'), indent=0)
 

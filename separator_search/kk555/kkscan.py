@@ -127,4 +127,4 @@ for lam in comps:
                         best = (side - rh, dsc, mk, rh, side)
         print('lam=%s g=%d dims=%s ms=%s merge=%s Y%s: %d flattenings (%d unsaturated), max generic deficiency %s; sensitive to r_lo|r_mid: %d, best %s (Y %.0fs, total %.0fs)' % (
             "|".join("".join(map(str, l)) for l in lam), g, dims, ms, s, ds, nf, nuns, best, nlo, lo_best, tY, time.time() - t0)); sys.stdout.flush()
-print('# done, %d SEP' % nsep)
+print("# done, %d SEP" % nsep)

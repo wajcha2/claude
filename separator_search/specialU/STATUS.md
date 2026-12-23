@@ -46,7 +46,7 @@ Single component: `OPENBLAS_NUM_THREADS=1 DIRS=1 python3 spline.py 4 8 6 "((6,2)
 | d | components | directions | done | drop points | separating |
 |---|---|---|---|---|---|
 | 9 | 20 (only555_d9.txt) | 51 | 51 | 20 | 0 |
-| 10 | 26 (only555_d10.txt) | 70 | see logs/s555_d10_* | | 0 so far |
+| 10 | 26 (only555_d10.txt) | 70 | 55 (largest 15 dir-1 cases left, n1 ~ 4000) | 17 | 0 |
 
 ## Notes
 - Every drop point in every log (455 d=5..8, 555 d=9, 10) has IDENTICAL rank on all four test tensors (two/three rank-r
@@ -57,3 +57,9 @@ Single component: `OPENBLAS_NUM_THREADS=1 DIRS=1 python3 spline.py 4 8 6 "((6,2)
   all d<=7 (STACKGB=1); none separates.  The remaining d=8 directions (and 555) ran single-functional only (STACKGB=0)
   for speed, since all drop points were uniform anyway.
 - Not covered: codim >= 2 special loci for g >= 3 (plane resultants), Grassmannian pencils of 2-dim U.
+
+## Final (2026-12-23 ~20:15 UTC, ~12 h)
+No separator.  455 r8|9: d=5..8 complete, all g>=2 components and distinct directions (3443 directions; 196 with
+tensor-independent drop points, every one equal on rank 8 and rank 9).  555 r9|10: d=9 promising g>=2 list complete
+(51), d=10 list 55/70.  Remaining: 555 d=10 last 15 directions -- restart with
+`rm -rf claims_s555_d10; ONLY=only555_d10.txt NOGENHV=1 STACKGB=0 ./run.sh 5 10 9 s555_d10 4` (resumes from logs).

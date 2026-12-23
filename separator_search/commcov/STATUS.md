@@ -51,8 +51,9 @@ to S^2/Lambda^2 do not see Lambda^2 K (the K-legs carry different L-indices).
 wordscan.py (L-slots of the word wedged in arbitrary blocks with Koszul shifts, M, M' Koszul shifts; T-points only).
 * 444 (n=4, XX): 3557 flattenings, no 6|7.
 * 445 calibration (sliced along C^5: L = C^4, M = M' = C^4, r = 6,7,8; the d=8 separator 332|3221 of sec. 8 has
-  the shape of a quadratic in the commutators): CC dpmax 2 partial (173 lines) and dpmax 1 (running): every
-  flattening saturated at r = 7 (e.g. 48/64/64, 380/384/384, 624/704/704): no 7|8.
+  the shape of a quadratic in the commutators): CC dpmax 1 DONE (1445 flattenings), CX (340), XX, XXX (91) DONE,
+  CC dpmax 2 partial (173 printed), XCX partial: every flattening saturated at r = 7 (e.g. 48/64/64, 380/384/384,
+  624/704/704): no 7|8.  So the known 445 separator is NOT reproduced by Koszul/KK-type flattenings of words in X, C.
 * 555: XX partial (dpmax 2), chain run_words.sh queued after the 445 chain.
 
 ## 6. 455 r8|9

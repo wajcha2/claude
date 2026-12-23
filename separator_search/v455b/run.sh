@@ -7,7 +7,7 @@ cd $D; mkdir -p logs
 [ -f runner.pid ] && pkill -P $(cat runner.pid) 2>/dev/null; [ -f runner.pid ] && kill $(cat runner.pid) 2>/dev/null; echo $$ > runner.pid   # older runner and its stage loops
 pkill -f "sweep_fast.py 4,5,5 9 8,9 5" ; sleep 1
 rm -rf /tmp/v455b_claims; mkdir -p /tmp/v455b_claims
-export OPENBLAS_NUM_THREADS=1 ONLYV=1 VSAT=1 MAXTRYMULT=20 VLOCK_GB=1 CLAIMDIR=/tmp/v455b_claims
+export OPENBLAS_NUM_THREADS=1 ONLYV=1 VSAT=1 POOLMULT=5 MAXTRYMULT=20 VLOCK_GB=1 CLAIMDIR=/tmp/v455b_claims
 for k in 1 4 7 10; do
  (
   for M in 400 1000 3000 inf; do

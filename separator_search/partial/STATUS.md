@@ -30,5 +30,9 @@ Queues (stages.txt order): saturated full stack first (stack rank = min(rows, co
 See RESULTS section below (updated by hand from `python3 summarize.py`).
 
 ## Restart
-  cd separator_search/partial && bash launch.sh       (drops claims without a result line, starts 2 workers)
-Logs: logs/<stage>_w<worker>.log; summary: python3 summarize.py
+  cd separator_search/partial && bash launch.sh       (drops claims without a result line, starts 2 workers run2.sh)
+Live logs/claims in /home/user/partial_run (outside git: an autostash during git pull replaced tracked live logs at
+08:43 and ~1 h of output went to unlinked files; those components were recomputed). sync.sh copies them to logs/,
+writes summary.txt, commits and pushes. Stages: stages.txt (first pass), then stages2.txt = cost chunks
+<queue>.c1..c4 (log-based estimate <300 s, <1200, <3600, more), cheap chunks of all queues before expensive ones.
+d9 V queues (q_455_d9_*_V9) are regenerated from the v455a/b/c VN logs (python3 parse_logs.py; python3 make_queues.py).

@@ -1,5 +1,5 @@
 #!/bin/bash
-# (re)launch: drop claims of components without a result line, start 2 workers (live logs in $RUN, see run.sh)
+# (re)launch (bash launch.sh [unclaim]; 'unclaim' = only drop stale claims, for use when no worker runs): drop claims of components without a result line, start 2 workers (live logs in $RUN, see run.sh)
 RUN=${RUN:-/home/user/partial_run}
 cd /home/user/partial/separator_search/partial
 RUN=$RUN python3 - <<'PY'
@@ -8,7 +8,7 @@ RUN = os.environ['RUN']
 for cd in glob.glob(RUN + '/claims/*'):
     st = os.path.basename(cd)
     done, claimed = set(), {}
-    for lf in glob.glob(RUN + '/logs/%s_w*.log' % st):
+    for lf in glob.glob(RUN + '/logs/%s_w*.log' % st) + glob.glob(RUN + '/logs/%s.c*_w*.log' % st):
         for l in open(lf):
             if l.startswith('lam='): done.add(l.split(' g=')[0][4:])
             elif l.startswith('#claim '):
@@ -18,4 +18,5 @@ for cd in glob.glob(RUN + '/claims/*'):
         if claimed.get(f) not in done:
             os.remove(os.path.join(cd, f)); print('unclaimed', st, f, claimed.get(f))
 PY
-for w in 0 1; do RUN=$RUN setsid nohup bash run.sh $w > /dev/null 2>&1 & done
+[ "$1" = unclaim ] && exit 0
+for w in 0 1; do RUN=$RUN setsid nohup bash run2.sh $w > /dev/null 2>&1 & done

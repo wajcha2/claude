@@ -72,6 +72,14 @@ ONLYV = os.environ.get('ONLYV', '0') == '1'
 if ONLYV:
     assert not NOV, 'ONLYV=1 is a V-stack pass: do not pass noV'
     VONLY = True
+# VSAT=1 (with ONLYV; 2026-12-23): saturation shortcut for the V-stack.  The V-stack rank is <= B = min(g n1, n23), and the
+# rank on the general rank-r_low tensor is <= the rank on the general rank-r_high tensor (same matrix of polynomials in T,
+# sigma_{r_low} inside sigma_{r_high}), so a direction can separate only if the r_low rank is < B.  The r_low flattenings
+# are computed one filling at a time; as soon as the stack of the first m fillings has rank B the direction is closed with
+# VN:B/B and an extra field xN:m/m (= closed by saturation after m fillings; the r_high rank was not computed, it equals
+# B).  Otherwise all g fillings are used for both tensors as before.  compute_F draws no random numbers, so the random
+# stream and every computed rank are the same as without VSAT.
+VSAT = os.environ.get('VSAT', '0') == '1'
 # MAXTRYMULT (default 1 = old behaviour): multiplies the cap 60 g + 100 on the number of random fillings tried per direction.
 # With the default cap a direction sometimes ends with span < g (most random fillings vanish for hook-like shapes), e.g.
 # C^4 d=9 ((6,3),(6,1,1,1),(6,1,1,1)) seed 5 direction 3: span 1, V3 56/56 instead of 112/112.  Results are unchanged
@@ -351,6 +359,39 @@ def direction(lam, g, dirn, crng):
                 res[(dirn, 'Hstack')] = res.get((dirn, 'Hstack'), ()) + (modrank(H),)
             del H
             continue
+        if ONLYV and VSAT and g >= 2:
+            def vrank(Fl):
+                lock = None
+                if VLOCK_GB > 0 and len(Fl) * N1 * K * 8 > VLOCK_GB * 1e9:
+                    lock = open(os.path.join(CLAIMDIR, '.vstack.lock'), 'w')
+                    fcntl.flock(lock, fcntl.LOCK_EX)
+                try:
+                    return modrank(np.vstack(Fl), overwrite=True)
+                finally:
+                    if lock is not None:
+                        fcntl.flock(lock, fcntl.LOCK_UN); lock.close()
+            bound, per = min(g * n1, n23), min(n1, n23)
+            Fl, rk, nxt, gap, sat = [], None, 0, 1, False
+            for f, path, info in chosen:
+                Fl.append(compute_F(f, *pre[rlo], path, info, as_float=True))
+                m = len(Fl)
+                if m * per >= bound and (m >= nxt or m == len(chosen)):
+                    rk = vrank(Fl)
+                    if rk == bound:
+                        sat = True; break
+                    nxt, gap = m + gap, 2 * gap
+            if sat:
+                res[(dirn, 'Vstack')] = (bound, bound); res[(dirn, 'xsat')] = (len(Fl), len(Fl))
+            else:
+                if rk is None or m != len(chosen):
+                    rk = vrank(Fl)
+                del Fl
+                Fl = [compute_F(f, *pre[rhi], path, info, as_float=True) for f, path, info in chosen]
+                for F in Fl:
+                    assert F.any(), 'accepted filling gives a zero flattening'
+                res[(dirn, 'Vstack')] = (rk, vrank(Fl))
+            del Fl
+            break
         Fs_r = [compute_F(f, *pre[r], path, info) for f, path, info in chosen]
         if r == rhi:
             for F in Fs_r:

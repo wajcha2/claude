@@ -862,6 +862,7 @@ maxdrop 0.  d9_455_dir0_E_p3 591 components (2768 grids, 24 skipped).  mid6 5111
 2026-12-23 13:45 UTC: no change in outcome.  d9_555_B_p5_mid3_all is rebuilding the members of 42111|32211: 8 of 16 built by 13:43, the ninth (522) at rank 10.  Machine peak since the restart 4.9 GB.  The three family E jobs reach 2591 / 2395 / 2473 new components, every grid a = b.
 2026-12-23 14:36 UTC: no change in outcome.  d9_555_B_p5_mid3_all is rebuilding the members of 42111|32211: 9 of 16 built by 14:17, the tenth (5211) at rank 10.  Machine peak since the restart 4.9 GB.  The three family E jobs reach 2593 / 2400 / 2477 new components, every grid a = b.
 2026-12-23 15:27 UTC: no change in outcome.  d9_555_B_p5_mid3_all is rebuilding the members of 42111|32211: 13 of 16 built by 15:21; its subset walk may start around 16:00.  Machine peak since the restart 4.9 GB.  The three family E jobs reach 2594 / 2406 / 2486 new components, every grid a = b.
+2026-12-23 16:18 UTC: no change in outcome.  d9_555_B_p5_mid3_all rebuilt all 16 members of 42111|32211 by 16:11 (5.0 h) and is walking its subsets again.  Job RSS 3.2 GB at 16:18 (rising with the walk); machine peak since the restart 6.3 GB.  The three family E jobs reach 2595 / 2407 / 2489 new components, every grid a = b.
 grids newly covered, the rest equal to d9_555_E); d9_555_D_mid2 14 lattices; d9_455_dir0_E_p3 632 components (2959 grids,
 30 skipped); mid6 51111|4221: 4530.
 

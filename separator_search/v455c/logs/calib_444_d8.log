@@ -1,0 +1,6 @@
+# sweep_fast n=4,4,4 d=8 ranks=[6, 7] seed=5 worker 0/1 noV=True p=524287 MEMCAP=33554432 MAXCOST=inf MAXDIM=inf MAXFLOPS=inf: 1 components, 0 already done
+#partial ((6, 2), (3, 2, 2, 1), (3, 2, 2, 1)) next=1 res={(0, 'gen'): (225, 225), (0, 'Hstack'): (304, 309)} spans=[4] secs=1.5 state={'bit_generator': 'PCG64', 'state': {'state': 62748529451150108500227535718191054559, 'inc': 227669725140874453819174601036049582813}, 'has_uint32': 0, 'uinteger': 2984908360}
+#partial ((6, 2), (3, 2, 2, 1), (3, 2, 2, 1)) next=2 res={(0, 'gen'): (225, 225), (0, 'Hstack'): (304, 309), (1, 'gen'): (15, 15), (1, 'Hstack'): (15, 15)} spans=[4, 4] secs=1.9 state={'bit_generator': 'PCG64', 'state': {'state': 322337298198491516550842586637722982863, 'inc': 227669725140874453819174601036049582813}, 'has_uint32': 1, 'uinteger': 1570502499}
+lam=((6, 2), (3, 2, 2, 1), (3, 2, 2, 1)) g=4 dims=(360, 15, 15)  H1:304/309 g1:225/225 H2:15/15 g2:15/15 H3:15/15 g3:15/15  span=4,4,4 cost=3.47e+05 (2.3s)  *** SEPARATES [(0, 'Hstack')]
+NOT CHECKED (MAXCOST/MAXDIM/MAXFLOPS filter): 0 components: []
+n=4,4,4 d=8 ranks=[6, 7] worker 0 total 2s FOUND: [(((6, 2), (3, 2, 2, 1), (3, 2, 2, 1)), [(0, 'Hstack')])]

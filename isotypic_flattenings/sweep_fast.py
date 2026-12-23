@@ -63,6 +63,16 @@ EXTRA = 8                              # extra columns in the random compression
 # with VLOCK_GB > 0 a V-stack larger than that is stacked and ranked by one worker at a time (flock on
 # CLAIMDIR/.vstack.lock), so a worker peaks at ~2S and the waiting ones hold S.  Defaults keep the old behaviour.
 VONLY = os.environ.get('VONLY', '0') == '1'
+# ONLYV=1 (2026-12-23, separator campaign, agents v455a/b/c): V-stack pass alone.  Only components with g >= 2 are taken
+# and only VN is computed (no gN, no HN: those come from the noV pass); implies VONLY=1 and the same random streams as a
+# VONLY=1 run without noV (same tensors, points, fillings), so the VN values equal those of such a run.
+# SLICE=k/n: of the cost-sorted list of eligible components (before the MAXCOST/MAXDIM filters, after the ONLY and
+# ONLYV g >= 2 filters) only those at positions = k mod n are taken: a fixed split between containers that share no CLAIMDIR.
+ONLYV = os.environ.get('ONLYV', '0') == '1'
+if ONLYV:
+    assert not NOV, 'ONLYV=1 is a V-stack pass: do not pass noV'
+    VONLY = True
+SLICE = tuple(int(x) for x in os.environ['SLICE'].split('/')) if os.environ.get('SLICE') else None
 VLOCK_GB = float(os.environ.get('VLOCK_GB', '0'))
 # Restarts (2026-10-22): with CKPT_SECS > 0 the noV streaming path below saves the partial sums of a direction (Fgen, H,
 # the generator states and the rank results so far) every CKPT_SECS seconds to CLAIMDIR/ckpt/<component>_s<seed>_d<dirn>.npz,
@@ -343,7 +353,8 @@ def direction(lam, g, dirn, crng):
         Fgen = np.zeros((N1, K), dtype=np.int64)
         for c, F in zip(coeffs, Fs_r):
             Fgen = (Fgen + c * F) % p
-        res[(dirn, 'gen')] = res.get((dirn, 'gen'), ()) + (modrank(Fgen),)
+        if not ONLYV:
+            res[(dirn, 'gen')] = res.get((dirn, 'gen'), ()) + (modrank(Fgen),)
         del Fgen
         if g >= 2 and not (VONLY and not NOV):
             if g * K > N1 + EXTRA:
@@ -417,10 +428,14 @@ for li, lam in enumerate(triples):
     if ONLY is not None and tuple(tuple(x) for x in lam) not in ONLY:
         continue                  # skip the Kronecker coefficient too (2 h for the 32509 triples at n=5, d=13); li unchanged
     g = kronecker(*lam)
-    if g:
+    if g and not (ONLYV and g < 2):
         comps.append((cost_proxy(lam, g), li, lam, g))
 comps.sort()
+if SLICE is not None:
+    comps = comps[SLICE[0]::SLICE[1]]
 os.makedirs(CLAIMDIR, exist_ok=True)
+if ONLYV or SLICE:
+    print("# ONLYV=%s SLICE=%s" % (ONLYV, SLICE))
 print("# sweep_fast n=%s d=%d ranks=%s seed=%d worker %d/%d noV=%s p=%d MEMCAP=%d MAXCOST=%s MAXDIM=%s MAXFLOPS=%s: %d components, %d already done"
       % (','.join(map(str, ns)), d, ranks, SEED, WORKER, NWORKERS, NOV, p, MEMCAP, MAXCOST, MAXDIM, MAXFLOPS, len(comps), len(DONE)))
 sys.stdout.flush()

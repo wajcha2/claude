@@ -1,0 +1,34 @@
+# Agent `partial`: PARTIAL multiplicity stacks (generic U of dim k = 1..g)
+
+## Scope
+The sweeps (sweep_fast.py) computed per component only gN (k = 1, generic functional) and HN / VN (k = g, U = M).
+Here: generic k-dim U for all k = 1..g, both stack sides (H: U on the target side, V: U on the source side),
+all 3 directions, for 455 (rank 8 vs 9) d = 6..9 and 555 (rank 9 vs 10) d = 6..8, components with g >= 3.
+
+## Method (partial_sweep.py)
+g independent fillings F_1..F_g (selected exactly as in sweep_fast), mixed by a random g x g matrix A:
+G_i = sum_j A_ij F_j, so span(G_1..G_k) = generic k-dim U. H_k = [G_1|..|G_k], V_k = [G_1;..;G_k].
+All k-prefix ranks from ONE left-to-right row-pivoted elimination (pivot columns = greedy leftmost independent
+columns; rank of first m columns = #pivots < m). N1 = min(n_t, g n_ij)+8 source points, K = min(g n_t, n_ij)+8
+target pairs; each block uses min(n_t, n_ij)+8 rows/cols on the non-stacked side (block rank <= min(n_t, n_ij)).
+Output 'H2:a_1,..,a_g/b_1,..,b_g' = k-profile at r_low / r_high, direction 2.
+
+Validation (444, r 6|7, d=8, ((6,2),(3,2,2,1),(3,2,2,1)), g=4): H1:225,304,304,304/225,309,309,309 (k=1 225/225,
+k>=2 304/309) as expected; V1 225 flat, H2/H3 15 flat, V2/V3 15,30,45,60 flat. Command:
+  PYTHONPATH=../../isotypic_flattenings OPENBLAS_NUM_THREADS=1 CLAIMDIR=/tmp/cv ONLY=val444.txt python3 partial_sweep.py 4 8 6,7 5
+
+## Pruning (parse_logs.py, make_queues.py; from the existing sweep logs, nothing recomputed)
+rank_k(T) is nondecreasing in k, rank_1 = gN, rank_g = HN/VN, and rank_k(r) <= rank_k(r+1). So a (component,
+direction, side) can separate at an intermediate k only if gN != stack, and NOT if the full stack has full rank in
+the stacking dimension (VN = g n_t resp. HN = g n_ij) on the rank-r tensor (then every prefix has full rank).
+Remaining (component, direction, side) items:
+ 455 d6: 0 (all flat) | 455 d7: 25 | 455 d8: 274 (H 31, V 243) | 455 d9: H 113, V all 5241 (VN d9 never computed)
+ 555 d6: 0 | 555 d7: 0 | 555 d8: 32 (+ 6 with missing VN)
+Queues (stages.txt order): saturated full stack first (stack rank = min(rows, cols) on both tensors), cheapest first.
+
+## Results
+See RESULTS section below (updated by hand from `python3 summarize.py`).
+
+## Restart
+  cd separator_search/partial && bash launch.sh       (drops claims without a result line, starts 2 workers)
+Logs: logs/<stage>_w<worker>.log; summary: python3 summarize.py

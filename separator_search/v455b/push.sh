@@ -30,8 +30,15 @@ for x in sorted(nons, key=lambda x: (x[5] - x[4], x[6] - x[4]), reverse=True):
     s += '    %s g=%d dims=%s V%d %d/%d bound %d\n' % x
 open('STATUS.md', 'w').write(s)
 P
-cd /home/user/claude && git add separator_search/v455b && git commit -q -m "v455b: logs + status $(date -u +%FT%TZ)
+# git runs in a separate worktree: a pull --rebase in the working copy replaces the log files while the workers have
+# them open (their output then goes to deleted inodes -- it happened at 10:58Z, recovered from /proc/<pid>/fd)
+W=/home/user/pushwt
+cd $W && git fetch -q origin claude/project-thread-f3jfns && git reset -q --hard FETCH_HEAD
+mkdir -p $W/separator_search/v455b/logs
+cp -p /home/user/claude/separator_search/v455b/{STATUS.md,run.sh,st.sh,push.sh,spanlow.py,runner.log} $W/separator_search/v455b/ 2>/dev/null
+cp -p /home/user/claude/separator_search/v455b/logs/* $W/separator_search/v455b/logs/
+git add separator_search/v455b && git commit -q -m "v455b: logs + status $(date -u +%FT%TZ)
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
-for i in 1 2 3 4; do git pull -q --rebase origin claude/project-thread-f3jfns && git push -q origin claude/project-thread-f3jfns && break; sleep 8; done
-git log --oneline -1; git status -sb | head -2
+for i in 1 2 3 4; do git push -q origin HEAD:claude/project-thread-f3jfns && break; sleep 8; git pull -q --rebase origin claude/project-thread-f3jfns; done
+git log --oneline -1

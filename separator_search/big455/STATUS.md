@@ -33,4 +33,8 @@ Scanner check on 444 d=6 (3111|222|222) (logs/cal444_d6.log, smax 1500): 17 sepa
 ## Runs (455, q = 8: rank at r=8, then r=9 if r=8 is not full; logs/*.log; summary: python3 summ.py logs/X.log)
 - d5: all 82 d=5 components (g=2: placements gen,0,1,2), k=1 configs: 1 wedge dp 1,2; 2 wedges dp in {1,2}^2;
   3 wedges dp (1,1,1); all masks with J/I of a wedged block on opposite sides; both orientations; smax 3000, ent 3e7.
+  Stopped at 23:05 after 57 components (cost order); the remaining 25 components were done single-wedge only (d5k1,
+  smax 6000).  d=5 COMPLETE: 4686 + 892 flattenings, 0 hits.  Y-special (rank(8)=rank(9) < random tensor of the shape)
+  only where the wedged factor is 4-dim ((2111) on C^4), and those saturate at r=6 (one.py: 454/489/489/489/489, gen 504).
 - d6k1: all 250 d=6 components (g>=2: gen,0,1,2), single-wedge Koszul dp 1,2, both orientations, smax 6000, ent 6e7.
+- d7k1: d=7 (639 components, cost order), single-wedge, smax 4000 (started ~00:00 UTC, partial).

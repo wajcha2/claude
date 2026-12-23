@@ -30,8 +30,11 @@ Note: 444 has no g >= 2 component for d <= 4, so stacking cannot lower the 444 s
 - k455_d5: 4,5,5 d=5 g>=2 (4 components), ranks 8,9,7, BUDGET 1.5e7, 2 workers.
 - k555_skip: the 108 size-skipped C^5 components (d=5,6,7), ranks 9,10,8, BUDGET 1.5e7, MAXGRID 3e7, 2 workers.
 
-## Results so far
-First components: every key already has FULL rank at r (455: r=8, 555: r=9), so it cannot separate. Logs in logs/.
+## Results so far (2026-12-23 11:12 UTC)
+455 d=5: 4/4 g>=2 components, d=6: 8/52; 555 size-skipped: 7/108. No separation. In almost all components every one of the
+36 keys already has FULL rank at r (455: r=8, 555: r=9); the few non-full keys have the same rank at r-1, r, r+1 (structural
+deficiency, no growth). ~10 min per component per core. Container was down 08:55-10:22 (jobs resumed from checkpoints).
+Restart: cd /home/user/ks && ./watch.sh (run_in_background), chains chain455.sh / chain555.sh, logs/ck mirrored to /mnt/project-files/kstack/.
 
 ## Hits
 None.

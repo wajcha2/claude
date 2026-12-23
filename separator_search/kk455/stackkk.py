@@ -119,7 +119,7 @@ def space_sizes(cfg, ms):
 def choose_dims(cfg, ns, cap, mask, minside=2, pad=0):
     """largest quotient dims m_i <= n_i (greedy decrease of the factor with the biggest m) such that both sides of the
     flattening `mask` are <= cap; also m_i >= m+dp of every block.  returns (ms, dom, cod) or None."""
-    need = [max([len(cp) + dp + (1 if dp else 0) for i2, cp, dp in cfg if i2 == i] + [1]) for i in range(3)]
+    need = [min(ns[i], max([len(cp) + dp + (1 if dp else 0) for i2, cp, dp in cfg if i2 == i] + [3])) for i in range(3)]
     ms = [ns[i] + (pad if any(len(cp) + dp >= 2 for i2, cp, dp in cfg if i2 == i) else 0) for i in range(3)]
     used = {i for i, _, _ in cfg}
     while True:

@@ -85,6 +85,10 @@ VSAT = os.environ.get('VSAT', '0') == '1'
 # C^4 d=9 ((6,3),(6,1,1,1),(6,1,1,1)) seed 5 direction 3: span 1, V3 56/56 instead of 112/112.  Results are unchanged
 # whenever the old cap already reached span = g (the extra tries are drawn only after the old cap would have stopped).
 MAXTRYMULT = int(os.environ.get('MAXTRYMULT', '1'))
+# POOLMULT (default 1 = old behaviour): the candidate pool of nonzero fillings per round is POOLMULT times larger; the
+# cheapest (by path estimate) independent ones are used, so a larger pool gives cheaper flattenings.  Other fillings than
+# with POOLMULT=1 (different random stream), but any g independent fillings span the multiplicity space: same ranks.
+POOLMULT = int(os.environ.get('POOLMULT', '1'))
 SLICE = tuple(int(x) for x in os.environ['SLICE'].split('/')) if os.environ.get('SLICE') else None
 VLOCK_GB = float(os.environ.get('VLOCK_GB', '0'))
 # Restarts (2026-10-22): with CKPT_SECS > 0 the noV streaming path below saves the partial sums of a direction (Fgen, H,
@@ -254,7 +258,7 @@ def direction(lam, g, dirn, crng):
     maxtry = MAXTRYMULT * (60 * g + 100)
     while len(chosen) < g and tried < maxtry:
         batch = []
-        while len(batch) < 2 * (g - len(chosen)) + 4 and tried < maxtry:
+        while len(batch) < POOLMULT * (2 * (g - len(chosen)) + 4) and tried < maxtry:
             f = random_fillings(crng, lam_p); tried += 1
             ops, out = build_network(f, *prb)
             v = compute_F(f, *prb, cheap=True).ravel()      # probe through compute_F: exact memory check with DP-size fallback; plain greedy path (fast)

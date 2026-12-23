@@ -4,7 +4,9 @@
 # logs: d9_k<k>_part* = full runs gN+HN+VN (before 11:55Z), d9nov_* = gN+HN, d9V_* = VN only, d9promV_* = VN of prom5_d9 comps
 # Start one per core:  for k in 0 2 4 6; do setsid nohup ./run_worker.sh $k & done
 k=$1
-D=$(cd "$(dirname "$0")" && pwd); ISO=$D/../../isotypic_flattenings; COMMON=$D/../s555_common
+S=$(cd "$(dirname "$0")" && pwd); ISO=$S/../../isotypic_flattenings; COMMON=$S/../s555_common
+# live logs outside the git tree (git pull --rebase --autostash replaces tracked files under running writers); push.sh snapshots them
+D=/home/user/work/s555a_live; mkdir -p $D/logs; [ -n "$(ls $D/logs 2>/dev/null)" ] || cp -a $S/logs/. $D/logs/
 export OPENBLAS_NUM_THREADS=1 VLOCK_GB=${VLOCK_GB:-1} PYTHONPATH=$ISO
 cd $ISO
 run() {  # run <tag> <resume tags> <only file> <maxdim> <script> [noV]
@@ -21,8 +23,8 @@ run() {  # run <tag> <resume tags> <only file> <maxdim> <script> [noV]
   return 1
 }
 NEW=$COMMON/only_d9_new_k$k.txt
-SAT=1 run d9nov "d9 d9nov" $NEW 1000 $D/sweep_fast_sat.py noV;  echo "$(date -u +%FT%TZ) k=$k noV 1000 finished" >> $D/logs/runner.log
-SAT=1 run d9nov "d9 d9nov" $NEW 3000 $D/sweep_fast_sat.py noV;  echo "$(date -u +%FT%TZ) k=$k noV 3000 finished" >> $D/logs/runner.log
+SAT=1 run d9nov "d9 d9nov" $NEW 1000 $S/sweep_fast_sat.py noV;  echo "$(date -u +%FT%TZ) k=$k noV 1000 finished" >> $D/logs/runner.log
+SAT=1 run d9nov "d9 d9nov" $NEW 3000 $S/sweep_fast_sat.py noV;  echo "$(date -u +%FT%TZ) k=$k noV 3000 finished" >> $D/logs/runner.log
 ONLYV=1 VSAT=1 run d9V "d9 d9V" $NEW 1000 $ISO/sweep_fast.py;   echo "$(date -u +%FT%TZ) k=$k V 1000 finished" >> $D/logs/runner.log
 ONLYV=1 VSAT=1 run d9promV "d9promV" $COMMON/only_d9_promV_k$k.txt 1e9 $ISO/sweep_fast.py
 ONLYV=1 VSAT=1 run d9V "d9 d9V" $NEW 3000 $ISO/sweep_fast.py

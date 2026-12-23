@@ -67,6 +67,8 @@ flattenings separate 6|7, with larger gaps: V1:{1}+1; V2:{1}+1 (945x700) 259/585
   saturate at r=7: the whole image of T -> Y(T) is 'rank-7-like' for these flattenings, so 8|9 cannot be seen there
   (smaller quotients m=9,8 behave the same: 630/630, 480/480).  (tgt.py reproduces: see command below.)
       python3 tgt.py 4,5,5 '((8,),(2,2,2,1,1),(2,2,2,1,1))' gen '((0,(0,),0),(1,(0,),0),(2,(0,),2))' '20,10,10' 0110 5,6,7,8,9
+- Second family of the same kind: (5,1,1,1|2222|41111) d=8, Koszul V2:{1}+2 m=(25,15,11) (2475x1375): ranks
+  825/1210/1210/1210 at r=6..9, random 1375 -> separates 455 rank 6|7, saturated from r=7 (seed 3, tgt.py).
 - Mask selection fix (15:10): masks where a shifted block has its Lambda^{m+dp} and Lambda^dp* on the same side give trivial
   ranks; scan.py --oppose 1 (default now) drops them.
 

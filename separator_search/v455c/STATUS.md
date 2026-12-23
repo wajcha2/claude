@@ -27,12 +27,12 @@ Needs `pip install numpy sympy opt_einsum`. Summary: `python3 report.py` in this
 
 ## Progress (output of report.py at the last push)
 
-2026-12-23 18:45 UTC
+2026-12-23 19:42 UTC
 ```
-done per slice: {'11': 90, '2': 109, '5': 90, '8': 83} total 372 core-h 35.6
+done per slice: {'11': 92, '2': 118, '5': 90, '8': 83} total 383 core-h 37.4
 HITS: 0
 span<g: 0
-non-full V-stacks (rank-9 value below min(g n1, n23)): 150
+non-full V-stacks (rank-9 value below min(g n1, n23)): 153
   ('((4, 3, 1, 1), (7, 1, 1), (4, 2, 1, 1, 1))', 3, (60, 1540, 105), 'V2:1120/1120', 4620)
   ('((5, 3, 1), (4, 2, 1, 1, 1), (4, 2, 1, 1, 1))', 18, (360, 105, 105), 'V1:3079/3079', 6480)
   ('((5, 3, 1), (4, 2, 1, 1, 1), (3, 2, 2, 1, 1))', 16, (360, 105, 45), 'V1:2349/2349', 4725)

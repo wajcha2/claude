@@ -27,3 +27,4 @@ dir 2 target (332|3221) 663/675.
 ## Who does what (one directory per agent: separator_search/<agent>/ with STATUS.md + logs; commit only there)
 See the table at the end; agents append their final line there.
 | partial | generic k-dim partial multiplicity stacks (H and V, all k=1..g), 455 d6-9, 555 d6-8, g>=3, pruned by sweep logs | 662 k-profiles: no separation, no near-miss (r and r+1 profiles identical for every k); 455 d8 rest 23 and d9 V queues partly left; restart: bash separator_search/partial/launch.sh |
+| kstack | Koszul flattenings of stacked isotypic tensors (W/V/H, p=1,2), 455 r8|9 stacked d5-7 + g=1 d4-5, 555 size-skipped d5-7 components, 444 control | no separator: 455 stacked d5 4/4, d6 51/52, d7 135/269; g1 d4 28/28, d5 82/82; 555 skipped list 48/108; keys saturate at r, best near-misses r-1|r (455 d7 W101 2400/2484/2484); 444 stacked gives 5|6 only; restart: separator_search/kstack/STATUS.md |

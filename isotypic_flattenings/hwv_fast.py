@@ -23,8 +23,25 @@ from isoflat import perm_sign
 NCMAX = 1 << 15          # max number of summands per exact float64 dot product: 2^15 * p^2 < 2^53
 MEMCAP = 1 << 25         # default cap (elements) on intermediates of a contraction path
 
+_FCH = 1 << 16
+_FBUF = np.empty(_FCH)
+
 def _fmod(A):
-    return np.fmod(A, p, out=A) if isinstance(A, np.ndarray) and A.dtype == np.float64 else np.fmod(A, p)
+    """A mod p in place for a float64 array of integers with |A| < 2^53 (else np.fmod).  2026-12-23: np.fmod costs ~14 ns
+    per element and was almost half of the contraction time of the V-stack pass; for C-contiguous arrays the reduction is
+    now x - p * floor(x / p) on cache-sized chunks (~4 ns per element): q = floor(x * (1/p)) is off by at most one
+    (|x / p| < 2^34, relative error 2^-52), q * p < 2^53 and x - q * p are exact, and the result is corrected into
+    [0, p).  For x >= 0 this is the value np.fmod returns (checked on random and boundary values)."""
+    if not (isinstance(A, np.ndarray) and A.dtype == np.float64):
+        return np.fmod(A, p)
+    if not A.flags.c_contiguous or A.size < 32:
+        return np.fmod(A, p, out=A)
+    flat = A.reshape(-1); inv = 1.0 / p
+    for i in range(0, flat.size, _FCH):
+        x = flat[i:i + _FCH]; q = _FBUF[:x.size]
+        np.multiply(x, inv, out=q); np.floor(q, out=q); q *= p; x -= q
+        np.add(x, p, out=x, where=x < 0); np.subtract(x, p, out=x, where=x >= p)
+    return A
 
 def fmatmul(A, B):
     """exact (nb, na, nc) @ (nb, nc, nbb) mod p on float64 arrays holding integers in [0, p)."""

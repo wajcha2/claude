@@ -30,11 +30,15 @@ Note: 444 has no g >= 2 component for d <= 4, so stacking cannot lower the 444 s
 - k455_d5: 4,5,5 d=5 g>=2 (4 components), ranks 8,9,7, BUDGET 1.5e7, 2 workers.
 - k555_skip: the 108 size-skipped C^5 components (d=5,6,7), ranks 9,10,8, BUDGET 1.5e7, MAXGRID 3e7, 2 workers.
 
-## Results so far (2026-12-23 11:12 UTC)
-455 d=5: 4/4 g>=2 components, d=6: 8/52; 555 size-skipped: 7/108. No separation. In almost all components every one of the
-36 keys already has FULL rank at r (455: r=8, 555: r=9); the few non-full keys have the same rank at r-1, r, r+1 (structural
-deficiency, no growth). ~10 min per component per core. Container was down 08:55-10:22 (jobs resumed from checkpoints).
-Restart: cd /home/user/ks && ./watch.sh (run_in_background), chains chain455.sh / chain555.sh, logs/ck mirrored to /mnt/project-files/kstack/.
+## Results so far (2026-12-23 13:30 UTC)
+- 455 r8|9 stacked g>=2: d=5 4/4, d=6 51/52 (((4,2),(4,2),(4,2)) skipped: grid 4.4e7): no 8|9. Near-miss 7|8 only:
+  ((2,2,1,1),(4,1,1),(3,1,1,1)) V011 ranks 819/825/825 at r=7/8/9.
+- 455 g=1 (Koszul of the isotypic tensor, U = 1-dim) d=4: 26/28 so far: no 8|9; several 7|8 (sigma_7(455) is classical anyway),
+  e.g. ((2,2),(2,2),(1,1,1,1)) W202 183/190/190, ((2,1,1),(3,1),(2,2)) W002 2756/2775/2775.
+- 555 r9|10 size-skipped list: 29/108 (cheapest first): none. In nearly all components all 36 keys are of FULL rank at r;
+  the non-full keys have constant rank over r-1, r, r+1.
+- Speed: rank via random compression to a square matrix (compress() in kstack2.py), ~3x faster; ~5-15 min per component.
+- Container restarts: it sleeps ~5-10 min after the agent's turn ends even with a background watcher; the agent keeps the turn open.
 
 ## Hits
 None.

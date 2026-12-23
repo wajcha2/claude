@@ -111,9 +111,11 @@ for lam in lams:
     if cost > a.maxcost:
         print('#SKIP %s g=%d cost %.2g' % (lam, g, cost), flush=True); continue
     t0 = time.time()
+    Y4 = None
     for pl in a.place.split(','):
         if g == 1 and pl != 'gen': continue
-        Z, info = build_Z(ns, lam, pl, (q, q + 1), a.seed, a.Nmax)
+        if Y4 is None: Y4, info0 = build_Y4(ns, lam, (q, q + 1), a.seed, a.Nmax)
+        Z, info = Z_from(Y4, pl, info0)
         rng = info['rng']; c = tuple(info['fr'])
         print('#COMP %s g=%d dims=%s N=%s place %s concise %s flat ranks q %s (%.0fs)%s' % (
             lam, g, info['dims'], info['N'], pl, c, info['frs'][q], time.time() - t0,
@@ -156,4 +158,5 @@ for lam in lams:
                 lam, pl, desc(cfg), ms, format(mask, '0%db' % nsp)[::-1], 'S=dom' if sd else 'S=cod', S, L, rq, rh, rg,
                 time.time() - t1, tag, str(cfg).replace(' ', '')), flush=True)
         del Z
+    del Y4
     print('#END %s DONE (%.0fs)' % (lam, time.time() - t0), flush=True)

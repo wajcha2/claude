@@ -27,4 +27,10 @@ RULE used by bigscan: plain factors on the small side at FULL concise dim; wedge
 allows; plain factors on the big side cut to the minimum keeping big >= small + margin.  The earlier 455 scans (kk455)
 cut every factor to tiny quotients (e.g. m=(12,3,26) of (40,60,60)), which by this calibration hides defects.
 
-## Runs
+Scanner check on 444 d=6 (3111|222|222) (logs/cal444_d6.log, smax 1500): 17 separating k=1 flattenings found, incl.
+3-wedge V0+1,V1+1,V2+1 m=(10,4,8) 1440x1680 1296/1320 and V0:{1}+2;V2:{1}+1, V1+1;V2+1 1000x2025 879/955.
+
+## Runs (455, q = 8: rank at r=8, then r=9 if r=8 is not full; logs/*.log; summary: python3 summ.py logs/X.log)
+- d5: all 82 d=5 components (g=2: placements gen,0,1,2), k=1 configs: 1 wedge dp 1,2; 2 wedges dp in {1,2}^2;
+  3 wedges dp (1,1,1); all masks with J/I of a wedged block on opposite sides; both orientations; smax 3000, ent 3e7.
+- d6k1: all 250 d=6 components (g>=2: gen,0,1,2), single-wedge Koszul dp 1,2, both orientations, smax 6000, ent 6e7.

@@ -11,9 +11,7 @@ isoflat.p = P; hwv.p = P; hwv_fast.p = P
 import fastrank
 assert fastrank.P == P
 
-def build_Z(ns, lam, place, rs, seed, Nmax=60, extra=2, Nlist=None):
-    """Z[r] for r in rs (concise: each factor projected to its true dim, measured on max(rs)); Z['gen'] random tensor
-    of the same shape.  returns Z, info."""
+def build_Y4(ns, lam, rs, seed, Nmax=60, extra=2, Nlist=None):
     rng = np.random.default_rng(seed)
     g = kronecker(*lam); dims = tuple(dim_schur(l, n) for l, n in zip(lam, ns))
     N = Nlist or [min(x + extra, Nmax) for x in dims]
@@ -21,17 +19,27 @@ def build_Z(ns, lam, place, rs, seed, Nmax=60, extra=2, Nlist=None):
     fills = pick_fills(lam, ns, rng, vecs[max(rs)], g)
     gpts = tuple(rng.integers(0, P, (N[i], ns[i], ns[i])) for i in range(3))
     coeffs = rng.integers(1, P, g)
-    s = place if place == 'gen' else int(place)
     t0 = time.time()
-    Z = {r: stack3(iso4(lam, fills, vecs[r], gpts), s, coeffs) for r in rs}
-    tY = time.time() - t0
+    Y4 = {r: iso4(lam, fills, vecs[r], gpts) for r in rs}
+    return Y4, dict(g=g, dims=dims, N=N, tY=time.time() - t0, rng=rng, coeffs=coeffs)
+
+def Z_from(Y4, place, info):
+    """concise 3-tensors Z[r] (M placed at `place`), Z['gen'] random of the same shape; adds fr/frs to a copy of info."""
+    rng = info['rng']; rs = sorted(Y4)
+    s = place if place == 'gen' else int(place)
+    Z = {r: stack3(Y4[r], s, info['coeffs']) for r in rs}
     rmax = max(rs); nz = Z[rmax].shape
     fr = [fastrank.frank(np.ascontiguousarray(np.moveaxis(Z[rmax], i, 0).reshape(nz[i], -1))) for i in range(3)]
     frs = {r: [fastrank.frank(np.ascontiguousarray(np.moveaxis(Z[r], i, 0).reshape(nz[i], -1))) for i in range(3)] for r in rs}
     Q0 = [rng.integers(0, P, (fr[i], nz[i])) if fr[i] < nz[i] else None for i in range(3)]
     Z = {r: quotient(Z[r], Q0) for r in rs}
     Z['gen'] = rng.integers(0, P, tuple(fr)).astype(np.float64)
-    return Z, dict(g=g, dims=dims, N=N, fr=fr, frs=frs, tY=tY, rng=rng)
+    inf = dict(info); inf.update(fr=fr, frs=frs)
+    return Z, inf
+
+def build_Z(ns, lam, place, rs, seed, Nmax=60, extra=2, Nlist=None):
+    Y4, info = build_Y4(ns, lam, rs, seed, Nmax, extra, Nlist)
+    return Z_from(Y4, place, info)
 
 def koszul_matrix(Z, cfg, mask):
     T, sp = kk_tensor(Z, cfg, 1)

@@ -180,17 +180,20 @@ if __name__ == '__main__':
     ap.add_argument('--only', default='', help='only flattenings whose cfg string contains this')
     ap.add_argument('--dedup', type=int, default=1); ap.add_argument('--qs', type=int, default=0)
     ap.add_argument('--msfix', default='', help='force quotient dims m0,m1,m2')
-    ap.add_argument('--climb', type=int, default=0); ap.add_argument('--mindp', type=int, default=0); ap.add_argument('--hi2', type=int, default=0); ap.add_argument('--ratio', type=float, default=2.0); ap.add_argument('--maxwedge', type=int, default=3)
+    ap.add_argument('--maxdpmulti', type=int, default=2); ap.add_argument('--climb', type=int, default=0); ap.add_argument('--mindp', type=int, default=0); ap.add_argument('--hi2', type=int, default=0); ap.add_argument('--ratio', type=float, default=2.0); ap.add_argument('--maxwedge', type=int, default=3)
     a = ap.parse_args()
     RATIO = a.ratio
     ns = tuple(int(x) for x in a.ns.split(',')); d, q = a.d, a.q
     done = set()
     for lf in a.resume.split(':'):
         if lf and os.path.exists(lf):
-            done |= {l.split(' (')[0] for l in open(lf) if l.startswith('lam ')}
+            for l in open(lf):
+                if l.startswith('lam ') and ' ranks ' in l: done.add(l.split(' ranks ')[0].rsplit(' ', 1)[0])
+                if l.startswith('#END '): done.add('END ' + l[5:].split(' (')[0].strip() if False else 'END ' + l[5:l.rindex(' (')])
     lams = [tuple(tuple(l) for l in ast.literal_eval(x)) for x in a.lams.strip().split(';') if x.strip()]
     print('# big555 %s d=%d q=%d S=%d S2=%d E=%.2g places=%s cfgs=%s seed=%d P=%d' % (ns, d, q, a.S, a.S2, a.E, a.place, a.cfgs, a.seed, P), flush=True)
     for lam in lams:
+        if 'END %s' % (lam,) in done: continue
         rng = np.random.default_rng([a.seed] + [x for l in lam for x in l + (0,)])
         g = kronecker(*lam); dims = tuple(dim_schur(l, n) for l, n in zip(lam, ns))
         t0 = time.time()
@@ -229,7 +232,7 @@ if __name__ == '__main__':
                 if any(1 + dp > nz[i] for i, cp, dp in cfg): continue
                 if a.dedup and not canon_ok(cfg, lam, pl): continue
                 if nsh > a.maxwedge: continue
-                if nsh > 1 and max(dp for _, _, dp in cfg) > 2: continue
+                if nsh > 1 and max(dp for _, _, dp in cfg) > a.maxdpmulti: continue
                 if a.mindp and max(dp for _, _, dp in cfg) < a.mindp: continue
                 nsp = len(space_sizes(cfg, nz)); pairs, pos = [], 0
                 for (_, _, dpb) in cfg:

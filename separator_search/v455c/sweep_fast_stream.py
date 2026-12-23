@@ -86,6 +86,7 @@ if ONLYV:
     assert not NOV, 'ONLYV needs the V mode (no noV argument)'
     VONLY = True
 CUR_LI = 0
+VSAT = os.environ.get('VSAT', '0') == '1'
 MAXTRYMULT = int(os.environ.get('MAXTRYMULT', '1'))   # as in [method] 48d9731 (v455b): more filling tries, so that span reaches g
 rlo, rhi = ranks[0], ranks[-1]
 
@@ -283,10 +284,17 @@ def direction(lam, g, dirn, crng):
     # int64 R plus its float64 copy at the same time.  For g = 4, N1 = 9458, K = 3158 (d = 14) that was > 5 GB per worker
     # (a worker was OOM-killed with four of them); the results are identical (exact arithmetic).
     if ONLYV:
+        # VSAT=1 (idea of [method] 6f6d049, v455b): the V-stack rank is <= bound = min(g n1, n23) and the rank on the
+        # rank-r_high tensor is >= the one on the rank-r_low tensor is what a separator needs to violate; once the r_low
+        # stack reaches the bound the direction cannot separate: it is closed with x<dir>:bound/bound, r_high is not
+        # evaluated, and in the compressed (tall) case the remaining fillings are skipped (rank checked after
+        # ceil(bound/n1) fillings and then every ~50% more).  No random numbers of crng are involved.
         tall = g * N1 > K + EXTRA
+        bound = min(g * n1, n23)
         for r in ranks:
             vr = np.random.default_rng([SEED, 777, CUR_LI, dirn])        # same compression for every rank
             S = np.zeros((K + EXTRA, K)) if tall else np.empty((g * N1, K))
+            jchk = -(-bound // n1); sat = False
             for j, (f, path, info) in enumerate(chosen):
                 F = compute_F(f, *pre[r], path, info, as_float=True)
                 if r == rhi:
@@ -299,11 +307,19 @@ def direction(lam, g, dirn, crng):
                         Si += hwv_fast.fmatmul(Rj[None], F[None])[0]
                         np.fmod(Si, p, out=Si)
                     del Rj, Si
+                    if VSAT and r == rlo and j + 1 >= jchk and j + 1 < len(chosen):
+                        jchk = max(j + 2, int(1.5 * (j + 1)))
+                        if modrank(S.copy(), overwrite=True) == bound:
+                            sat = True; del F; break
                 else:
                     S[j * N1:(j + 1) * N1] = F
                 del F
-            res[(dirn, 'Vstack')] = res.get((dirn, 'Vstack'), ()) + (modrank(S, overwrite=True),)
+            rk = bound if sat else modrank(S, overwrite=True)
             del S
+            if VSAT and r == rlo and rk == bound and len(chosen) == g:
+                res[(dirn, 'Vstack')] = (rk,) * len(ranks); res[(dirn, 'xsat')] = (rk,) * len(ranks)
+                break
+            res[(dirn, 'Vstack')] = res.get((dirn, 'Vstack'), ()) + (rk,)
         return res, len(chosen), tried
     for ri, r in enumerate(ranks):
         if NOV and g >= 2 and g * K > N1 + EXTRA:

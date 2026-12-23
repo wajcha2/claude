@@ -1,14 +1,12 @@
 #!/bin/bash
-# commit everything in separator_search/specialU and push to claude/project-thread-f3jfns (retries)
+# commit separator_search/specialU (claims ignored), merge the remote branch (other agents only touch their own
+# directories, so running workers' logs do not block the merge) and push (retries)
 cd "$(dirname "$0")"
+B=claude/project-thread-f3jfns
 git add -A . && git commit -qm "${1:-specialU: status + logs $(date -u +%FT%H:%MZ)}
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
-cd ../..
 for i in 1 2 3 4; do
-  git stash -q --include-untracked -- separator_search/specialU/logs 2>/dev/null
-  git pull -q --rebase origin claude/project-thread-f3jfns && git push -q origin HEAD:claude/project-thread-f3jfns && ok=1
-  git stash pop -q 2>/dev/null
-  [ -n "$ok" ] && break; sleep $((i*10))
+  git fetch -q origin $B && git merge -q --no-edit origin/$B && git push -q origin HEAD:$B && { git log --oneline -1; break; }
+  sleep $((i*15))
 done
-git log --oneline -1

@@ -17,7 +17,7 @@ for l in lines.values():
     dims = eval(re.search(r'dims=(\(.*?\))  ', l).group(1))
     for t in range(3):
         v = re.search(r'V%d:(\d+)/(\d+)' % (t + 1), l)
-        if v and not re.search(r' x%d:' % (t + 1), l):
+        if v and int(v.group(1)) < min(g * dims[t], dims[(t + 1) % 3] * dims[(t + 2) % 3]):
             nons.append((l.split(' g=')[0][4:], g, dims, t + 1, int(v.group(1)), int(v.group(2)),
                          min(g * dims[t], dims[(t + 1) % 3] * dims[(t + 2) % 3])))
 s = open('STATUS.md').read().split('## Progress')[0]

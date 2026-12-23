@@ -24,7 +24,7 @@ run() {  # run <tag> <resume tags> <only file> <maxdim> <script> [noV]
 }
 NEW=$COMMON/only_d9_new_k$k.txt
 SAT=1 run d9nov "d9 d9nov" $NEW 1000 $S/sweep_fast_sat.py noV;  echo "$(date -u +%FT%TZ) k=$k noV 1000 finished" >> $D/logs/runner.log
-SAT=1 run d9nov "d9 d9nov" $NEW 3000 $S/sweep_fast_sat.py noV;  echo "$(date -u +%FT%TZ) k=$k noV 3000 finished" >> $D/logs/runner.log
+MAXFLOPS=${MAXFLOPS:-5e11} SAT=1 run d9nov "d9 d9nov" $NEW 3000 $S/sweep_fast_sat.py noV;  echo "$(date -u +%FT%TZ) k=$k noV 3000 finished" >> $D/logs/runner.log
 ONLYV=1 VSAT=1 run d9V "d9 d9V" $NEW 1000 $ISO/sweep_fast.py;   echo "$(date -u +%FT%TZ) k=$k V 1000 finished" >> $D/logs/runner.log
 ONLYV=1 VSAT=1 run d9promV "d9promV" $COMMON/only_d9_promV_k$k.txt 1e9 $ISO/sweep_fast.py
 ONLYV=1 VSAT=1 run d9V "d9 d9V" $NEW 3000 $ISO/sweep_fast.py

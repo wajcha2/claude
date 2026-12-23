@@ -25,16 +25,35 @@ git tree, because `git pull --rebase` replaces tracked log files under running p
 relaunches, copies the logs back here, refreshes this file and pushes.
 Needs `pip install numpy sympy opt_einsum`. Summary: `python3 report.py` in this directory.
 
+## Final summary (2026-12-23 20:15 UTC, after ~12 h; workers stopped)
+
+* Done: 389 of 764 components of slices 2, 5, 8, 11 (g >= 2, 455 d=9, VN in all three directions), 41.6 core-h of
+  finished components. Stage MAXDIM 400 complete for all four slices (105 components); stage 1000 complete for slice 2
+  (72 components with stages 400+1000) and unfinished for slices 5, 8, 11 (63, 56, 63 done in that stage); stage 3000:
+  51 components of slice 2. Stage inf not started.
+* HITS: none. Every one of the 1167 V-stack directions has equal rank on the rank-8 and the rank-9 tensor.
+  1010 directions are saturated (rank = min(g n1, n23)); 157 are below the bound with EQUAL ranks, i.e. the V-stack
+  is rank deficient for both tensors (list: `python3 report.py`). Largest deficits: ((4,3,1,1),(7,1,1),(4,2,1,1,1))
+  V2 1120/1120 (bound 4620), ((5,3,1),(4,2,1,1,1),(4,2,1,1,1)) V1 3079/3079 (bound 6480),
+  ((5,3,1),(4,2,1,1,1),(3,2,2,1,1)) V1 2349/2349 (bound 4725). No near-miss in the sense of a rank difference.
+* No span < g line (MAXTRYMULT=20).
+* Remaining for these slices: 375 components (rest of stage 1000 for slices 5, 8, 11; stages 3000 and inf). The
+  in-flight components have `#partial` lines in the logs and resume at the next direction. The last stage-1000 components
+  took 0.5-3 h each (g = 15..28, K up to 20000), so the remainder is of the order of several hundred core-hours.
+* Restart: as above (copy logs/v455_d9_* to /home/user/v455c_run/logs/, `bash separator_search/v455c/launch.sh`); keep
+  the session's turn open with `tick.sh` (foreground waits): the container is suspended a few minutes after a turn ends.
+
 ## Progress (output of report.py at the last push)
 
-2026-12-23 19:42 UTC
+2026-12-23 20:12 UTC
 ```
-done per slice: {'11': 92, '2': 118, '5': 90, '8': 83} total 383 core-h 37.4
+done per slice: {'11': 92, '2': 123, '5': 90, '8': 84} total 389 core-h 41.6
 HITS: 0
 span<g: 0
-non-full V-stacks (rank-9 value below min(g n1, n23)): 153
+non-full V-stacks (rank-9 value below min(g n1, n23)): 157
   ('((4, 3, 1, 1), (7, 1, 1), (4, 2, 1, 1, 1))', 3, (60, 1540, 105), 'V2:1120/1120', 4620)
   ('((5, 3, 1), (4, 2, 1, 1, 1), (4, 2, 1, 1, 1))', 18, (360, 105, 105), 'V1:3079/3079', 6480)
+  ('((5, 2, 1, 1), (6, 3), (3, 2, 2, 1, 1))', 2, (84, 2400, 45), 'V2:620/620', 3780)
   ('((5, 3, 1), (4, 2, 1, 1, 1), (3, 2, 2, 1, 1))', 16, (360, 105, 45), 'V1:2349/2349', 4725)
   ('((5, 2, 1, 1), (5, 2, 1, 1), (5, 1, 1, 1, 1))', 6, (84, 945, 70), 'V2:3300/3300', 5670)
   ('((5, 2, 1, 1), (5, 2, 1, 1), (4, 2, 1, 1, 1))', 17, (84, 945, 105), 'V2:6450/6450', 8820)
@@ -44,6 +63,7 @@ non-full V-stacks (rank-9 value below min(g n1, n23)): 153
   ('((4, 3, 2), (5, 4), (3, 2, 2, 1, 1))', 3, (140, 1470, 45), 'V2:2625/2625', 4410)
   ('((5, 2, 1, 1), (5, 4), (3, 3, 1, 1, 1))', 2, (84, 1470, 50), 'V2:1200/1200', 2940)
   ('((5, 2, 1, 1), (5, 2, 1, 1), (3, 2, 2, 2))', 8, (84, 945, 70), 'V2:4320/4320', 5880)
+  ('((4, 4, 1), (5, 3, 1), (5, 1, 1, 1, 1))', 2, (140, 2430, 70), 'V2:3385/3385', 4860)
   ('((4, 3, 2), (4, 4, 1), (3, 2, 2, 1, 1))', 6, (140, 980, 45), 'V2:4510/4510', 5880)
   ('((4, 2, 2, 1), (6, 1, 1, 1), (4, 2, 1, 1, 1))', 5, (36, 560, 105), 'V2:1600/1600', 2800)
   ('((7, 2), (3, 2, 2, 1, 1), (3, 2, 2, 1, 1))', 5, (540, 45, 45), 'V1:840/840', 2025)
@@ -71,6 +91,4 @@ non-full V-stacks (rank-9 value below min(g n1, n23)): 153
   ('((6, 3), (5, 1, 1, 1, 1), (5, 1, 1, 1, 1))', 2, (480, 70, 70), 'V1:455/455', 960)
   ('((7, 1, 1), (3, 2, 2, 1, 1), (3, 2, 2, 1, 1))', 4, (280, 45, 45), 'V1:620/620', 1120)
   ('((4, 2, 2, 1), (5, 1, 1, 1, 1), (4, 2, 2, 1))', 9, (36, 70, 480), 'V3:2025/2025', 2520)
-  ('((4, 2, 2, 1), (5, 1, 1, 1, 1), (4, 3, 1, 1))', 9, (36, 70, 720), 'V3:2025/2025', 2520)
-  ('((4, 2, 2, 1), (6, 1, 1, 1), (4, 3, 1, 1))', 8, (36, 560, 720), 'V2:4000/4000', 4480)
 ```

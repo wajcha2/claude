@@ -10,13 +10,34 @@ Calibration (2026-12-23): 444 d=8 ((6,2),(3,2,2,1),(3,2,2,1)) H1 304/309 reprodu
 Found on the way: with the default cap on filling tries a direction can end with span < g (444 d=9 component above,
 seed 5, direction 3: span 1, V3 56/56 instead of 112/112).  My runs use MAXTRYMULT=20; lines with span < g are to be rerun.
 
-Run: seed 5, default prime 524287, stages MAXDIM = 400, 1000, 3000, inf per slice, one process per core.
-Logs: logs/V455_d9_s<k>_m<MAXDIM>_p<part>.log (+ .err).
-Restart (kills my workers, clears claims, resumes from the logs incl. per-direction checkpoints):
+Method commits added later: 6f6d049 VSAT=1 (a direction is closed once the rank-8 stack reaches min(g n1, n23); field
+xN:m/m in the logs), d0d5bd4 POOLMULT (cheaper fillings), 686991e hwv_fast._fmod (exact, ~1.9x faster end to end).
+Run line: OPENBLAS_NUM_THREADS=1 ONLYV=1 VSAT=1 POOLMULT=5 MAXTRYMULT=20 VLOCK_GB=1 SLICE=k/12 MAXDIM=<stage> RESUME=<logs>
+          python3 sweep_fast.py 4,5,5 9 8,9 5      (seed 5, prime 524287)
+Logs: logs/V455_d9_s<k>_m<MAXDIM>_p<part>.log (+ .err). Early lines (before 10:00Z) have no x fields (both ranks computed).
+Restart (kills my runner and workers, clears claims, resumes from the logs incl. per-direction '#partial' checkpoints):
     cd separator_search/v455b && setsid nohup bash run.sh >> runner.log 2>&1 &
+Pitfalls met: (1) the container is suspended a few minutes after the session turn ends, background watchers do not help:
+keep the turn open with foreground waits. (2) never git pull/stash in the working copy that holds open logs (push.sh
+uses a separate worktree /home/user/pushwt). (3) relaunching must kill the old runner shell (run.sh does, via runner.pid).
+
+## Final summary (2026-12-23 19:00Z, about 10.7 h)
+* Stage MAXDIM 400: 113/113 done. Stage MAXDIM 1000: 238 of 258 done; the 20 left are the most expensive ones (V-stacks
+  of 11000-19000 columns, 1-2 h each; four of them are in progress with direction checkpoints in the logs).
+  Stage 3000 (394 components, all heavier): not started.
+* No separator: in every finished direction the rank on the rank-8 tensor equals the rank on the rank-9 tensor (or the
+  rank-8 stack is already saturated).  No line with span < g.
+* Many V-stacks are rank deficient with EQUAL ranks on both tensors (list below, e.g. ((6,2,1),(4,2,1,1,1),(4,2,1,1,1))
+  V1 2215 of 5460): these are the only places a separation could have shown; none did.
+* Cost: the tail is dominated by the rank computation itself (modrank of ~15000 x 15000 stacks, ~15 min each, one at a
+  time under VLOCK) and by repeated saturation checks.  Suggested next changes before continuing: check saturation only
+  at m = need and need + 1 fillings, then once with all g (in the logs saturation came at need: 33 directions, need+1: 9,
+  later: 11); a faster modrank; and a machine with more memory so that the big ranks need no lock.
+* Remaining work for slices 1,4,7,10: 20 components of stage 1000 and the 394 of stage 3000; at the present cost this is
+  several core-weeks, i.e. not feasible on this 4-core container without the changes above.
 
 ## Progress
-2026-12-23T18:34Z: 351 of 765 components done (slices 1,4,7,10; stage sizes: MAXDIM 400: 113, 1000: 371, 3000 = all: 765), sum of component times 31.7 h.
+2026-12-23T18:54Z: 351 of 765 components done (slices 1,4,7,10; stage sizes: MAXDIM 400: 113, 1000: 371, 3000 = all: 765), sum of component times 31.7 h.
 Hits: 0. Lines with span < g: 0.
 
 Directions NOT closed by saturation (rank on the rank-8 tensor below the bound min(g n1, n23); both ranks computed):

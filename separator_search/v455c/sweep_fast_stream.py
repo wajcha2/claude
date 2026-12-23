@@ -86,6 +86,7 @@ if ONLYV:
     assert not NOV, 'ONLYV needs the V mode (no noV argument)'
     VONLY = True
 CUR_LI = 0
+POOLMULT = int(os.environ.get('POOLMULT', '1'))   # as in [method] d0d5bd4 (v455b): larger pool of candidate fillings, cheapest used
 VSAT = os.environ.get('VSAT', '0') == '1'
 MAXTRYMULT = int(os.environ.get('MAXTRYMULT', '1'))   # as in [method] 48d9731 (v455b): more filling tries, so that span reaches g
 rlo, rhi = ranks[0], ranks[-1]
@@ -247,7 +248,7 @@ def direction(lam, g, dirn, crng):
     maxtry = MAXTRYMULT * (60 * g + 100)
     while len(chosen) < g and tried < maxtry:
         batch = []
-        while len(batch) < 2 * (g - len(chosen)) + 4 and tried < maxtry:
+        while len(batch) < POOLMULT * (2 * (g - len(chosen)) + 4) and tried < maxtry:
             f = random_fillings(crng, lam_p); tried += 1
             ops, out = build_network(f, *prb)
             v = compute_F(f, *prb, cheap=True).ravel()      # probe through compute_F: exact memory check with DP-size fallback; plain greedy path (fast)

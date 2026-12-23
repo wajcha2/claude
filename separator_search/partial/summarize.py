@@ -4,7 +4,7 @@ import glob, re, ast, collections, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 pat = re.compile(r'^lam=(\(.*?\)) g=(\d+) dims=(\(.*?\))\s+(.*?)\s+\(([\d.]+)s\)')
 seen = {}
-for lf in sorted(glob.glob('logs/*.log')):
+for lf in sorted(glob.glob(os.environ.get('LOGS', '/home/user/partial_run/logs') + '/*.log')):
     st = re.sub(r'_w\d+\.log$', '', os.path.basename(lf))
     for l in open(lf):
         m = pat.match(l)

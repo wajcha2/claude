@@ -12,6 +12,7 @@ for f in sorted(glob.glob('logs/v455_d9_s*_max*.log')):
         if '***' in l: hits.append(l.strip())
         if any(int(x) != g for x in span.split(',')): low.append(l.strip()[:200])
         for tok in body.split():
+            if tok[0] != 'V': continue
             dn = int(tok[1]) - 1; a, b = map(int, tok.split(':')[1].split('/'))
             n1 = dims[dn]; n23 = dims[(dn + 1) % 3] * dims[(dn + 2) % 3]
             if b < min(g * n1, n23): nonfull.append((lam, g, dims, tok, min(g * n1, n23)))

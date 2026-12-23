@@ -6,7 +6,7 @@ D=/home/user/claude/separator_search/v455b; S=/home/user/claude/isotypic_flatten
 cd $D; mkdir -p logs
 pkill -f "sweep_fast.py 4,5,5 9 8,9 5" ; sleep 1
 rm -rf /tmp/v455b_claims; mkdir -p /tmp/v455b_claims
-export OPENBLAS_NUM_THREADS=1 ONLYV=1 MAXTRYMULT=20 VLOCK_GB=1 CLAIMDIR=/tmp/v455b_claims
+export OPENBLAS_NUM_THREADS=1 ONLYV=1 VSAT=1 MAXTRYMULT=20 VLOCK_GB=1 CLAIMDIR=/tmp/v455b_claims
 for k in 1 4 7 10; do
  (
   for M in 400 1000 3000 inf; do

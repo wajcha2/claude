@@ -2,7 +2,7 @@
 # worker.sh k : slice k/12 of the 455 d=9 V-stack pass, stages MAXDIM 400, 1000, 3000, inf; resumable (RESUME from own logs)
 k=$1
 D=$(cd "$(dirname "$0")" && pwd); IF=$D/../../isotypic_flattenings
-export OPENBLAS_NUM_THREADS=1 MAXTRYMULT=20 ONLYV=1 SLICE=$k/12 PYTHONPATH=$IF
+export OPENBLAS_NUM_THREADS=1 MAXTRYMULT=20 VSAT=1 ONLYV=1 SLICE=$k/12 PYTHONPATH=$IF
 R=/home/user/v455c_run; mkdir -p $R/logs; cd $R
 for M in 400 1000 3000 inf; do
   L=logs/v455_d9_s${k}_max$M.log

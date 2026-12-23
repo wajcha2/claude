@@ -4,7 +4,7 @@
 k=$1
 HERE=$(cd "$(dirname "$0")" && pwd)
 cd "$HERE/../../isotypic_flattenings"
-export OPENBLAS_NUM_THREADS=1 ONLYV=1 SLICE=$k/12 VLOCK_GB=1 MAXTRYMULT=20 CLAIMDIR=/tmp/claims_v455a
+export OPENBLAS_NUM_THREADS=1 ONLYV=1 SLICE=$k/12 VLOCK_GB=1 MAXTRYMULT=20 VSAT=1 CLAIMDIR=/tmp/claims_v455a
 for M in 400 1000 3000 inf; do
   if grep -qs "^n=4,5,5 d=9 .* FOUND" "$HERE"/logs/d9V_s${k}_max${M}_*.log; then continue; fi   # stage finished
   RES=$(ls "$HERE"/logs/d9V_s${k}_*.log 2>/dev/null | tr '\n' ':')

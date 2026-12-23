@@ -20,6 +20,8 @@ ap.add_argument('--minside', type=int, default=20)
 ap.add_argument('--family', default='tang', help='all | tang (k=2: exactly one 2-block, singletons dp<=1)')
 ap.add_argument('--maxmasks', type=int, default=6)
 ap.add_argument('--skip_koszul_stacked', type=int, default=1, help='plain Koszul of stacked tensors = agent kstack')
+ap.add_argument('--generic', type=int, default=1, help='rank of a random tensor of the same shape when rank(q)=rank(q+1)<side')
+ap.add_argument('--concmax', type=float, default=0, help='only components whose concise-dims product <= this (0 = all)')
 ap.add_argument('--pad', type=int, default=0)
 ap.add_argument('--koszul_only', type=int, default=0)
 ap.add_argument('--masks', default='all', help="all | bal (only the most balanced mask per config)")
@@ -41,6 +43,10 @@ else:
                 if ns[0] == ns[1] == ns[2] and not (la <= lb): continue
                 g = kronecker(la, lb, lc)
                 if g < a.gmin or g > a.gmax: continue
+                if a.concmax:
+                    dd = [g * dim_schur(l, n) for l, n in zip((la, lb, lc), ns)]
+                    tot = math.prod(dim_schur(l, n) for l, n in zip((la, lb, lc), ns)) * g
+                    if min(dd) <= g or math.prod(min(x, tot // x) for x in dd) > a.concmax: continue
                 lams.append((la, lb, lc))
 def gridsize(lam):
     return [min(dim_schur(l, n) + a.extra, a.Nmax) for l, n in zip(lam, ns)]
@@ -108,15 +114,19 @@ for lam in lams:
                     Qs = [rng.integers(0, P, (ms[i], nz[i])) if ms[i] != nz[i] else None for i in range(3)]
                     TT = {}
                     def get(r):
-                        if r not in TT: TT[r] = kk_tensor(quotient(Z[r], Qs), cfg, k)
+                        if r not in TT:
+                            src = Z[r] if r != 'gen' else rng.integers(0, P, nz).astype(np.float64)
+                            TT[r] = kk_tensor(quotient(src, Qs), cfg, k)
                         return TT[r]
                     for mask, dm, cd in lst:
                         t1 = time.time()
                         Tq, sp = get(q)
                         rq = flat_rank(Tq, sp, mask)
                         if rq < min(dm, cd):
-                            rh = flat_rank(get(q + 1)[0], sp, mask); rl = flat_rank(get(q - 1)[0], sp, mask)
+                            rh = flat_rank(get(q + 1)[0], sp, mask)
+                            rl = flat_rank(get(q - 1)[0], sp, mask) if (rq < rh or min(dm, cd) <= 600) else '.'
                             rk = [rl, rq, rh]
+                            if rq == rh and a.generic: rk.append('gen=%d' % flat_rank(get('gen')[0], sp, mask))
                         else:
                             rk = ['-', rq, '-']
                         tag = '   *** SEPARATES' if rk[2] != '-' and rk[1] < rk[2] else ''

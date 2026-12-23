@@ -10,7 +10,7 @@ Each factor of the 3-tensor is first projected to its true (concise) dimension, 
 chosen per flattening so that both sides are <= cap.
 Config families: k = 1 with exterior shifts dp_i in {0,1,2} on any subset of the three factors (26 configs; dp on one
 factor = classical Koszul), and k = 2 "tang1": exactly one 2-block {12} with dp = 1 on one factor, singletons dp <= 1
-(30 configs; contains the tangency flattening).  Up to 4 most balanced masks per config.  For g >= 2 places 0/1/2 the
+(30 configs; contains the tangency flattening).  Up to 4 (444) / 3 (455) most balanced masks per config.  For g >= 2 places 0/1/2 the
 plain Koszul configs (k = 1, one dp) are skipped (agent kstack does them).
 
 ## Code (this directory)
@@ -32,7 +32,9 @@ plain Koszul configs (k = 1, one dp) are skipped (agent kstack does them).
 (c) 444 KK scan d=3 (partial, first component) and d=4 (all 15 components, g=1 only, cap 1000): no 6|7 separator.
     Many flattenings separate 5|6 but saturate at 6 (e.g. ranks 40/64/64, 751/888/888).
     444 d=5 (311|221|221): only the classical Koszul p=2 separates; none of the k=1 multi-shift or k=2 tang1 flattenings.
-    444 d=5 g=2 components (221|311|311), (311|311|32), all placements: running / see log.
+    444 d=5 g=2 components (221|311|311), (311|311|32), placements gen/0/1/2, cap 1200 (logs/s444_d5.log; the last
+    ~20 s of output incl. the final #END were lost): no 6|7 separator.  So for 444 stacking + KK (k<=2 tang1) does not
+    separate below the known Koszul-of-isotypic degree 5.
 
 ## 455 runs
 run455.sh stages: d=5 g>=2, d=6 g>=2, d=7 g>=2, d=5 g=1, d=6 g=1 (cap 1000, tang1, 4 masks), logs/s455_*.log.

@@ -10,3 +10,7 @@ isotypic_flattenings/; deterministic).
   lists pos, k, list, g, dims, lam. **s555a: k = 0,2,4,6. s555b: k = 1,3,5,7.**
 - Command (one per core, from isotypic_flattenings/):
   `OPENBLAS_NUM_THREADS=1 ONLY=../separator_search/s555_common/only_d9_new_k<k>.txt CLAIMDIR=<own dir> MAXDIM=<400|1000|3000> RESUME=<own logs> python3 sweep_fast.py 5 9 9,10 5 <k> 8`
+
+2026-12-23 11:35Z (s555a): `separator_search/s555a/sweep_fast_sat.py` = sweep_fast.py + `SAT=1`: when gN, HN and VN of the
+rank-9 tensor all reach their a-priori bounds in a direction, the rank-10 flattenings are skipped (marked `sN:1/1`); up to 2x
+faster on the big components, identical ranks otherwise (444 d=8 hit still 304/309). Run with `PYTHONPATH=<isotypic_flattenings>`.

@@ -4,7 +4,7 @@
 # Each launch resumes from all earlier logs of its slice (finished components and '#partial' direction checkpoints).
 D=/home/user/claude/separator_search/v455b; S=/home/user/claude/isotypic_flattenings/sweep_fast.py
 cd $D; mkdir -p logs
-for q in $(pgrep -f "bash run.sh"); do [ "$q" != "$$" ] && [ "$q" != "$BASHPID" ] && kill $q 2>/dev/null; done   # older runners (their loops would start the next stage)
+[ -f runner.pid ] && pkill -P $(cat runner.pid) 2>/dev/null; [ -f runner.pid ] && kill $(cat runner.pid) 2>/dev/null; echo $$ > runner.pid   # older runner and its stage loops
 pkill -f "sweep_fast.py 4,5,5 9 8,9 5" ; sleep 1
 rm -rf /tmp/v455b_claims; mkdir -p /tmp/v455b_claims
 export OPENBLAS_NUM_THREADS=1 ONLYV=1 VSAT=1 MAXTRYMULT=20 VLOCK_GB=1 CLAIMDIR=/tmp/v455b_claims

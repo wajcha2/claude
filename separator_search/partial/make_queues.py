@@ -31,4 +31,11 @@ for k in sorted(stages, key=str):
     with open(fn, 'w') as f:
         for est, lam, spec in L:
             f.write('%s\t%s\n' % (lam, ' '.join(spec)))
+    # cost chunks (2026-12-23 11:45): stage files <base>.c<i>.txt with est (log-based seconds) in TH[i-1]..TH[i]
+    TH = [0, 300, 1200, 3600, 1e99]
+    for i in range(1, len(TH)):
+        part = [x for x in L if TH[i - 1] <= x[0] < TH[i]]
+        with open(fn.replace('.txt', '.c%d.txt' % i), 'w') as f:
+            for est, lam, spec in part:
+                f.write('%s\t%s\n' % (lam, ' '.join(spec)))
     print(fn, len(L), 'est %.1f h' % (sum(x[0] for x in L) / 3600), 'max %.0f s' % max(x[0] for x in L))

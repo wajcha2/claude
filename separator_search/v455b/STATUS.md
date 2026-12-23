@@ -37,7 +37,7 @@ uses a separate worktree /home/user/pushwt). (3) relaunching must kill the old r
   several core-weeks, i.e. not feasible on this 4-core container without the changes above.
 
 ## Progress
-2026-12-23T18:54Z: 351 of 765 components done (slices 1,4,7,10; stage sizes: MAXDIM 400: 113, 1000: 371, 3000 = all: 765), sum of component times 31.7 h.
+2026-12-23T18:55Z: 351 of 765 components done (slices 1,4,7,10; stage sizes: MAXDIM 400: 113, 1000: 371, 3000 = all: 765), sum of component times 31.7 h.
 Hits: 0. Lines with span < g: 0.
 
 Directions NOT closed by saturation (rank on the rank-8 tensor below the bound min(g n1, n23); both ranks computed):

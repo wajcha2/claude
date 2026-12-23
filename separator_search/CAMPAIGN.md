@@ -1,0 +1,28 @@
+# Campaign: separator for 455 (sigma_8, rank 8 vs 9) or 555 (sigma_9, rank 9 vs 10) with isotypic / stacked isotypic flattenings
+
+Started 2026-12-23 by thread "Find separator for 455 or 555". Goal set by the user: find a separator, do not quit, do not
+repeat computations already done. NO low-degree equation (HIL) sweeps: they are done and the user rules them out.
+Separator = flattening built from isotypic components of T^{(x)d} (single, stacked over the multiplicity space, combined
+across components, or Koszul / Kronecker(-Koszul) flattenings of such stacked isotypic tensors) whose rank on a random
+rank-r tensor is lower than on a random rank-(r+1) tensor, verified with 2 more seeds and a second prime.
+
+## Already done (do NOT repeat) -- details: isotypic_flattenings/agents/d10.md, d13.md, d7d8.md, PROGRESS.md (this branch)
+- 455 singles (sweep_fast.py, gN = generic functional, HN = full multiplicity stack, 3 directions): d=2..9 complete,
+  d=10 7181/7244 (outside d10 agent is running the rest, job "crest" -- don't touch d=10 singles).
+- 455 V-stacks (VN, U on the source side): d=2..8 complete. d>=9 NOT done.
+- 555 singles: d=8 all 729 (gN/HN; V-stacks run by d7d8 agent, check hwv5*V* logs), d=9 only the 49-component promising list
+  (prom5_d9.txt), d=10..12 promising lists partial, d=13/14 promising lists partial (outside d13 agent RUNNING d=10, 13, 14 --
+  don't touch those).
+- Koszul flattenings of the (1-dim functional) isotypic tensor: 555 d=4..8 (koszul5_d*_done.log), 444 d<=7.
+  koszul_stack.py (Koszul of stacked isotypic tensors) was only queued for C^5 d=5..7 -- check logs (kstack5_*) before running.
+- Combined flattenings (several components stacked, families A/B/D/E, combined/ on branch claude/project-thread-xi7m9v):
+  455/555 d=5..10 family B up to lattice size 13000, many D/E/A partial; 555 d=11/12 small-target singles. No hit.
+- Koszul-of-isotypic (kz_scan, thin m=3..6), Kronecker-Koszul k=2 on T itself (kk/, ~1200 flattenings for 455): no hit.
+- 3-row sources C^5 d=9-11 generic-rank screen (separator_search/screen3row on the project files): partial, no hit.
+- HIL equation sweeps 455 D<=11, 555 D<=11: no equations (ruled out by the user anyway).
+Known separators for calibration: 444 r6|7: d=8 ((6,2),(3,2,2,1),(3,2,2,1)) H-stack 304/309; d=9 g=1 ((8,1),(3,3,3),(3,3,2,1))
+396/400; Koszul-of-isotypic d=5 (311|221|221) 996/1008, d=6 (3111|222|222) 118/120; combined d=6. 445 r7|8: d=8 source 62
+dir 2 target (332|3221) 663/675.
+
+## Who does what (one directory per agent: separator_search/<agent>/ with STATUS.md + logs; commit only there)
+See the table at the end; agents append their final line there.

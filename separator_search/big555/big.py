@@ -99,7 +99,7 @@ def choose2(cfg, nz, mask, S, S2, E, orient):
     need = []
     for i in range(3):
         dps = [dp for i2, cp, dp in cfg if i2 == i]
-        need.append(2 * dps[0] + 1 if dps and dps[0] else 3)
+        need.append(2 * dps[0] + 3 if dps and dps[0] else 3)
     C = [_cands(nz[i], min(need[i], nz[i])) for i in range(3)]
     grids = np.meshgrid(*C, indexing='ij')
     dm = np.ones(grids[0].shape); cd = np.ones(grids[0].shape); pos = 0
@@ -180,7 +180,7 @@ if __name__ == '__main__':
     ap.add_argument('--only', default='', help='only flattenings whose cfg string contains this')
     ap.add_argument('--dedup', type=int, default=1); ap.add_argument('--qs', type=int, default=0)
     ap.add_argument('--msfix', default='', help='force quotient dims m0,m1,m2')
-    ap.add_argument('--hi2', type=int, default=0); ap.add_argument('--ratio', type=float, default=2.0); ap.add_argument('--maxwedge', type=int, default=3)
+    ap.add_argument('--climb', type=int, default=0); ap.add_argument('--mindp', type=int, default=0); ap.add_argument('--hi2', type=int, default=0); ap.add_argument('--ratio', type=float, default=2.0); ap.add_argument('--maxwedge', type=int, default=3)
     a = ap.parse_args()
     RATIO = a.ratio
     ns = tuple(int(x) for x in a.ns.split(',')); d, q = a.d, a.q
@@ -194,8 +194,8 @@ if __name__ == '__main__':
         rng = np.random.default_rng([a.seed] + [x for l in lam for x in l + (0,)])
         g = kronecker(*lam); dims = tuple(dim_schur(l, n) for l, n in zip(lam, ns))
         t0 = time.time()
-        rs = [q, q + 1, q - 1, 'q2'] + ([q + 2] if a.hi2 else [])
-        vecs = {r: rvecs(rng, q if r == 'q2' else r, ns) for r in rs}
+        rs = [q, q + 1, q - 1, 'q2'] + ([q + 2] if a.hi2 else []) + (list(range(q + 2, a.climb + 2)) if a.climb else [])
+        vecs = {r: rvecs(rng, (a.climb or q) if r == 'q2' else r, ns) for r in dict.fromkeys(rs)}
         fills = pick_fills(lam, ns, rng, vecs[q + 1], g)
         rng_basis = [rng.integers(0, P, (dims[i], ns[i], ns[i])) for i in range(3)]
         NQ = a.NQ
@@ -229,6 +229,8 @@ if __name__ == '__main__':
                 if any(1 + dp > nz[i] for i, cp, dp in cfg): continue
                 if a.dedup and not canon_ok(cfg, lam, pl): continue
                 if nsh > a.maxwedge: continue
+                if nsh > 1 and max(dp for _, _, dp in cfg) > 2: continue
+                if a.mindp and max(dp for _, _, dp in cfg) < a.mindp: continue
                 nsp = len(space_sizes(cfg, nz)); pairs, pos = [], 0
                 for (_, _, dpb) in cfg:
                     if dpb: pairs.append((pos, pos + 1)); pos += 2
@@ -256,7 +258,14 @@ if __name__ == '__main__':
                         return mrank(kk1_matrix(quotient(Z(r), Qs), cfg, mask), rng)
                     t1 = time.time(); full = min(dm, cd)
                     out = {q: rk(q)}
-                    if out[q] < full:
+                    if a.climb and out[q] < full:
+                        r_ = q
+                        while out[r_] < full and r_ <= a.climb:
+                            r_ += 1; out[r_] = rk(r_)
+                        sep = [r for r in range(q, r_) if out[r] < out[r + 1]]
+                        if (a.climb in out) and (a.climb + 1) in out and out[a.climb] < out[a.climb + 1]:
+                            out['q2'] = rk('q2')
+                    elif out[q] < full:
                         out[q + 1] = rk(q + 1)
                         if a.hi2 and out[q + 1] < full: out[q + 2] = rk(q + 2)
                         if out[q] < out[q + 1]:
@@ -265,6 +274,10 @@ if __name__ == '__main__':
                             out[q - 1] = rk(q - 1)
                         if a.generic and out[q] == out[q + 1]: out['gen'] = rk('gen')
                     tag = '   *** SEPARATES %d|%d' % (q, q + 1) if (q + 1) in out and out[q] < out[q + 1] and out.get('q2', 0) < out[q + 1] else ''
+                    if a.climb:
+                        tag = ''.join('  %d|%d' % (r, r + 1) for r in range(q, a.climb + 1) if r in out and (r + 1) in out and out[r] < out[r + 1])
+                        if tag: tag = '   sep' + tag
+                        if 'q2' in out and out['q2'] < out[a.climb + 1]: tag += '   *** SEPARATES %d|%d (two seeds)' % (a.climb, a.climb + 1)
                     if (q + 2) in out and out[q + 1] < out[q + 2]: tag += '   *** %d<%d (check %d|%d!)' % (q + 1, q + 2, q + 1, q + 2)
                     print('%s %dx%d ranks %s (%.0fs)%s' % (key, dm, cd, json.dumps({str(k): v for k, v in out.items()}), time.time() - t1, tag), flush=True)
         print('#END %s (%.0fs)' % (lam, time.time() - t0), flush=True)

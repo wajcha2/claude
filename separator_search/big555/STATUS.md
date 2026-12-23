@@ -40,3 +40,11 @@ large wedge quotients, the other orientation (Lambda^{p+1} side small, plain fac
   components; what is new here is the multi-factor wedges, the other orientation, and the size-skipped components.
 - Sensitivity level so far: 555 d=4 (211)^3, (22|31|31): every k=1 flattening (1 or 2 wedged factors, S=4000) FULL at r=7.
   555 d=5 (221)^3, (311)^3: FULL at r=7 (probe_d5_q7.log); (221)^3 Koszul deficits only at r<=6.
+
+## First 555 hits of the "right orientation" (2026-12-23 22:30) -- only 7|8
+- d=6 (222|222|3111) gen, Koszul p=2 on B (222, 50-dim), small side Lambda^2 B' (x) C (C = 3111, 70-dim, full),
+  m=(46,11,70) 3850x7590: ranks 3780 (r=7) / 3850 (r=8): deficit 70 = dim C at r=7, none at r=8.  Same flattening with
+  p=3, m=(50,9,70) 5880x6300: 5439 / 5880 (r=7/8).  => separates 555 rank 7|8, not 8|9.  This is the 555 analogue of
+  the 444 d=6 Landsberg-Manivel (salmon) Koszul separator (3111|222|222), which detects n+2 in both formats.
+  The old sweep missed it because with m=6 the Lambda^2 B' (x) C side was the LARGER side (1050 vs 1000).
+- d=6 (3111)^3 Koszul p=1/p=2: big deficits at r=6 (855/3648/3990 at r=5/6/7), none at r=7.

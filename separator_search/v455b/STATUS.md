@@ -16,14 +16,16 @@ Restart (kills my workers, clears claims, resumes from the logs incl. per-direct
     cd separator_search/v455b && setsid nohup bash run.sh >> runner.log 2>&1 &
 
 ## Progress
-2026-12-23T16:37Z: 343 of 765 components done (slices 1,4,7,10; stage sizes: MAXDIM 400: 113, 1000: 371, 3000 = all: 765), sum of component times 26.5 h.
+2026-12-23T18:34Z: 351 of 765 components done (slices 1,4,7,10; stage sizes: MAXDIM 400: 113, 1000: 371, 3000 = all: 765), sum of component times 31.7 h.
 Hits: 0. Lines with span < g: 0.
 
 Directions NOT closed by saturation (rank on the rank-8 tensor below the bound min(g n1, n23); both ranks computed):
     lam, g, dims, direction, rank r=8 / rank r=9, bound
     ((6, 2, 1), (4, 2, 1, 1, 1), (4, 2, 1, 1, 1)) g=13 dims=(420, 105, 105) V1 2215/2215 bound 5460
     ((5, 3, 1), (4, 2, 1, 1, 1), (3, 3, 1, 1, 1)) g=12 dims=(360, 105, 50) V1 2124/2124 bound 4320
+    ((5, 2, 1, 1), (4, 3, 1, 1), (4, 2, 1, 1, 1)) g=20 dims=(84, 720, 105) V2 6735/6735 bound 8820
     ((4, 3, 2), (4, 3, 1, 1), (4, 2, 1, 1, 1)) g=19 dims=(140, 720, 105) V2 11660/11660 bound 13680
+    ((4, 3, 2), (5, 2, 1, 1), (4, 2, 1, 1, 1)) g=16 dims=(140, 945, 105) V2 12780/12780 bound 14700
     ((5, 2, 1, 1), (4, 2, 2, 1), (4, 2, 1, 1, 1)) g=21 dims=(84, 480, 105) V2 7140/7140 bound 8820
     ((6, 1, 1, 1), (4, 3, 1, 1), (4, 2, 1, 1, 1)) g=6 dims=(56, 720, 105) V2 2670/2670 bound 4320
     ((5, 2, 2), (4, 3, 1, 1), (3, 2, 2, 1, 1)) g=11 dims=(160, 720, 45) V2 5640/5640 bound 7200
@@ -129,6 +131,7 @@ Directions NOT closed by saturation (rank on the rank-8 tensor below the bound m
     ((5, 2, 1, 1), (4, 2, 1, 1, 1), (3, 3, 2, 1)) g=17 dims=(84, 105, 280) V1 1368/1368 bound 1428
     ((4, 2, 2, 1), (4, 3, 1, 1), (4, 2, 1, 1, 1)) g=24 dims=(36, 720, 105) V2 3725/3725 bound 3780
     ((4, 2, 2, 1), (4, 2, 2, 1), (4, 2, 1, 1, 1)) g=25 dims=(36, 480, 105) V2 3725/3725 bound 3780
+    ((5, 2, 1, 1), (4, 4, 1), (4, 3, 1, 1)) g=10 dims=(84, 980, 720) V2 9745/9745 bound 9800
     ((5, 2, 1, 1), (4, 4, 1), (3, 2, 2, 2)) g=3 dims=(84, 980, 70) V2 2885/2885 bound 2940
     ((4, 3, 1, 1), (4, 4, 1), (3, 3, 2, 1)) g=8 dims=(60, 980, 280) V2 7785/7785 bound 7840
     ((3, 3, 2, 1), (4, 4, 1), (4, 3, 1, 1)) g=8 dims=(20, 980, 720) V2 7785/7785 bound 7840

@@ -21,6 +21,7 @@ ap.add_argument('--family', default='tang', help='all | tang (k=2: exactly one 2
 ap.add_argument('--maxmasks', type=int, default=6)
 ap.add_argument('--skip_koszul_stacked', type=int, default=1, help='plain Koszul of stacked tensors = agent kstack')
 ap.add_argument('--generic', type=int, default=1, help='rank of a random tensor of the same shape when rank(q)=rank(q+1)<side')
+ap.add_argument('--concmin', type=int, default=0, help='only components whose smallest concise dim >= this')
 ap.add_argument('--concmax', type=float, default=0, help='only components whose concise-dims product <= this (0 = all)')
 ap.add_argument('--pad', type=int, default=0)
 ap.add_argument('--koszul_only', type=int, default=0)
@@ -44,13 +45,17 @@ else:
                 g = kronecker(la, lb, lc)
                 if g < a.gmin or g > a.gmax: continue
                 if a.concmax:
-                    dd = [g * dim_schur(l, n) for l, n in zip((la, lb, lc), ns)]
-                    tot = math.prod(dim_schur(l, n) for l, n in zip((la, lb, lc), ns)) * g
-                    if min(dd) <= g or math.prod(min(x, tot // x) for x in dd) > a.concmax: continue
+                    dd = [dim_schur(l, n) for l, n in zip((la, lb, lc), ns)]
+                    tot = math.prod(dd)
+                    conc = [min(x, tot // x) for x in dd]
+                    if min(conc) < max(2, a.concmin) or math.prod(conc) > a.concmax: continue
                 lams.append((la, lb, lc))
 def gridsize(lam):
     return [min(dim_schur(l, n) + a.extra, a.Nmax) for l, n in zip(lam, ns)]
-lams.sort(key=lambda lam: kronecker(*lam) * math.prod(gridsize(lam)))
+def concprod(lam):
+    dd = [dim_schur(l, n) for l, n in zip(lam, ns)]; tot = math.prod(dd)
+    return kronecker(*lam) * math.prod(min(x, tot // x) for x in dd)
+lams.sort(key=concprod if a.concmax else (lambda lam: kronecker(*lam) * math.prod(gridsize(lam))))
 ks = [int(x) for x in a.k.split(',')]
 places = a.place.split(',')
 print('# scan %s d=%d q=%d cap=%d k=%s dpmax=%d/%d places=%s Nmax=%d seed=%d P=%d  (%d components)' % (
@@ -124,7 +129,7 @@ for lam in lams:
                         rq = flat_rank(Tq, sp, mask)
                         if rq < min(dm, cd):
                             rh = flat_rank(get(q + 1)[0], sp, mask)
-                            rl = flat_rank(get(q - 1)[0], sp, mask) if (rq < rh or min(dm, cd) <= 600) else '.'
+                            rl = flat_rank(get(q - 1)[0], sp, mask) if (rq < rh or min(dm, cd) <= 300) else '.'
                             rk = [rl, rq, rh]
                             if rq == rh and a.generic: rk.append('gen=%d' % flat_rank(get('gen')[0], sp, mask))
                         else:

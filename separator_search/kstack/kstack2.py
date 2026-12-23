@@ -58,6 +58,20 @@ def koszul_from(Z, pk):
             K[i * nB:(i + 1) * nB, j * nC:(j + 1) * nC] = Z[k] if sign > 0 else (p - Z[k]) % p
     return K
 
+def compress(K):
+    """K or a random compression with the same rank w.h.p.: K S (S random C x (R+4)) when C > 1.3 R, S K when R > 1.3 C.
+    Exact mod p (blocks of 8192 terms: 8192 p^2 < 2^53)."""
+    R, C = K.shape
+    if C > 1.3 * R: A, side = K, 0
+    elif R > 1.3 * C: A, side = K.T, 1
+    else: return K
+    R, C = A.shape
+    S = np.random.default_rng().integers(0, p, (C, R + 4)).astype(np.float64)
+    out = np.zeros((R, R + 4))
+    for a in range(0, C, 8192):
+        out += A[:, a:a + 8192] @ S[a:a + 8192]; np.fmod(out, p, out=out)
+    return np.ascontiguousarray(out)
+
 def project(Y, M):
     """M (m, nA) @ Y (nA, nB, nC) mod p, exact (blocks of 2^15 terms)."""
     nA = Y.shape[0]; out = np.zeros((M.shape[0],) + Y.shape[1:], dtype=np.float64)
@@ -156,7 +170,8 @@ def analyse(lam, ns, ranks, ckpath):
                     Z = Z if M is None else project(Z, M)
                     Ks.append(koszul_from(np.ascontiguousarray(Z), pk))
                 K = np.vstack(Ks) if kind == 'V' else np.hstack(Ks); del Ks
-            CK[tn + '|' + kname(k)] = [int(modrank(K, overwrite=True)), K.shape[0], K.shape[1]]; del K
+            shape = K.shape; K = compress(K)
+            CK[tn + '|' + kname(k)] = [int(modrank(K, overwrite=True)), shape[0], shape[1]]; del K
             save()
         del Y4
     lo, hi = 'r%d' % ranks[0], 'r%d' % ranks[1]

@@ -31,8 +31,20 @@ kz555d7 dropped all its stacked-place lines of g>=2 components and recomputes th
 - d=6 (222|222|3111) gen Koszul p=2 on B, m=(46,11,70) 3850x7590: 3780/3850 (r=7/8) for seeds 11, 12 and PRIME=524269.
 - d=6 (3111|3111|51) gen Koszul p=1 on B, m=(70,11,350) 3850x3850: 3553/3850 for seeds 11, 12 and PRIME=524269.
 
-## Progress
-(see below, updated with each push)
+## Result (final, 2026-12-24 19:00 UTC, ~12 h): NO separator, no 8|9 and no 9|10
+- 258 of 297 d=7 components finished (all 26 priority extensions of the d=6 hits + the 232 cheapest others),
+  ~10000 flattenings (logs/d7_w0..3.log, logs/summary.txt).  39 largest components left (remaining.txt; dims 540-840,
+  g up to 9, e.g. (421|421|421), (52)^3, (511)^3).
+- EVERY flattening is full at r=8 except ~400 CONSTANT structural deficits (same rank at r=8, 9, 10, e.g.
+  (31111|31111|511) gen Koszul p=1 on B 1725x1575: 1400/1400/1400; these come from det-twisted small factors
+  (31111) = S^2 (x) det, (22111) = Lambda^2 (x) det, and from Z factor ranks < dim).  No rank increase between r=8, 9, 10
+  anywhere => no K(8)>0 and no K(9)>0 in this family at d=7.
+- The degree law does NOT continue by "one box per factor": probe (logs/probe_q6.log, gen, Koszul only, q=6):
+  (2221|2221|4111) and (2221|2221|3211) separate only 6|7, e.g. Koszul p=1 on B m=(27,24,160) 3840x7452:
+  2400 / 3840 (r=6/7); p=2 on B m=(40,9,160) 5760x3360: 3330 / 3360 (r=6/7).  So the d=7 extensions of the d=6
+  7|8 hits are LESS sensitive (6|7) than the d=6 hits themselves.  The only "8|9" signals seen were the big.py bug below.
+- Caveat: for factors with dim > NQ the stored Y4 is pre-quotiented (NQ 150-400 for the big components), so on those
+  components the plain factor is not quite its full concise dimension (lesson (1)); affects mostly the largest comps.
 
 ## Restart
     cd /home/user/kzrun && for w in 0 1 2 3; do nohup setsid ./worker.sh $w > /dev/null 2>&1 & done

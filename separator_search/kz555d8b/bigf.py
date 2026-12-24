@@ -218,7 +218,7 @@ if __name__ == '__main__':
             Zq = stack3(Y4(q), s, coeffs); nz0 = Zq.shape
             # true dims (flattening ranks at q+1) and generic projection to them
             Zh = stack3(Y4(q + 1), s, coeffs)
-            fr = [fastrank.rank2(np.moveaxis(Zh, i, 0).reshape(nz0[i], -1), P) for i in range(3)]
+            fr = [fastrank.rank2(np.array(np.moveaxis(Zh, i, 0).reshape(nz0[i], -1), dtype=np.float64), P) for i in range(3)]
             Q0 = [rng.integers(0, P, (fr[i], nz0[i])) if fr[i] < nz0[i] else None for i in range(3)]
             def Z(r, _s=s, _Q0=Q0):
                 if r == 'gen': return rng.integers(0, P, tuple(fr)).astype(np.float64)

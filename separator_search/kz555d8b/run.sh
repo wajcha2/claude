@@ -9,6 +9,6 @@ L0=/home/user/kzrun/scan_w$W.log; [ $C = koszul ] && LOG=/home/user/kzrun/scanK_
 touch $L0
 for i in 1 2 3 4 5 6 7 8; do
 timeout 6900 python3 bigf.py 5,5,5 8 9 --lams "$(cat $HERE/lams_w$W.txt)" --resume $LOG:$L0 --cfgs $C \
-  --S 6000 --S2 12000 --E 1e8 --minside 1000 --maxwedge 2 --maxdpmulti 1 --dpmax 3 --lo 0 --climb 9 >> $LOG 2>&1
+  --S ${S:-4000} --S2 ${S2:-8000} --E 1e8 --minside 1000 --maxwedge 2 --maxdpmulti 1 --dpmax 3 --lo 0 --climb 9 >> $LOG 2>&1
 [ $(cat $LOG $L0 | grep -c "#END") -ge $(tr ';' '\n' < $HERE/lams_w$W.txt | grep -c .) ] && break
 done

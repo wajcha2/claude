@@ -38,11 +38,29 @@ Agent kz555d8a (Opus), started 2026-12-24 07:10 UTC, 4 workers (OPENBLAS_NUM_THR
   factors (e.g. (22211|22211|3221) V1:{1}+1;V2:{1}+1 m=(10,5,59) 5450 at r=8,9,10), identical at r=8,9,10.
 - Comparison: kz555d7 (d=7, 117/297 components at 13:40) also has no 8|9; the "one level per degree" law of
   big555 (d=5 6|7, d=6 7|8) does not continue for this flattening family at d=7 or d=8 near the d=6 hits.
-### Phase 2 (two-factor wedges dp=(1,1) + stacks M->factor 0/1/2 for g>=2), from 15:40, running
-see the end of this file.
+### Phase 2 (two-factor wedges dp=(1,1) on gen + all k=1 configs in stacked places M->factor 0/1/2 for g>=2): 15:40-18:40, PARTIAL
+- 1811 new flattenings (gen 214, place 0: 573, place 1: 532, place 2: 492), 39 of 98 components complete
+  (all g=1 ones are complete since phase 0/1), with the fixed (copying) big.py.
+- No separator, no 8|9: every non-full line has the SAME rank at r=8, 9, 10 (structural constant deficits, mostly
+  two-factor wedges involving the 10/15-dim (22211)/(2222) factors or the 5-dim quotient of a wedged factor).
+- Left (59 components, list in run/p2_left.txt): stacked places and gen two-factor wedges of the remaining g>=2
+  components (the heavier half of the list) + the 3 giants of phase 1.
+
+## Summary (final, 2026-12-24 18:40 UTC)
+NO separator.  On the 98 d=8 components next to the d=6 7|8 hits (each factor = hit factor + 2 boxes):
+all ~1000 single-factor Koszul flattenings (p=1,2,3, rule-(1) orientation, plain small-side factors full, factors up
+to dim 2000 not pre-quotiented) have FULL rank at r=9 (so K(9)=0, and these do not even give 8|9), and ~1800 two-factor
+wedge / stacked flattenings show only r-independent deficits.  The degree law (d=5 6|7, d=6 7|8) does not extend to d=8
+for these components; kz555d7 sees no 8|9 at d=7 either (as of 13:40).
+Speedups worth reusing: iso4fast.py (Y4 one network + cheapest fillings, 20-90x on big components) and the
+'fr at q first' shortcut in big.py (skips Y4(q+1) when Z is concise at q).
+
+
 
 ## Restart
     mkdir -p /home/user/kzrun && cp separator_search/kz555d8a/run/* /home/user/kzrun/ && cp separator_search/kz555d8a/logs/*.log /home/user/kzrun/
+    # needs a clone of wajcha2/claude at /home/user/repo on branch claude/project-thread-f3jfns (run.sh cds there)
     cd /home/user/kzrun && for w in 0 1 2 3; do (setsid nohup ./keep1.sh $w > /dev/null 2>&1 < /dev/null &); done   # phase 1
-    # phase 2 (all configs, resumes from w$w.log and skips keys already in p1_w$w.log): ./keep.sh $w with RES extended
+    # phase 2 (remaining): cd /home/user/kzrun && for w in 0 1 2 3; do (setsid nohup ./keep2.sh $w > /dev/null 2>&1 < /dev/null &); done
+    #   (PH2=1 run.sh: log p2_wN.log, resumes from p2_wN.log + phase-1 keys + gen lines of wN.log; chunks of 30000 s)
     python3 summ.py      # summary: END count, non-full lines, VAR = rank changes between r=8,9,10

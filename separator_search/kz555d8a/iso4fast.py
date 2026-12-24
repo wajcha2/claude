@@ -52,8 +52,13 @@ def pick_fills_cheap(lam, ns, rng, vecs_high, g, dims, ncand=None):
     from hwv import random_fillings
     r = vecs_high[0].shape[0]
     ncand = ncand or max(60, 30 * g)
-    cands = [random_fillings(rng, lam) for _ in range(ncand)]
-    cands = [f for _, f in sorted(((fill_cost(f, dims, r, ns), i), f) for i, f in enumerate(cands))]
+    scored = []
+    while True:   # adaptive: keep sampling (up to 6x) while fewer than 3g candidates are cheap (< 3e10 flops)
+        for _ in range(ncand if not scored else 60):
+            f = random_fillings(rng, lam); scored.append((fill_cost(f, dims, r, ns), len(scored), f))
+        if sum(c < 3e10 for c, _, _ in scored) >= 3 * g or len(scored) >= 6 * ncand: break
+    cands = [f for _, _, f in sorted(scored, key=lambda t: (t[0], t[1]))]
+    ncand = len(cands)
     G = tuple(rng.integers(0, stackkk.P, (8, n, n)) for n in ns)
     fills, probes = [], []
     k = 0

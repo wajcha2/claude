@@ -4,7 +4,8 @@ nb*nc columns and re-evaluates the A part for every pair).  Splits the largest p
 intermediate exceeds CAP elements."""
 import numpy as np, opt_einsum as oe
 import hwv_fast
-CAP = 1 << 25
+import os
+CAP = int(os.environ.get("ISO4CAP", 1 << 26))   # kz555d8b: fewer splits (each split re-runs the path search)
 
 def _net(fill, vm, pm):
     sym = oe.get_symbol

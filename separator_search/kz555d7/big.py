@@ -1,4 +1,5 @@
-"""[kz555d7 copy of big555/big.py with the Y4(q+1) in-place corruption fix, see the fr = line]
+"""(copy of big555/big.py; kz555d8a adds the q-1 profile in --climb mode, iso4fast.py: one network with separate
+point indices + cheapest fillings, same Y4 up to GL(g) on the multiplicity space)
 LARGE-matrix Koszul / multi-factor-wedge (k=1) flattenings of (stacked) isotypic tensors.  Agent big555, 2026-12-23.
 Y4 = isotypic 4-tensor of component lam of T^{(x)d} (kk455/stackkk.iso4) evaluated on a BASIS of orbit points (EXTRA=0,
 exactly dim points per factor) and then each factor replaced by a generic random quotient (pre-quotient to <= NQ when the
@@ -10,10 +11,11 @@ Order: rank at q first (skip if full), then q+1; '***' if rank(q) < rank(q+1) ->
 usage: python3 big.py ns d q --lams 'lam;lam' [--place gen,0,1,2] [--S 12000] [--E 1.5e8] [--cfgs all|koszul|multi]"""
 import argparse, ast, json, sys, os, math, time, itertools
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'kk455')); sys.path.insert(0, os.path.join(HERE, '..', 'big555'))
+sys.path.insert(0, os.path.join(HERE, '..', 'kk455'))
 from stackkk import *            # sets PRIME everywhere (env PRIME)
 import fastrank
 import hwv_fast
+from iso4fast import iso4_fast, pick_fills_cheap
 
 def kk1_matrix(Z, cfg, mask):
     """k=1 flattening as a C-contiguous (dom x cod) float64 matrix."""
@@ -148,11 +150,11 @@ def build_Y4(lam, fills, vecs, ns, dims, rng, NQ, Qpre):
     """Y4 on a basis grid; factors with dims > NQ pre-quotiented by Qpre[i] (NQ x dim), slice-wise over factor 1."""
     gp = [rng_basis[i] for i in range(3)]
     if all(Q is None for Q in Qpre):
-        return iso4(lam, fills, vecs, tuple(gp))
+        return iso4_fast(lam, fills, vecs, tuple(gp))
     nb = gp[1].shape[0]; out = None
     step = max(1, int(4e6 // (gp[0].shape[0] * gp[2].shape[0])))
     for b0 in range(0, nb, step):
-        Yc = iso4(lam, fills, vecs, (gp[0], gp[1][b0:b0 + step], gp[2]))   # (g, n0, nbc, n2)
+        Yc = iso4_fast(lam, fills, vecs, (gp[0], gp[1][b0:b0 + step], gp[2]))   # (g, n0, nbc, n2)
         for i in (0, 2):
             if Qpre[i] is not None:
                 Yc = np.moveaxis(np.tensordot(Qpre[i].astype(np.float64), np.moveaxis(Yc, i + 1, 0), axes=([1], [0])) % P, 0, i + 1)
@@ -200,7 +202,7 @@ if __name__ == '__main__':
         t0 = time.time()
         rs = [q, q + 1, q - 1, 'q2'] + ([q + 2] if a.hi2 else []) + (list(range(q + 2, a.climb + 2)) if a.climb else [])
         vecs = {r: rvecs(rng, (a.climb or q) if r == 'q2' else r, ns) for r in dict.fromkeys(rs)}
-        fills = pick_fills(lam, ns, rng, vecs[q + 1], g)
+        fills = pick_fills_cheap(lam, ns, rng, vecs[q + 1], g, dims)
         rng_basis = [rng.integers(0, P, (dims[i], ns[i], ns[i])) for i in range(3)]
         NQ = a.NQ
         while g * math.prod(min(x, NQ) for x in dims) > a.ygrid: NQ -= 10
@@ -217,8 +219,12 @@ if __name__ == '__main__':
             s = pl if pl == 'gen' else int(pl)
             Zq = stack3(Y4(q), s, coeffs); nz0 = Zq.shape
             # true dims (flattening ranks at q+1) and generic projection to them
-            Zh = stack3(Y4(q + 1), s, coeffs)
-            fr = [fastrank.rank2(np.array(np.moveaxis(Zh, i, 0).reshape(nz0[i], -1), dtype=np.float64), P) for i in range(3)]   # kz555d7 FIX: copy -- rank2 may eliminate IN PLACE on a transposed view of the cached Y4(q+1) (place 0), corrupting r=q+1 for all stacked places
+            # kz555d8a: flattening ranks of Z at r=q first; if all full they are full at q+1 too (semicontinuity),
+            # which saves building Y4(q+1) when every flattening is full at q
+            fr = [fastrank.rank2(np.array(np.moveaxis(Zq, i, 0).reshape(nz0[i], -1), dtype=np.float64), P) for i in range(3)]
+            if fr != list(nz0):
+                Zh = stack3(Y4(q + 1), s, coeffs)
+                fr = [fastrank.rank2(np.array(np.moveaxis(Zh, i, 0).reshape(nz0[i], -1), dtype=np.float64), P) for i in range(3)]
             Q0 = [rng.integers(0, P, (fr[i], nz0[i])) if fr[i] < nz0[i] else None for i in range(3)]
             def Z(r, _s=s, _Q0=Q0):
                 if r == 'gen': return rng.integers(0, P, tuple(fr)).astype(np.float64)
@@ -269,6 +275,7 @@ if __name__ == '__main__':
                         sep = [r for r in range(q, r_) if out[r] < out[r + 1]]
                         if (a.climb in out) and (a.climb + 1) in out and out[a.climb] < out[a.climb + 1]:
                             out['q2'] = rk('q2')
+                        if a.lo: out[q - 1] = rk(q - 1)   # kz555d8a: profile level q-1 when rank(q) is not full
                     elif out[q] < full:
                         out[q + 1] = rk(q + 1)
                         if a.hi2 and out[q + 1] < full: out[q + 2] = rk(q + 2)

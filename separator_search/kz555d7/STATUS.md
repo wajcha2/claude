@@ -3,7 +3,7 @@
 Agent kz555d7 (Opus), started 2026-12-24 07:05 UTC, own container (4 cores; an orphaned big555 d=6 keep.sh loop also runs here).
 
 ## Scope
-All 297 components (la|lb|lc) of T^{(x)7}, T in C^5(x)C^5(x)C^5, with kz555d7/big.py (= big555/big.py + the fix below; first 50 min with the buggy version, stacked lines redone):
+All 297 components (la|lb|lc) of T^{(x)7}, T in C^5(x)C^5(x)C^5, with big.py (since 11:10 = kz555d8a copy of big555/big.py: same fix + iso4fast.py fast Y4 + cheapest fillings; big_kz.py = my earlier minimal fix; first 50 min with the buggy big555 version, stacked lines redone):
 k=1 flattenings of Y(T): single-factor Koszul p=1,2,3 on each factor, two-factor wedges dp=(1,1); places gen and
 M merged into factor 0/1/2 for g>=2; both orientations, plain factors on the small side kept full (lesson (1));
 S=4000 (small side), S2=8000, E=1e8, minside 1000.  Rank at r=8 first; if not full climb r=9, 10

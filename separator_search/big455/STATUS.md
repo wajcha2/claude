@@ -30,11 +30,40 @@ cut every factor to tiny quotients (e.g. m=(12,3,26) of (40,60,60)), which by th
 Scanner check on 444 d=6 (3111|222|222) (logs/cal444_d6.log, smax 1500): 17 separating k=1 flattenings found, incl.
 3-wedge V0+1,V1+1,V2+1 m=(10,4,8) 1440x1680 1296/1320 and V0:{1}+2;V2:{1}+1, V1+1;V2+1 1000x2025 879/955.
 
-## Runs (455, q = 8: rank at r=8, then r=9 if r=8 is not full; logs/*.log; summary: python3 summ.py logs/X.log)
-- d5: all 82 d=5 components (g=2: placements gen,0,1,2), k=1 configs: 1 wedge dp 1,2; 2 wedges dp in {1,2}^2;
-  3 wedges dp (1,1,1); all masks with J/I of a wedged block on opposite sides; both orientations; smax 3000, ent 3e7.
-  Stopped at 23:05 after 57 components (cost order); the remaining 25 components were done single-wedge only (d5k1,
-  smax 6000).  d=5 COMPLETE: 4686 + 892 flattenings, 0 hits.  Y-special (rank(8)=rank(9) < random tensor of the shape)
-  only where the wedged factor is 4-dim ((2111) on C^4), and those saturate at r=6 (one.py: 454/489/489/489/489, gen 504).
-- d6k1: all 250 d=6 components (g>=2: gen,0,1,2), single-wedge Koszul dp 1,2, both orientations, smax 6000, ent 6e7.
-- d7k1: d=7 (639 components, cost order), single-wedge, smax 4000 (started ~00:00 UTC, partial).
+## Runs (455, q = 8: rank at r=8, then r=9 only if r=8 is below the small side; logs/*.log; summary: python3 summ.py logs/X.log)
+Families: k=1, one wedge dp in {1,2} on each factor (all masks with J/I of the wedged block on opposite sides, both
+orientations); d5 additionally 2 wedges (dp in {1,2}^2) and 3 wedges (1,1,1).  g >= 2: placements gen,0,1,2 (stacked).
+| log | components | flattenings | small side max | hits |
+| d5 (k=1 1/2/3 wedges) | 57 of 82 (cost order) | 4686 | 3000 | 0 |
+| d5k1 (1 wedge)        | remaining 25 -> d=5 COMPLETE | 892 | 6000 | 0 |
+| d6k1 (1 wedge)        | 234 of 250 COMPLETE except 16 skipped (Y4 grid cost > 2e7: (42|411|411), (42|321|411), (42|51|51), (42|42|51), (321|321|411), (321|42|42), (321|321|42), (51|321|321), (51|51|51), (51|42|51), (51|42|42), (411|321|321), (321|321|321), (42|321|42), (42|321|321), (42|42|42)) | 9722 | 6000 | 0 |
+| d7k1 (1 wedge)        | 274 of 639 (cost order) | 13859 | 4000 | 0 |
+| d8k1 (1 wedge)        | 175 of 1578 (cost order) | 6770 | 3000 | 0 |
+Total ~36000 flattenings, NO 8|9 separator.
+
+Y-special flattenings (rank(8) = rank(9) < rank of a random tensor of the concise shape): 221, all with the wedge
+on a small factor (4-, 5-, 6-, 10-, 15-, 20-dim: S_{2111}C^4, S_{21111}C^5, S_{2211}C^4, S_{22111}C^5, S_{31111}C^5,
+stacked 2x10) or the known (8|22211|22211) family (800/800 vs 900, as kk455).  Profiles checked (one.py, r=5/6..9, gen):
+  (2111|2111|5) V1+1 m=(2,24,21): 454/489/489/489/489, gen 504 (saturated from r=6)
+  (222|222|6) V0+1 m=(9,50,204): 980/1610/1610/1610, gen 1800 (r=6..9; saturated from r=7)
+  (511|31111|31111) V2+1 m=(94,14,15): 0/450/1200/1200/1200, gen 1410 (saturated from r=7)
+  (2221|421|511) V0+1 m=(4,400,272): 1160/1260/1260/1260, gen 1600 (saturated from r=7)
+  (511|22111|31111) place 1, V1+1 m=(96,20,11): 720/1455/1510/1510, gen 1920 (r=6..9): separates 7|8, saturated at 8.
+So these flattenings see rank <= 7 (or <= 6) structure but are blind between 8 and 9.
+
+## Hits
+None.
+
+## Conclusions / what remains
+- The plain-factor rule matters (444 calibration) and the scanner finds every known 444 Koszul-of-isotypic separator
+  (d=5 and the d=6 family, incl. multi-wedge), but for 455 r8|9 no k=1 flattening (single wedge for d=5..8, multi-wedge
+  for most of d=5) separates; deficient flattenings have rank(8) = rank(9) (usually = the structural/generic rank).
+- Not done: d=6 16 big g>=2/large-dim components (grid cost), d=7 365 and d=8 1403 costlier components (single wedge),
+  multi-wedge for d>=6, sides > 6000 (fastrank handles 8000^2 in ~12 s; memory was the limit on the shared machine).
+
+## Restart (resumes from the logs' #END lines)
+    cd separator_search/big455 && nohup setsid sh run.sh d7k1 4,5,5 7 8 --smax 4000 --ent 4e7 --nwedge 1 >/dev/null 2>&1 &
+    cd separator_search/big455 && nohup setsid sh run.sh d8k1 4,5,5 8 8 --smax 3000 --ent 3e7 --nwedge 1 >/dev/null 2>&1 &
+(run.sh writes /home/user/big455_run/NAME.log; copy the logs there first: cp logs/d7k1.log /home/user/big455_run/.)
+Single profile: python3 one.py 4,5,5 'lam' place 'cfg' 'm0,m1,m2' mask r1,r2,.. [seed] [Nmax]
+Verification of a hit: same one.py with seeds 11,12 and PRIME=524269.

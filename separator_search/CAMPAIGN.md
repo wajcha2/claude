@@ -35,3 +35,6 @@ See the table at the end; agents append their final line there.
 
 ## Wave 3 (2026-12-24): follow the 555 degree law -- Koszul of isotypic tensors at d=7 (expect 8|9) and d=8 (expect 9|10)
 | kz455 | 455 Koszul-of-isotypic degree law (d=6 analogues, d=7/d=8 neighbour families, all configs incl. stacks with fixed big.py) + big455 d7/d8 queues | no 8|9. 455 d=6 gives 7|8 ((222|222|3111) V1+1 3493/3500), but at d=7/8 the neighbours only reach 7|8 with deficits 8/1/3 and d=8 is mostly full at r=7: the law stops at the classical 7|8. big455 queues now d7 392/639, d8 385/1578; restart: separator_search/kz455/STATUS.md |
+| kz555d7 / kz555d8a / kz555d8b / kz455 (wave 3) | Koszul + 2-factor wedges of isotypic tensors near the 555 d=6 7|8 hits: 555 d=7 258/297, d=8 98 neighbours; 455 d=6..8 families | no 8|9, no 9|10. The "one level per degree" law breaks: neighbours of the hits are LESS sensitive (d=7 neighbours give 6|7). Stacked-place bug in big555/big.py (in-place rank2 on cached Y4(q+1)) fixed in kz555d8a/big.py, affected lines recomputed |
+
+## Wave 4 (2026-12-24): 455 singles/stacks at d=11, 12 (never run for 455), screened promising lists

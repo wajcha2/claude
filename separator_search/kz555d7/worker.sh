@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: worker.sh W ; resumable d=7 q=8 climb (ranks at r=8,9,10) scan of lams_wW.txt; relaunches 7000 s chunks
 W=$1
-cd /home/user/kz555d7/separator_search/big555
+cd /home/user/kz555d7/separator_search/kz555d7
 export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 LOG=/home/user/kzrun/d7_w$W.log
 N=$(tr ';' '\n' < /home/user/kzrun/lams_w$W.txt | grep -c .)

@@ -4,7 +4,7 @@ nb*nc columns and re-evaluates the A part for every pair).  Splits the largest p
 intermediate exceeds CAP elements."""
 import numpy as np, opt_einsum as oe
 import hwv_fast
-CAP = 1 << 25
+CAP = 1 << 26
 
 def _net(fill, vm, pm):
     sym = oe.get_symbol
@@ -32,14 +32,18 @@ def iso4_fast(lam, fills, vecs, gpts):
     return np.stack([_eval(f, vm, pm) for f in fills]).astype(np.float64) % hwv_fast.p
 
 def fill_cost(fill, dims, r, ns=(5, 5, 5)):
-    """opt_einsum flop estimate of _net for one filling (dummy zero-stride arrays, nothing computed)."""
+    """flop estimate of _eval for one filling INCLUDING the point-index splitting while the largest intermediate
+    exceeds CAP (dummy zero-stride arrays, nothing computed): 2^k * flops of the sliced network."""
     from math import comb
+    dims = list(dims); mult = 1
     vm = [{l: np.broadcast_to(0., (comb(ns[t], l),) + (r,) * l) for l in range(1, ns[t] + 1)} for t in range(3)]
-    pm = [{l: np.broadcast_to(0., (dims[t], comb(ns[t], l))) for l in range(1, ns[t] + 1)} for t in range(3)]
-    ops, out = _net(fill, vm, pm)
-    eq = ','.join(i for i, _ in ops) + '->' + out
-    _, info = oe.contract_path(eq, *[A.shape for _, A in ops], shapes=True, optimize='auto-hq')
-    return float(info.opt_cost)
+    while True:
+        pm = [{l: np.broadcast_to(0., (dims[t], comb(ns[t], l))) for l in range(1, ns[t] + 1)} for t in range(3)]
+        ops, out = _net(fill, vm, pm)
+        path, info = hwv_fast.find_path(ops, out, CAP, 'auto-hq')
+        if hwv_fast.largest_intermediate(ops, out, path) <= CAP or max(dims) <= 1:
+            return float(info.opt_cost) * mult
+        t = int(np.argmax(dims)); dims[t] = (dims[t] + 1) // 2; mult *= 2
 
 def pick_fills_cheap(lam, ns, rng, vecs_high, g, dims, ncand=None):
     """like stackkk.pick_fills (g fillings with independent probes), but candidates tried in order of increasing

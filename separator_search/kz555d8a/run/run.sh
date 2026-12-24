@@ -9,4 +9,4 @@ export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 LOG=/home/user/kzrun/$NAME.log; RES=$LOG; EXTRA=""
 [ -n "$PH2" ] && RES="$LOG:/home/user/kzrun/p1_${NAME#p2_}.log:/home/user/kzrun/${NAME#p2_}_gen.log"
 [ -n "$PH1" ] && { EXTRA="--cfgs koszul --place gen"; RES="$LOG:/home/user/kzrun/${NAME#p1_}.log"; }
-timeout 7000 python3 big.py 5,5,5 8 9 --lams "$(cat $LF)" --resume $RES --S 6000 --S2 12000 --E 7e7 --minside 1000 --maxwedge 2 --maxdpmulti 1 --dpmax 3 --lo 1 --climb 9 --ygrid 4e7 --NQ 2000 $EXTRA "$@" >> $LOG 2>&1
+timeout 30000 python3 big.py 5,5,5 8 9 --lams "$(cat $LF)" --resume $RES --S 6000 --S2 12000 --E 7e7 --minside 1000 --maxwedge 2 --maxdpmulti 1 --dpmax 3 --lo 1 --climb 9 --ygrid 4e7 --NQ 2000 $EXTRA "$@" >> $LOG 2>&1

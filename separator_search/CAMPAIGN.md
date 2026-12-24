@@ -28,3 +28,9 @@ dir 2 target (332|3221) 663/675.
 See the table at the end; agents append their final line there.
 | partial | generic k-dim partial multiplicity stacks (H and V, all k=1..g), 455 d6-9, 555 d6-8, g>=3, pruned by sweep logs | 662 k-profiles: no separation, no near-miss (r and r+1 profiles identical for every k); 455 d8 rest 23 and d9 V queues partly left; restart: bash separator_search/partial/launch.sh |
 | kstack | Koszul flattenings of stacked isotypic tensors (W/V/H, p=1,2), 455 r8|9 stacked d5-7 + g=1 d4-5, 555 size-skipped d5-7 components, 444 control | no separator: 455 stacked d5 4/4, d6 51/52, d7 135/269; g1 d4 28/28, d5 82/82; 555 skipped list 48/108; keys saturate at r, best near-misses r-1|r (455 d7 W101 2400/2484/2484); 444 stacked gives 5|6 only; restart: separator_search/kstack/STATUS.md |
+| v455c | 455 d=9 V-stacks, slices 2,5,8,11 of 12 | 389 of 764 components, no separator (VN rank equal on r=8/9 everywhere); ~375 left (heavy); restart: separator_search/v455c/STATUS.md |
+| kk455 / kk555 | Kronecker-Koszul (k<=2) of stacked isotypic tensors, small quotients | no separator; small quotients make Y(T) look generic (constant ranks); near-misses 6|7, 7|8 only |
+| commcov | flattenings of the level-1 commutator covariant C(T) and words in X, C | no separator; linear flattenings of C capped at generic rank <= (10/3) dim G < 4 dim G (observed) |
+| big455 / big555 | large-matrix Koszul and multi-factor wedges of isotypic tensors (fastrank.py, ~11 s for 6000^2) | no 8|9 / 9|10. NEW 555 7|8 separators at d=6: (222|222|3111) Koszul p=2 on B 3780/3850, (3111|3111|51) p=1 on B 3553/3850. Rule: a Koszul defect K(r) is intrinsic; it shows only if the plain factor on the SMALLER side keeps its full dimension. 555 sensitivity grows ~1 level per degree: d=5 6|7, d=6 7|8 |
+
+## Wave 3 (2026-12-24): follow the 555 degree law -- Koszul of isotypic tensors at d=7 (expect 8|9) and d=8 (expect 9|10)

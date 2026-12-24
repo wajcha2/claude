@@ -63,11 +63,11 @@
 | d9_455_dir0_E_p5 | 2628 | 0 | 0 | 0 | yes | 560598 |
 | d9_455_dir1_B_p5_mid3_all | 11 | 9 | 298 | 0 | yes | 109055 |
 | d9_555_B_p5_mid3_all | 3 | 3 | 2 | 0 | no | 15913 |
-| d9_555_E_emax1e8 | 7 | 0 | 0 | 0 | no | 7597 |
+| d9_555_E_emax1e8 | 10 | 0 | 0 | 0 | no | 11315 |
 | d9_455_dir1_E_emax1e8 | not started | | | | | |
 | d9_555_B_big | 99 | 57 | 0 | 0 | no | 298535 |
 | d9_455_dir1_B_big | 75 | 46 | 0 | 0 | no | 226783 |
-| d9_455_dir0_E_trim5 | 1136 | 0 | 0 | 0 | no | 28454 |
+| d9_455_dir0_E_trim5 | 1151 | 0 | 0 | 0 | no | 31460 |
 | d9_455_dir0_E_trim4 | 1414 | 0 | 0 | 0 | yes | 19845 |
 
 family B, aux 1, not saturated at the lower rank: 1097 lattices (gap = size bound - lower-rank value; values lower/higher rank)

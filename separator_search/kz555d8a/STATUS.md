@@ -26,8 +26,20 @@ Agent kz555d8a (Opus), started 2026-12-24 07:10 UTC, 4 workers (OPENBLAS_NUM_THR
 - (222|222|3111) gen Koszul p=2 on B m=(46,11,70) 3850x7590: r=7 3780 (2nd tensor 3780), r=8 3850, r=6 2120.
 - (3111|3111|51) gen Koszul p=1 on B m=(70,11,350) 3850x3850: r=7 3553 (3553), r=8 3850, r=6 2035.
 
-## Results (running)
-see the table below (updated at each push).
+## Results
+### Phase 1 (single-factor Koszul p=1,2,3 on each factor, generic functional, both orientations): DONE 2026-12-24 15:40
+- 95 of 98 components (all except the three giants ((4211|4211|62), (4211|4211|521), (4211|422|422)), g=5..13,
+  dims 450x450x1440-ish: their Y4 needs factor pre-quotients far below the concise dimension, which rule (1) says
+  kills the effect; stopped after ~1 h of Y4 building each).
+- ~1000 Koszul flattenings (logs p1_w*.log + the gen lines of w*.log), sides 1000..6000 (big side <= 12000):
+  EVERY flattening has FULL rank already at r=9.  No 9|10, and (since K(r) is decreasing) also no 8|9 among them at
+  r=9-full ones; the r=8 profile was only computed when r=9 was not full (never, in phase 1).
+- Only non-full lines anywhere: constant structural deficits of two-factor wedges on the 10/15-dim (22211)/(2222)
+  factors (e.g. (22211|22211|3221) V1:{1}+1;V2:{1}+1 m=(10,5,59) 5450 at r=8,9,10), identical at r=8,9,10.
+- Comparison: kz555d7 (d=7, 117/297 components at 13:40) also has no 8|9; the "one level per degree" law of
+  big555 (d=5 6|7, d=6 7|8) does not continue for this flattening family at d=7 or d=8 near the d=6 hits.
+### Phase 2 (two-factor wedges dp=(1,1) + stacks M->factor 0/1/2 for g>=2), from 15:40, running
+see the end of this file.
 
 ## Restart
     mkdir -p /home/user/kzrun && cp separator_search/kz555d8a/run/* /home/user/kzrun/ && cp separator_search/kz555d8a/logs/*.log /home/user/kzrun/

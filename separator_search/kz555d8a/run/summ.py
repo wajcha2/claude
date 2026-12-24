@@ -1,5 +1,5 @@
 import json,re,glob,sys
-for f in sorted(glob.glob('/home/user/kzrun/w*.log')+glob.glob('/home/user/kzrun/p1_*.log')):
+for f in sorted(glob.glob('/home/user/kzrun/w*.log')+glob.glob('/home/user/kzrun/p1_*.log')+glob.glob('/home/user/kzrun/p2_*.log')):
     L=open(f).read().splitlines(); n=0; nf=[]; var=[]
     for l in L:
         m=re.search(r' (\d+)x(\d+) ranks (\{.*?\})',l)

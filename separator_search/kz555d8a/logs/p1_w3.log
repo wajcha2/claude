@@ -269,3 +269,45 @@ lam ((4, 2, 1, 1), (5, 1, 1, 1), (6, 2)) | gen | V0:{1}+1; V1:{1}; V2:{1} m=(22,
 lam ((4, 2, 1, 1), (5, 1, 1, 1), (6, 2)) | gen | V0:{1}+2; V1:{1}; V2:{1} m=(7, 270, 270) mask 0110 5670x9450 ranks {"9": 5670} (22s)
 lam ((4, 2, 1, 1), (5, 1, 1, 1), (6, 2)) | gen | V0:{1}+2; V1:{1}; V2:{1} m=(7, 270, 270) mask 0101 5670x9450 ranks {"9": 5670} (21s)
 #END ((4, 2, 1, 1), (5, 1, 1, 1), (6, 2)) (849s)
+#COMP ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) g=8 dims=(210, 450, 1440) NQ=170 Y4=(8, 170, 170, 170) (2941s)
+#PLACE gen Z=(170, 170, 170)
+lam ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) | gen | V0:{1}; V1:{1}; V2:{1}+1 m=(170, 18, 35) mask 0110 10710x5950 ranks {"9": 5950} (19s)
+lam ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) | gen | V0:{1}; V1:{1}; V2:{1}+1 m=(18, 170, 35) mask 0101 5950x10710 ranks {"9": 5950} (18s)
+lam ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) | gen | V0:{1}; V1:{1}; V2:{1}+2 m=(170, 170, 8) mask 0110 9520x4760 ranks {"9": 4760} (11s)
+lam ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) | gen | V0:{1}; V1:{1}; V2:{1}+2 m=(170, 170, 8) mask 0101 4760x9520 ranks {"9": 4760} (13s)
+lam ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) | gen | V0:{1}; V1:{1}+1; V2:{1} m=(170, 35, 18) mask 0101 10710x5950 ranks {"9": 5950} (20s)
+lam ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) | gen | V0:{1}; V1:{1}+1; V2:{1} m=(18, 35, 170) mask 0011 5950x10710 ranks {"9": 5950} (21s)
+lam ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) | gen | V0:{1}; V1:{1}+2; V2:{1} m=(170, 8, 170) mask 0101 9520x4760 ranks {"9": 4760} (18s)
+lam ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) | gen | V0:{1}; V1:{1}+2; V2:{1} m=(170, 8, 170) mask 0011 4760x9520 ranks {"9": 4760} (16s)
+lam ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) | gen | V0:{1}+1; V1:{1}; V2:{1} m=(35, 170, 18) mask 0110 5950x10710 ranks {"9": 5950} (29s)
+lam ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) | gen | V0:{1}+1; V1:{1}; V2:{1} m=(35, 18, 170) mask 0101 5950x10710 ranks {"9": 5950} (26s)
+lam ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) | gen | V0:{1}+2; V1:{1}; V2:{1} m=(8, 170, 170) mask 0110 4760x9520 ranks {"9": 4760} (16s)
+lam ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) | gen | V0:{1}+2; V1:{1}; V2:{1} m=(8, 170, 170) mask 0101 4760x9520 ranks {"9": 4760} (16s)
+#END ((3, 3, 1, 1), (4, 2, 1, 1), (5, 2, 1)) (3165s)
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287
+# big555 (5, 5, 5) d=8 q=9 S=6000 S2=12000 E=7e+07 places=gen cfgs=koszul seed=1 P=524287

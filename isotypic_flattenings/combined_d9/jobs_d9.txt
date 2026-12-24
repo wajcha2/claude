@@ -226,6 +226,15 @@ d9_555_B_p5_mid3_all @8.5 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources patt
 # is a symmetry of the secant varieties, so a target (nu, mu) has the same members, sizes and ranks as (mu, nu) (all 1337
 # mirror pairs in the d9 logs of these formats agree; dir 1 pairs differ, as expected).  The job skips (nu, mu) once (mu, nu)
 # is done (in this part or an earlier one).  Not for dir 1 (target C^4 (x) C^5).  Jobs were stopped (SIGTERM) and resumed.
+# 2026-12-24 10:40: d9_455_dir0_E_trim4 finished 10:28 with every grid of its 1414 components tested (none above emax 4e7), and
+# d9_455_dir1_E_p5 finished 07:23, so two cores idle (d9_455_dir0_E_trim5 has ~160 components left).  The family E grids still
+# untested are those above emax in the 5x5x5 and 4x5x5 dir-1 runs (113446 grids in 1817 components, 73880 in 1177).  A pass
+# with --emax 1e8 (trimmed; RSS ~ matrix size, about 1.2 GB at 4e7 and 1.6 GB at 6e7, so ~2.5..3 GB) over only those
+# components: logs/resume/complete_*.log list the components that had every grid tested, so --resume skips them.  Placed
+# before the big jobs so that the 2 GB rule for jobs behind a memory-blocked one does not hold them; the second starts when
+# d9_455_dir0_E_trim5 ends (8.5 + 2.5 + 2.5 = 13.5).
+d9_555_E_emax1e8 @2.5 | 5 9 9,10 --fam E --sources pattern:5 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_555.log
+d9_455_dir1_E_emax1e8 @2.5 | 4,5,5 9 8,9 --dir 1 --fam E --sources pattern:5 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_455_dir1.log
 d9_555_B_big @5 | 5 9 9,10 --fam B --aux 1 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 25000 --skip-mirror
 d9_455_dir1_B_big @8 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 25000
 # 2026-12-24 05:05: d9_455_dir0_E_p5 finished 04:55 (no separation), leaving two cores idle (the two big jobs need ~12 GB).  It ran

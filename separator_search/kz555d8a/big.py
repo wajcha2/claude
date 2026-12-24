@@ -1,4 +1,5 @@
-"""(copy of big555/big.py; kz555d8a adds the q-1 profile in --climb mode)
+"""(copy of big555/big.py; kz555d8a adds the q-1 profile in --climb mode, iso4fast.py: one network with separate
+point indices + cheapest fillings, same Y4 up to GL(g) on the multiplicity space)
 LARGE-matrix Koszul / multi-factor-wedge (k=1) flattenings of (stacked) isotypic tensors.  Agent big555, 2026-12-23.
 Y4 = isotypic 4-tensor of component lam of T^{(x)d} (kk455/stackkk.iso4) evaluated on a BASIS of orbit points (EXTRA=0,
 exactly dim points per factor) and then each factor replaced by a generic random quotient (pre-quotient to <= NQ when the
@@ -14,6 +15,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'kk455'))
 from stackkk import *            # sets PRIME everywhere (env PRIME)
 import fastrank
 import hwv_fast
+from iso4fast import iso4_fast, pick_fills_cheap
 
 def kk1_matrix(Z, cfg, mask):
     """k=1 flattening as a C-contiguous (dom x cod) float64 matrix."""
@@ -148,11 +150,11 @@ def build_Y4(lam, fills, vecs, ns, dims, rng, NQ, Qpre):
     """Y4 on a basis grid; factors with dims > NQ pre-quotiented by Qpre[i] (NQ x dim), slice-wise over factor 1."""
     gp = [rng_basis[i] for i in range(3)]
     if all(Q is None for Q in Qpre):
-        return iso4(lam, fills, vecs, tuple(gp))
+        return iso4_fast(lam, fills, vecs, tuple(gp))
     nb = gp[1].shape[0]; out = None
     step = max(1, int(4e6 // (gp[0].shape[0] * gp[2].shape[0])))
     for b0 in range(0, nb, step):
-        Yc = iso4(lam, fills, vecs, (gp[0], gp[1][b0:b0 + step], gp[2]))   # (g, n0, nbc, n2)
+        Yc = iso4_fast(lam, fills, vecs, (gp[0], gp[1][b0:b0 + step], gp[2]))   # (g, n0, nbc, n2)
         for i in (0, 2):
             if Qpre[i] is not None:
                 Yc = np.moveaxis(np.tensordot(Qpre[i].astype(np.float64), np.moveaxis(Yc, i + 1, 0), axes=([1], [0])) % P, 0, i + 1)
@@ -200,7 +202,7 @@ if __name__ == '__main__':
         t0 = time.time()
         rs = [q, q + 1, q - 1, 'q2'] + ([q + 2] if a.hi2 else []) + (list(range(q + 2, a.climb + 2)) if a.climb else [])
         vecs = {r: rvecs(rng, (a.climb or q) if r == 'q2' else r, ns) for r in dict.fromkeys(rs)}
-        fills = pick_fills(lam, ns, rng, vecs[q + 1], g)
+        fills = pick_fills_cheap(lam, ns, rng, vecs[q + 1], g, dims)
         rng_basis = [rng.integers(0, P, (dims[i], ns[i], ns[i])) for i in range(3)]
         NQ = a.NQ
         while g * math.prod(min(x, NQ) for x in dims) > a.ygrid: NQ -= 10

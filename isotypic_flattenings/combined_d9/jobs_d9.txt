@@ -228,3 +228,10 @@ d9_555_B_p5_mid3_all @8.5 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources patt
 # is done (in this part or an earlier one).  Not for dir 1 (target C^4 (x) C^5).  Jobs were stopped (SIGTERM) and resumed.
 d9_555_B_big @5 | 5 9 9,10 --fam B --aux 1 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 25000 --skip-mirror
 d9_455_dir1_B_big @8 | 4,5,5 9 8,9 --dir 1 --fam B --aux 1 --allsub 3 --sources pattern:2 --bmin 6000 --bmax 25000
+# 2026-12-24 05:05: d9_455_dir0_E_p5 finished 04:55 (no separation), leaving two cores idle (the two big jobs need ~12 GB).  It ran
+# without --etrim (started 12-15, before the trimmed samples were used for the lam_1 >= 4 passes), so 109344 of its grids were
+# skipped above emax; d9_455_dir1_E_p5 and d9_555_E_p5/p5b, with --etrim, forced most such grids by saturation or computed them.
+# The same sources (lam_1 = 4, 5; the lam_1 >= 6 ones were re-run by d9_455_dir0_E_trim) again with --etrim, split by lam_1 into
+# two jobs of hint 1.5 (emax 4e7, as d9_555_E_p5b: RSS ~1.2 GB) so that both idle cores work; no --resume needed.
+d9_455_dir0_E_trim5 @1.5 | 4,5,5 9 8,9 --dir 0 --fam E --sources 54;531;522;5211 --no-cache-write --etrim --emax 4e7
+d9_455_dir0_E_trim4 @1.5 | 4,5,5 9 8,9 --dir 0 --fam E --sources 441;432;4311;4221 --no-cache-write --etrim --emax 4e7

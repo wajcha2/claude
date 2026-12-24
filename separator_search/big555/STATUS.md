@@ -48,3 +48,39 @@ large wedge quotients, the other orientation (Lambda^{p+1} side small, plain fac
   the 444 d=6 Landsberg-Manivel (salmon) Koszul separator (3111|222|222), which detects n+2 in both formats.
   The old sweep missed it because with m=6 the Lambda^2 B' (x) C side was the LARGER side (1050 vs 1000).
 - d=6 (3111)^3 Koszul p=1/p=2: big deficits at r=6 (855/3648/3990 at r=5/6/7), none at r=7.
+
+## 555 d=6 scan at q=7 with climb to 10 (logs/s555_d6_q7.log), 2026-12-23 22:40 -> 2026-12-24 05:00
+Settings: all 92 components without a <=5-dim factor, sorted by size; places gen + M merged into factor 0/1/2 for g>=2;
+configs: single-factor Koszul p=1,2,3 and two-factor wedges with dp=1,1 (dp=2 multi-wedges and 3-factor wedges dropped
+after they never showed a deficit: m forced to 3..8); S=4000, big side <= 2*small, both orientations; plain factors on
+the small side full.  Rank at r=7 first (monotone: full at 7 => full at 8, 9, 10); if not full, climb r=8, 9, 10.
+Since K(r) is monotone decreasing, q=7 gives the sensitivity level as well.
+- 67 of 92 components done (~2000 flattenings).  Every flattening is FULL at r=8 except:
+  * 7|8 separators (deficit at r=7, full at r=8):
+    (222|222|3111) gen Koszul p=2 on B, m=(46,11,70) 3850x7590: 3780 / 3850 (r=7/8); p=3 m=(50,9,70) 5880x6300: 5439/5880.
+    (3111|3111|51) gen Koszul p=1 on B, m=(70,11,350) 3850x3850: 3553 / 3850 (r=7/8).
+  * one structural constant deficit: (222|222|6) gen Koszul p=1 on B, m=(46,19,210) 3990x7866: 3940 at r=7,8,9,10.
+- No flattening has rank(9) < full; no 8|9, no 9|10.
+- Earlier passes (S=4000-6000, q=9): d=4 1 component (211)^3 all 1-3-wedge configs full at r=9; d=5 7 components
+  (all g=1 small ones incl. (221)^3, (221|221|311), (2111|2111|311/5/32)) full at r=9 except constant structural
+  deficits of the 24-dim (2111) components (e.g. 3252 at r=8,9,10); probes: d=4, d=5 full at r=7; d=6 first 5 comps full at r=8.
+
+## Conclusion
+No separator.  Large matrices do not help by themselves: the deficit of a k=1 flattening of Y(T) is an intrinsic kernel
+dimension K(r) (same value for m=8, 13, 16 on 444 and for m=52, 75 on 555); what matters is the orientation (kernel side
+small, plain factors on it full).  With the right orientation the old-sweep blind spot gives new 555 separators, but only
+7|8 = n+2 (the level of the Landsberg-Manivel salmon-type separator in 444, which is 6|7 = n+2).  Sensitivity levels
+found: d=4 <= 6, d=5: 6|7 (Koszul of (221)^3, deficits 71/1/0 at r=5/6/7), d=6: 7|8.  Reaching 9|10 needs K(9) > 0,
+i.e. components/flattenings two levels beyond anything seen; the deficit at the last sensitive level is already small.
+
+## Remaining
+- d=6: 25 largest components (dims 280-420, g up to 5) not done; d=7 (297 components) not started; p=3/4 single Koszul
+  only on (222|222|3111).  Suggested next step if continued: d=7/8 components near the two 7|8 hits (factors with
+  4 rows such as 3111, 4111, 2221 paired with rectangular-ish ones), q=8 climb 10.
+
+## Restart
+    cd /home/user/big555_run && nohup setsid ./keep.sh > /dev/null 2>&1 &     # (copy run.sh, keep.sh, lams_d6.txt from here)
+    # single profile, e.g. the 7|8 hit:
+    cd separator_search/big555 && OPENBLAS_NUM_THREADS=1 python3 big.py 5,5,5 6 7 --lams '((2,2,2),(2,2,2),(3,1,1,1))' \
+       --place gen --cfgs koszul --only 'V1:{1}+2' --msfix 46,11,70 --minside 10 --climb 9
+Resume keys: a flattening line 'lam ... mask XXXX RxC ranks ...' and '#END lam' lines in the log (--resume).

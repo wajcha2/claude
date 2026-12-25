@@ -3064,3 +3064,10 @@ lam=((5, 3, 1, 1), (7, 2, 1), (6, 3, 1)) g=12 dims=(126, 4400, 4725)  H1:126/126
 # blocks: Y-first (1 x 1184) of 4733 x 4733, 2.58e+12 flops, largest intermediate 1.53e+06
 # blocks: Z-first (2367 x 1) of 4733 x 4733, 1.23e+12 flops, largest intermediate 1.92e+06
 # blocks: Y-first (1 x 4733) of 4733 x 4733, 3.37e+12 flops, largest intermediate 3.07e+07
+# blocks: Y-first (1 x 4733) of 4733 x 4733, 1.24e+12 flops, largest intermediate 3.45e+06
+# blocks: Y-first (1 x 2367) of 4733 x 4733, 3.82e+12 flops, largest intermediate 2.27e+06
+# blocks: Y-first (1 x 1184) of 4733 x 4733, 1.65e+12 flops, largest intermediate 1.92e+06
+#partial ((5, 3, 1, 1), (6, 3, 1), (4, 2, 2, 1, 1)) next=2 res={(0, 'gen'): (126, 126), (0, 'Hstack'): (126, 126), (1, 'gen'): (4725, 4725), (1, 'Hstack'): (4725, 4725)} spans=[23, 23] secs=30801.5 state={'bit_generator': 'PCG64', 'state': {'state': 244692154366742012591268330880164754260, 'inc': 154530847935868764593262030850001247621}, 'has_uint32': 0, 'uinteger': 2295972965}
+lam=((5, 3, 1, 1), (6, 3, 1), (4, 2, 2, 1, 1)) g=23 dims=(126, 4725, 126)  H1:126/126 g1:126/126 H2:4725/4725 g2:4725/4725 H3:126/126 g3:126/126  span=23,23,23 cost=5.16e+08 (30808.5s)
+#partial ((4, 3, 2, 1), (6, 3, 1), (6, 2, 1, 1)) next=1 res={(0, 'gen'): (64, 64), (0, 'Hstack'): (64, 64)} spans=[21] secs=2.6 state={'bit_generator': 'PCG64', 'state': {'state': 272021907944373160688691475131173656797, 'inc': 194942184100949135755822772753085679587}, 'has_uint32': 1, 'uinteger': 1936736957}
+# blocks: Y-first (2 x 4733) of 4733 x 4733, 1.08e+12 flops, largest intermediate 2.37e+07

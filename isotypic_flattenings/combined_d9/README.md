@@ -930,6 +930,7 @@ maxdrop 0.  d9_455_dir0_E_p3 591 components (2768 grids, 24 skipped).  mid6 5111
 2026-12-25 19:13 UTC: no change in outcome.  d9_555_B_p5_mid3_all: level 1 of 3222|3222 about 57200 of 65535 covered by 19:06 (slow again, about 20 per minute), no drop.  d9_555_E_emax1e8: 120 components, all a = b.  d9_455_dir1_E_emax1e8: 85 components, all a = b.  Machine 9.2 GB used, peak since the restart 10.4 GB.
 2026-12-25 20:04 UTC: no change in outcome.  d9_555_B_p5_mid3_all: level 1 of 3222|3222 at 61440 of 65535 by 20:03, no drop; 4095 left (members 4 to 15 only).  d9_555_E_emax1e8: 123 components, all a = b.  d9_455_dir1_E_emax1e8: 89 components, all a = b.  Machine 7.8 GB used, peak since the restart 10.4 GB.
 2026-12-25 20:56 UTC: no change in outcome.  d9_555_B_p5_mid3_all: level 1 of 3222|3222 about 63840 of 65535 covered by 20:53, no drop; about 1700 left.  d9_555_E_emax1e8: 125 components, all a = b.  d9_455_dir1_E_emax1e8: 90 components, all a = b.  Machine 9.9 GB used, peak since the restart 10.4 GB.
+2026-12-25 21:48 UTC: no change in outcome.  d9_555_B_p5_mid3_all: level 1 of 3222|3222 at 64512 of 65535 by 21:41, no drop; 1023 left (members 6 to 15 only).  d9_555_E_emax1e8: 129 components, all a = b.  d9_455_dir1_E_emax1e8: 93 components, all a = b.  Machine 6.1 GB used, peak since the restart 10.4 GB.
 grids newly covered, the rest equal to d9_555_E); d9_555_D_mid2 14 lattices; d9_455_dir0_E_p3 632 components (2959 grids,
 30 skipped); mid6 51111|4221: 4530.
 

@@ -910,6 +910,7 @@ maxdrop 0.  d9_455_dir0_E_p3 591 components (2768 grids, 24 skipped).  mid6 5111
 2026-12-25 02:04 UTC: no change in outcome.  d9_555_B_p5_mid3_all: the 10 members of 441|22221 built 01:12..01:45, its full level (1023 subsets) about 320 covered by 02:00, no drop.  d9_555_E_emax1e8: 58 components, all a = b.  d9_455_dir1_E_emax1e8: 22 components, all a = b.  Machine peak since the restart 9.0 GB.
 2026-12-25 02:55 UTC: no change in outcome.  d9_555_B_p5_mid3_all: the full level of 441|22221 about 1008 of 1023 covered by 02:55, no drop; level 1 (1023) next.  d9_555_E_emax1e8: 60 components, all a = b.  d9_455_dir1_E_emax1e8: 24 components, all a = b.  Machine peak since the restart 9.0 GB.
 2026-12-25 03:46 UTC: d9_555_B_p5_mid3_all finished 441|22221 at 03:43 with no separation: every subset of its 10 members (54, 531, 522, 5211, 51111, 441, 432, 4311, 4221, 42111; none equal), at the full level and at level 1, 2063 subsets tested, maxdrop 0, 9067 s with the members.  The mirror 3222|51111 skipped.  8 targets done; now on the last, 3222|3222 (16 members).
+2026-12-25 04:35 UTC: no change in outcome.  d9_555_B_p5_mid3_all: building the 16 members of its last target, 3222|3222 (6 by 04:30).  d9_555_E_emax1e8: 65 components, all a = b.  d9_455_dir1_E_emax1e8: 28 components, all a = b.  Machine peak since the restart 9.0 GB.
 grids newly covered, the rest equal to d9_555_E); d9_555_D_mid2 14 lattices; d9_455_dir0_E_p3 632 components (2959 grids,
 30 skipped); mid6 51111|4221: 4530.
 

@@ -938,6 +938,7 @@ maxdrop 0.  d9_455_dir0_E_p3 591 components (2768 grids, 24 skipped).  mid6 5111
 2026-12-26 01:13 UTC: no change in outcome.  d9_455_dir0_E_emax1e8: 19 of 64 components, 261 grids computed (16 still above emax 1e8), all a = b.  d9_555_E_emax1e8: 144 components, all a = b.  d9_455_dir1_E_emax1e8: 106 components, all a = b.  Machine 3.1 GB used, peak since the restart 10.4 GB; one core idle.
 2026-12-26 02:05 UTC: no change in outcome.  d9_455_dir0_E_emax1e8: 27 of 64 components, 372 grids computed (16 still above emax 1e8), all a = b.  d9_555_E_emax1e8: 153 components, all a = b.  d9_455_dir1_E_emax1e8: 110 components, all a = b.  Machine 3.8 GB used, peak since the restart 10.4 GB; one core idle.
 2026-12-26 02:57 UTC: no change in outcome.  d9_455_dir0_E_emax1e8: 34 of 64 components, 474 grids computed (16 still above emax 1e8), all a = b.  d9_555_E_emax1e8: 162 components, all a = b.  d9_455_dir1_E_emax1e8: 111 components, all a = b.  Machine 4.1 GB used, peak since the restart 10.4 GB; one core idle.
+2026-12-26 03:48 UTC: no change in outcome.  d9_455_dir0_E_emax1e8: 41 of 64 components, 578 grids computed (16 still above emax 1e8), all a = b.  d9_555_E_emax1e8: 166 components, all a = b.  d9_455_dir1_E_emax1e8: 115 components, all a = b.  Machine 2.3 GB used, peak since the restart 10.4 GB; one core idle.
 grids newly covered, the rest equal to d9_555_E); d9_555_D_mid2 14 lattices; d9_455_dir0_E_p3 632 components (2959 grids,
 30 skipped); mid6 51111|4221: 4530.
 

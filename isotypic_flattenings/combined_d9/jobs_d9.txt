@@ -233,8 +233,15 @@ d9_555_B_p5_mid3_all @8.5 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources patt
 # components: logs/resume/complete_*.log list the components that had every grid tested, so --resume skips them.  Placed
 # before the big jobs so that the 2 GB rule for jobs behind a memory-blocked one does not hold them; the second starts when
 # d9_455_dir0_E_trim5 ends (8.5 + 2.5 + 2.5 = 13.5).
-d9_555_E_emax1e8 @2.5 | 5 9 9,10 --fam E --sources pattern:5 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_555.log
-d9_455_dir1_E_emax1e8 @2.5 | 4,5,5 9 8,9 --dir 1 --fam E --sources pattern:5 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_455_dir1.log
+# 2026-12-26 07:35: d9_455_dir0_E_emax1e8 finished 07:28, leaving two cores idle (the big B jobs need ~12 GB).  The two
+# emax-1e8 passes below had 1-2 weeks left on one core each, so each is split by source into two halves of about equal
+# time (from the time per source in their part 1): the original names keep the first half (relaunched as part 2 after a
+# SIGTERM, --resume over part 1), the _b jobs take the second half (--resume over the original part 1 as well).
+# 4 x 2.5 = 10 of the 13.5 GB.
+d9_555_E_emax1e8 @2.5 | 5 9 9,10 --fam E --sources 81;531;522;4311;54;441;72;6111;51111 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_555.log
+d9_455_dir1_E_emax1e8 @2.5 | 4,5,5 9 8,9 --dir 1 --fam E --sources 81;621;5211;522;63;54;72;6111;51111 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_455_dir1.log
+d9_555_E_emax1e8_b @2.5 | 5 9 9,10 --fam E --sources 621;5211;432;63;4221;711;42111 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_555.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_part1.log
+d9_455_dir1_E_emax1e8_b @2.5 | 4,5,5 9 8,9 --dir 1 --fam E --sources 432;4311;4221;531;441;711;42111 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_455_dir1.log --resume ../combined_d9/logs/jobs/d9_455_dir1_E_emax1e8_part1.log
 # 2026-12-24 20:00: d9_455_dir0_E_trim5 finished 19:56; of the 3561 dir-0 family E components only 64 still have grids above
 # emax (3674 grids: 55 with source 531, 9 with 621); the same emax-1e8 pass over those (logs/resume/complete_455_dir0.log lists
 # the other 3497).  Waits until d9_555_B_p5_mid3_all ends (memory: 8.5 + 2.5 + 2.5 reserved).

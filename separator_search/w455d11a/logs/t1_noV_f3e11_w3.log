@@ -7,3 +7,13 @@ lam=((6, 2, 2, 1), (6, 5), (3, 3, 2, 2, 1)) g=1 dims=(120, 3360, 45)  NOT CHECKE
 # resuming ((3, 3, 3, 2), (6, 5), (4, 3, 2, 2)) at direction 1 (checkpoint after 11.0s)
 # sweep_fast n=4,5,5 d=11 ranks=[8, 9] seed=5 worker 3/4 noV=True p=524287 MEMCAP=67108864 MAXCOST=inf MAXDIM=inf MAXFLOPS=300000000000.0: 241 components, 87 already done
 # resuming ((4, 3, 2, 2), (9, 2), (3, 3, 3, 2)) at direction 1 (checkpoint after 2.3s)
+#partial ((4, 3, 2, 2), (9, 2), (3, 3, 3, 2)) next=2 res={(0, 'gen'): (20, 20), (0, 'Hstack'): (20, 20), (1, 'gen'): (2100, 2100), (1, 'Hstack'): (2520, 2520)} spans=[2, 2] secs=186.5 state={'bit_generator': 'PCG64', 'state': {'state': 261188018914709528432776259649739856969, 'inc': 294646075902097237710548038386095724447}, 'has_uint32': 1, 'uinteger': 667539577}
+lam=((4, 3, 2, 2), (9, 2), (3, 3, 3, 2)) g=2 dims=(20, 5720, 105)  H1:20/20 g1:20/20 H2:2520/2520 g2:2100/2100 H3:105/105 g3:105/105  span=2,2,2 cost=1.78e+07 (189.2s)
+# resuming ((4, 3, 3, 1), (6, 5), (3, 3, 2, 2, 1)) at direction 1 (checkpoint after 13.3s)
+#partial ((4, 3, 3, 1), (6, 5), (3, 3, 2, 2, 1)) next=2 res={(0, 'gen'): (36, 36), (0, 'Hstack'): (36, 36), (1, 'gen'): (1620, 1620), (1, 'Hstack'): (2440, 2440)} spans=[4, 4] secs=203.9 state={'bit_generator': 'PCG64', 'state': {'state': 178111267219770663087503744706873630286, 'inc': 178560802376850147185091010315265358685}, 'has_uint32': 1, 'uinteger': 1268202885}
+lam=((4, 3, 3, 1), (6, 5), (3, 3, 2, 2, 1)) g=4 dims=(36, 3360, 45)  H1:36/36 g1:36/36 H2:2440/2440 g2:1620/1620 H3:45/45 g3:45/45  span=4,4,4 cost=2.20e+07 (216.2s)
+# resuming ((3, 3, 3, 2), (6, 5), (4, 4, 2, 1)) at direction 1 (checkpoint after 12.2s)
+lam=((3, 3, 3, 2), (6, 5), (4, 4, 2, 1)) g=2 dims=(4, 3360, 1120)  NOT CHECKED (MAXFLOPS 3.0e+11): one flattening needs 5.84e+11 flops  cost=2.52e+07 (21.3s)
+# resuming ((6, 2, 2, 1), (8, 3), (3, 3, 2, 2, 1)) at direction 1 (checkpoint after 3.1s)
+lam=((6, 2, 2, 1), (8, 3), (3, 3, 2, 2, 1)) g=1 dims=(120, 6600, 45)  NOT CHECKED (MAXFLOPS 3.0e+11): one flattening needs 2.39e+12 flops  cost=2.93e+07 (106.3s)
+# resuming ((5, 4, 1, 1), (6, 5), (3, 3, 2, 2, 1)) at direction 1 (checkpoint after 12.9s)

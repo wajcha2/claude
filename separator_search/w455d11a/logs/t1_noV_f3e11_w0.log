@@ -11,3 +11,19 @@ lam=((3, 3, 3, 2), (7, 4), (5, 3, 1, 1, 1)) g=2 dims=(4, 5775, 420)  H1:4/4 g1:4
 # resuming ((4, 4, 3), (9, 2), (3, 3, 3, 1, 1)) at direction 1 (checkpoint after 4.7s)
 # sweep_fast n=4,5,5 d=11 ranks=[8, 9] seed=5 worker 0/4 noV=True p=524287 MEMCAP=67108864 MAXCOST=inf MAXDIM=inf MAXFLOPS=300000000000.0: 241 components, 87 already done
 # resuming ((3, 3, 3, 2), (6, 5), (4, 3, 2, 2)) at direction 1 (checkpoint after 11.0s)
+#partial ((3, 3, 3, 2), (6, 5), (4, 3, 2, 2)) next=2 res={(0, 'gen'): (4, 4), (0, 'Hstack'): (4, 4), (1, 'gen'): (1920, 1920), (1, 'Hstack'): (2520, 2520)} spans=[2, 2] secs=179.0 state={'bit_generator': 'PCG64', 'state': {'state': 145245301902153284525104735117390118294, 'inc': 4926412065592892644385682476036653873}, 'has_uint32': 0, 'uinteger': 502099167}
+lam=((3, 3, 3, 2), (6, 5), (4, 3, 2, 2)) g=2 dims=(4, 3360, 480)  H1:4/4 g1:4/4 H2:2520/2520 g2:1920/1920 H3:480/480 g3:480/480  span=2,2,2 cost=1.35e+07 (188.7s)
+# resuming ((3, 3, 3, 2), (8, 3), (4, 3, 2, 1, 1)) at direction 1 (checkpoint after 8.5s)
+#partial ((3, 3, 3, 2), (8, 3), (4, 3, 2, 1, 1)) next=2 res={(0, 'gen'): (4, 4), (0, 'Hstack'): (4, 4), (1, 'gen'): (1120, 1120), (1, 'Hstack'): (2620, 2620)} spans=[4, 4] secs=148.4 state={'bit_generator': 'PCG64', 'state': {'state': 281111698417843669630197417133802202690, 'inc': 273770698395878783672361771428171849335}, 'has_uint32': 0, 'uinteger': 3412675539}
+lam=((3, 3, 3, 2), (8, 3), (4, 3, 2, 1, 1)) g=4 dims=(4, 6600, 280)  H1:4/4 g1:4/4 H2:2620/2620 g2:1120/1120 H3:280/280 g3:280/280  span=4,4,4 cost=2.06e+07 (156.1s)
+# resuming ((4, 4, 2, 1), (6, 5), (3, 3, 3, 2)) at direction 1 (checkpoint after 12.4s)
+lam=((4, 4, 2, 1), (6, 5), (3, 3, 3, 2)) g=2 dims=(60, 3360, 105)  NOT CHECKED (MAXFLOPS 3.0e+11): one flattening needs 9.68e+11 flops  cost=2.27e+07 (20.4s)
+# resuming ((5, 4, 1, 1), (6, 5), (3, 3, 3, 1, 1)) at direction 1 (checkpoint after 7.1s)
+lam=((5, 4, 1, 1), (6, 5), (3, 3, 3, 1, 1)) g=2 dims=(140, 3360, 50)  NOT CHECKED (MAXFLOPS 3.0e+11): one flattening needs 4.73e+11 flops  cost=2.27e+07 (14.4s)
+# resuming ((5, 3, 3), (6, 5), (4, 2, 2, 2, 1)) at direction 1 (checkpoint after 4.9s)
+lam=((5, 3, 3), (6, 5), (4, 2, 2, 2, 1)) g=2 dims=(160, 3360, 70)  NOT CHECKED (MAXFLOPS 3.0e+11): one flattening needs 6.25e+11 flops  cost=2.28e+07 (121.8s)
+# resuming ((4, 4, 2, 1), (9, 2), (3, 3, 3, 2)) at direction 1 (checkpoint after 1.9s)
+lam=((4, 4, 2, 1), (9, 2), (3, 3, 3, 2)) g=1 dims=(60, 5720, 105)  NOT CHECKED (MAXFLOPS 3.0e+11): one flattening needs 2.38e+12 flops  cost=3.28e+07 (8.2s)
+# resuming ((4, 3, 3, 1), (9, 2), (4, 4, 1, 1, 1)) at direction 1 (checkpoint after 2.0s)
+lam=((4, 3, 3, 1), (9, 2), (4, 4, 1, 1, 1)) g=1 dims=(36, 5720, 175)  NOT CHECKED (MAXFLOPS 3.0e+11): one flattening needs 9.61e+11 flops  cost=3.28e+07 (7.0s)
+# resuming ((4, 3, 2, 2), (9, 2), (5, 3, 1, 1, 1)) at direction 1 (checkpoint after 1.8s)

@@ -12,3 +12,10 @@ lam=((4, 4, 2, 1), (9, 2), (4, 2, 2, 2, 1)) g=1 dims=(60, 5720, 70)  NOT CHECKED
 # resuming ((4, 3, 2, 2), (9, 2), (3, 3, 3, 2)) at direction 1 (checkpoint after 2.3s)
 # sweep_fast n=4,5,5 d=11 ranks=[8, 9] seed=5 worker 1/4 noV=True p=524287 MEMCAP=67108864 MAXCOST=inf MAXDIM=inf MAXFLOPS=300000000000.0: 241 components, 87 already done
 # resuming ((3, 3, 3, 2), (6, 5), (4, 3, 2, 1, 1)) at direction 1 (checkpoint after 12.6s)
+lam=((3, 3, 3, 2), (6, 5), (4, 3, 2, 1, 1)) g=4 dims=(4, 3360, 280)  NOT CHECKED (MAXFLOPS 3.0e+11): one flattening needs 3.53e+11 flops  cost=1.55e+07 (117.9s)
+# resuming ((4, 3, 3, 1), (6, 5), (3, 3, 3, 1, 1)) at direction 1 (checkpoint after 8.9s)
+#partial ((4, 3, 3, 1), (6, 5), (3, 3, 3, 1, 1)) next=2 res={(0, 'gen'): (36, 36), (0, 'Hstack'): (36, 36), (1, 'gen'): (1800, 1800), (1, 'Hstack'): (2440, 2440)} spans=[3, 3] secs=316.4 state={'bit_generator': 'PCG64', 'state': {'state': 327948607704982126294422738134972879257, 'inc': 300840624392575270195968100083779470499}, 'has_uint32': 1, 'uinteger': 1887422476}
+lam=((4, 3, 3, 1), (6, 5), (3, 3, 3, 1, 1)) g=3 dims=(36, 3360, 50)  H1:36/36 g1:36/36 H2:2440/2440 g2:1800/1800 H3:50/50 g3:50/50  span=3,3,3 cost=1.83e+07 (327.7s)
+# resuming ((4, 4, 2, 1), (6, 5), (3, 3, 3, 1, 1)) at direction 1 (checkpoint after 12.4s)
+lam=((4, 4, 2, 1), (6, 5), (3, 3, 3, 1, 1)) g=3 dims=(60, 3360, 50)  NOT CHECKED (MAXFLOPS 3.0e+11): one flattening needs 3.33e+11 flops  cost=3.04e+07 (23.9s)
+# resuming ((3, 3, 3, 2), (7, 4), (4, 3, 2, 1, 1)) at direction 1 (checkpoint after 10.6s)

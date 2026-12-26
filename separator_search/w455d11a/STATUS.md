@@ -16,3 +16,6 @@ Restart (resumes from the logs; copy logs/*.log back to /home/user/run/logs firs
 
 ## Progress
 (see the end of this file; updated at each push)
+- 2026-12-24 20:01 UTC: the session stopped (turn failure); workers died. State then: t1 noV stage 1e11 76 checked / 165
+  above the cap, t1 V stage 1e11 46 checked, t1 noV stage 3e11 8 checked. No separator.
+- 2026-12-26 21:05 UTC: relaunched from the logs (runner2.out).

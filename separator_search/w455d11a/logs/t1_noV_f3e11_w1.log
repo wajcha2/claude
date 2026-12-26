@@ -1,0 +1,14 @@
+# sweep_fast n=4,5,5 d=11 ranks=[8, 9] seed=5 worker 1/4 noV=True p=524287 MEMCAP=67108864 MAXCOST=inf MAXDIM=inf MAXFLOPS=300000000000.0: 241 components, 76 already done
+#partial ((6, 5), (3, 3, 2, 2, 1), (3, 3, 2, 2, 1)) next=1 res={(0, 'gen'): (504, 504), (0, 'Hstack'): (504, 504)} spans=[5] secs=68.7 state={'bit_generator': 'PCG64', 'state': {'state': 306587749507448926949657886746629396437, 'inc': 189647476905626161517391905704730335223}, 'has_uint32': 0, 'uinteger': 2139783726}
+lam=((6, 5), (3, 3, 2, 2, 1), (3, 3, 2, 2, 1)) g=5 dims=(504, 45, 45)  NOT CHECKED (MAXFLOPS 3.0e+11): one flattening needs 3.74e+11 flops  cost=1.34e+06 (99.3s)
+# resuming ((3, 3, 3, 2), (10, 1), (4, 3, 3, 1)) at direction 1 (checkpoint after 1.4s)
+#partial ((3, 3, 3, 2), (10, 1), (4, 3, 3, 1)) next=2 res={(0, 'gen'): (4, 4), (1, 'gen'): (1800, 1800)} spans=[1, 1] secs=90.6 state={'bit_generator': 'PCG64', 'state': {'state': 112928798763290112257747777980590340577, 'inc': 14199935724066995035061624436470844393}, 'has_uint32': 0, 'uinteger': 243860404}
+lam=((3, 3, 3, 2), (10, 1), (4, 3, 3, 1)) g=1 dims=(4, 3640, 720)  g1:4/4 g2:1800/1800 g3:720/720  span=1,1,1 cost=8.87e+06 (93.9s)
+# resuming ((4, 3, 3, 1), (9, 2), (3, 3, 3, 1, 1)) at direction 1 (checkpoint after 6.0s)
+#partial ((4, 3, 3, 1), (9, 2), (3, 3, 3, 1, 1)) next=2 res={(0, 'gen'): (36, 36), (0, 'Hstack'): (36, 36), (1, 'gen'): (1800, 1800), (1, 'Hstack'): (2170, 2170)} spans=[2, 2] secs=218.4 state={'bit_generator': 'PCG64', 'state': {'state': 123125276984764466414558763708513307050, 'inc': 113652942077058697249304441486505270861}, 'has_uint32': 0, 'uinteger': 2764355148}
+lam=((4, 3, 3, 1), (9, 2), (3, 3, 3, 1, 1)) g=2 dims=(36, 5720, 50)  H1:36/36 g1:36/36 H2:2170/2170 g2:1800/1800 H3:50/50 g3:50/50  span=2,2,2 cost=1.31e+07 (222.9s)
+# resuming ((4, 4, 2, 1), (9, 2), (4, 2, 2, 2, 1)) at direction 1 (checkpoint after 2.4s)
+lam=((4, 4, 2, 1), (9, 2), (4, 2, 2, 2, 1)) g=1 dims=(60, 5720, 70)  NOT CHECKED (MAXFLOPS 3.0e+11): one flattening needs 7.71e+11 flops  cost=1.77e+07 (10.8s)
+# resuming ((4, 3, 2, 2), (9, 2), (3, 3, 3, 2)) at direction 1 (checkpoint after 2.3s)
+# sweep_fast n=4,5,5 d=11 ranks=[8, 9] seed=5 worker 1/4 noV=True p=524287 MEMCAP=67108864 MAXCOST=inf MAXDIM=inf MAXFLOPS=300000000000.0: 241 components, 87 already done
+# resuming ((3, 3, 3, 2), (6, 5), (4, 3, 2, 1, 1)) at direction 1 (checkpoint after 12.6s)

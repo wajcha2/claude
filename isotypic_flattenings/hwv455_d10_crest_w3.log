@@ -3361,3 +3361,11 @@ lam=((5, 3, 1, 1), (6, 3, 1), (5, 4, 1)) g=18 dims=(126, 4725, 3024)  H1:126/126
 # blocks: Z-first (4733 x 10) of 4733 x 4733, 2.48e+11 flops, largest intermediate 2.13e+07
 # blocks: Z-first (4733 x 10) of 4733 x 4733, 2.53e+11 flops, largest intermediate 2.37e+07
 # blocks: Z-first (4733 x 3) of 4733 x 4733, 1.15e+12 flops, largest intermediate 3.19e+07
+# blocks: Z-first (4733 x 2) of 4733 x 4733, 1.25e+12 flops, largest intermediate 2.37e+07
+# blocks: Z-first (4733 x 3) of 4733 x 4733, 1.16e+12 flops, largest intermediate 3.19e+07
+lam=((7, 2, 1), (6, 3, 1), (6, 3, 1)) g=13 dims=(640, 4725, 4725)  H1:640/640 g1:640/640 H2:4725/4725 g2:4725/4725 H3:4725/4725 g3:4725/4725  span=13,13,13 cost=5.88e+08 (17158.7s)
+#partial ((5, 2, 2, 1), (6, 3, 1), (5, 2, 2, 1)) next=1 res={(0, 'gen'): (70, 70), (0, 'Hstack'): (70, 70)} spans=[26] secs=8.5 state={'bit_generator': 'PCG64', 'state': {'state': 13230163411716299402920590909061907565, 'inc': 73657771640044126481399421201558339861}, 'has_uint32': 1, 'uinteger': 2083206365}
+# blocks: Z-first (4733 x 19) of 4733 x 4733, 2.85e+11 flops, largest intermediate 2.88e+07
+# blocks: Z-first (2367 x 1) of 4733 x 4733, 9.65e+11 flops, largest intermediate 7.57e+05
+# blocks: Y-first (37 x 4733) of 4733 x 4733, 4.92e+11 flops, largest intermediate 1.75e+07
+# blocks: Z-first (4733 x 2) of 4733 x 4733, 1.27e+12 flops, largest intermediate 2.37e+07

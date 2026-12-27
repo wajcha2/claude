@@ -1,0 +1,10 @@
+#!/bin/bash
+# usage: runjob.sh "name|args"
+line="$1"; name="${line%%|*}"; args="${line#*|}"
+log=/home/user/work/logs/$name.log
+if [ -f "$log" ] && grep -q "^FOUND (printed lines)" "$log"; then exit 0; fi
+cd /home/user/comb/isotypic_flattenings/combined
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+start=$(date +%s)
+eval python3 comb_search.py $args --cache /home/user/work/cache > "$log" 2> "/home/user/work/logs/$name.err"
+echo "$name rc=$? $(( $(date +%s)-start ))s" >> /home/user/work/logs/done.txt

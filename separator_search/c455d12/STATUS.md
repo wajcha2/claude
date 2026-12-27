@@ -23,8 +23,9 @@ Wave 5 worker (prompt ../prompts/c455d12.md). Started 2026-12-27 08:13 UTC. Inpu
 
 ## Results so far
 See summary.txt (one line per lattice: largest single dim, dim of the whole sum, max drop r8 -> r9).
-No separation. Pattern in every lattice: the sum of the deficient blocks has the dimension of the LARGEST single block
-(row spaces in the target nested in one common subspace, the same at r = 8 and r = 9), so combining adds nothing.
+No separation. In most lattices the sum of the deficient blocks has the dimension of the LARGEST single block (row spaces
+nested in one common target subspace, the same at r = 8 and r = 9); in a few (e.g. B 5511|33321: singles 2135, 1960 -> sum 4095;
+B 543|33222 1750 -> 2100; A 11.1 dir 1 1320 -> 1695) the sum grows, but equally at r = 8 and 9.
 
 ## Run / restart
 ```

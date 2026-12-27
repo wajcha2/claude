@@ -1,0 +1,19 @@
+# ONLYV=True SLICE=None
+# sweep_fast n=4,5,5 d=9 ranks=[8, 9] seed=5 worker 0/1 noV=False p=524287 MEMCAP=33554432 MAXCOST=inf MAXDIM=inf MAXFLOPS=inf: 1 components, 0 already done
+#partial ((3, 2, 2, 2), (6, 1, 1, 1), (4, 3, 1, 1)) next=1 res={(0, 'Vstack'): (12, 12), (0, 'xsat'): (3, 3)} spans=[3] secs=3.3 state={'bit_generator': 'PCG64', 'state': {'state': 255837698735967450338682228468030409885, 'inc': 1709430801977521090807684613592480859}, 'has_uint32': 0, 'uinteger': 4086743018}
+# blocks: Y-first (284 x 1688) of 568 x 1688, 1.76e+09 flops, largest intermediate 2.40e+07
+# blocks: Y-first (36 x 1688) of 568 x 1688, 5.60e+09 flops, largest intermediate 1.22e+07
+# blocks: Y-first (18 x 1688) of 568 x 1688, 2.40e+10 flops, largest intermediate 3.04e+07
+# blocks: Y-first (284 x 1688) of 568 x 1688, 2.02e+09 flops, largest intermediate 2.40e+07
+# blocks: Y-first (71 x 1688) of 568 x 1688, 7.09e+09 flops, largest intermediate 2.70e+07
+# blocks: Y-first (18 x 1688) of 568 x 1688, 2.51e+10 flops, largest intermediate 3.04e+07
+#partial ((3, 2, 2, 2), (6, 1, 1, 1), (4, 3, 1, 1)) next=2 res={(0, 'Vstack'): (12, 12), (0, 'xsat'): (3, 3), (1, 'Vstack'): (1210, 1210)} spans=[3, 3] secs=36.1 state={'bit_generator': 'PCG64', 'state': {'state': 222692827509447723271386689123267148255, 'inc': 1709430801977521090807684613592480859}, 'has_uint32': 1, 'uinteger': 993076581}
+# blocks: Z-first (728 x 542) of 728 x 2168, 8.16e+09 flops, largest intermediate 2.53e+07
+# blocks: Z-first (728 x 68) of 728 x 2168, 1.67e+10 flops, largest intermediate 1.98e+07
+# blocks: Z-first (728 x 542) of 728 x 2168, 4.70e+09 flops, largest intermediate 2.22e+07
+# blocks: Z-first (728 x 542) of 728 x 2168, 1.08e+10 flops, largest intermediate 3.20e+07
+# blocks: Z-first (728 x 68) of 728 x 2168, 2.00e+10 flops, largest intermediate 2.23e+07
+# blocks: Z-first (728 x 542) of 728 x 2168, 5.82e+09 flops, largest intermediate 1.98e+07
+lam=((3, 2, 2, 2), (6, 1, 1, 1), (4, 3, 1, 1)) g=3 dims=(4, 560, 720)  V1:12/12 x1:3/3 V2:1210/1210 V3:1570/1570  span=3,3,3 cost=2.56e+06 (73.4s)
+NOT CHECKED (MAXCOST/MAXDIM/MAXFLOPS filter): 0 components: []
+n=4,5,5 d=9 ranks=[8, 9] worker 0 total 73s FOUND: []

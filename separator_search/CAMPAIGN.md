@@ -40,3 +40,9 @@ See the table at the end; agents append their final line there.
 ## Wave 4 (2026-12-24): 455 singles/stacks at d=11, 12 (never run for 455), screened promising lists
 | w455d11b | 455 d=11 singles + full stacks, odd half of w455_common lists (tier 1: 2-row sources 240; tier 2: 3-row sources 1046), seed 5 | no separator, no near-miss (all rank pairs equal at r=8/9): gN+HN tier 1 131/240 (MAXFLOPS 1e11 complete, 1e12 partial), VN (g>=2) 56/181, tier 2 gN+HN 75/1046 (first 145 positions). Rest costs 1-3 h per component. Note: the non-deficiency screen would discard the 444 d=8 calibration hit (H1 304/309 < bound 360), so it was not used as a filter; restart: separator_search/w455d11b/STATUS.md |
 | w455d11a | 455 d=11 singles + full stacks, even half of w455_common lists (tier 1: 241; tier 2: 1046), seed 5 | no separator, no near-miss (all rank pairs equal at r=8/9): tier 1 gN+HN 141/241 (rest needs > 1e12 flops per flattening), VN 74/189; tier 2 92 cheap ones; restart: separator_search/w455d11a/STATUS.md |
+| w455d11a / w455d11b / w455d12 (wave 4) | 455 singles + H/V stacks d=11 (two-row sources ~272/481, some three-row) and d=12 (296/478 single/H, 134/269 V; results on branch claude/project-thread-93ywct) | no separator, no unequal pair; many DEFICIENT flattenings (rank below both dims) flat between r=8 and 9 |
+
+## Wave 5 (2026-12-27): COMBINE deficient components (stack several isotypic components sharing source or target)
+Idea: a single deficient flattening (rank(r)=rank(r+1) < min dims) has a structural kernel. Stacking several components
+with the same source module (V/H combined, family B of combined/combflat.py) mixes kernels; the 444 d=6 combined separator
+arose this way. Seeds: the deficient lines of the d=9..12 sweeps.

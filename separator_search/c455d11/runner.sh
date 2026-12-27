@@ -11,6 +11,8 @@ worker() {
     name="c_${fam}_${dir}_${sh//|/-}_$(echo -n "$mem" | md5sum | cut -c1-6)"
     log=$RUN/logs/$name.log
     grep -q "^GROUP" $log 2>/dev/null && continue
+    while [ $(pgrep -fc "^python3 $HERE/combo.py") -ge $N ]; do sleep 15; done
+    sleep 0.$((RANDOM % 9))
     mkdir $RUN/claims/$name 2>/dev/null || continue
     echo "$(date -u +%H:%M:%S) w$1 start $name" >> $RUN/runner.log
     timeout ${JOBTIMEOUT:-10800} python3 $HERE/combo.py 4,5,5 11 8,9 $fam $dir "$sh" "$mem" > $log 2> $RUN/logs/$name.err

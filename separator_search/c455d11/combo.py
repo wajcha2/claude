@@ -169,7 +169,7 @@ def main():
         for m in members:
             lam_p = (parse_lam(m),) + tgt
             comps.append((m, lam_p))
-    else:
+    else:                                   # A, C: shared source
         src = parse_lam(shared)
         for m in members:
             lam_p = (src,) + tuple(parse_lam(x) for x in m.split('|'))
@@ -206,6 +206,16 @@ def main():
         G = random_gs(prng, ns_p, max(N1s.values()), K)
         gsm = {m: (G[0][:N1s[m]], G[1], G[2]) for m in N1s}
         space = K
+    elif fam == 'C':
+        n1 = info[0][3]
+        bounds = {m: (min(n1, n23), min(AUX * n1, n23)) for m, lam_p, g, n1_, n23 in info}
+        N1 = min(n1, sum(b[1] for b in bounds.values())) + EXTRA
+        Ks = {m: min(AUX * n1, n23) + EXTRA for m, lam_p, g, n1_, n23 in info}
+        prng = np.random.default_rng([seed, 106, dirn] + list(info[0][1][0]))
+        G = random_gs(prng, ns_p, N1, max(Ks.values()))
+        gsm = {m: (G[0], G[1][:Ks[m]], G[2][:Ks[m]]) for m in Ks}
+        space = AUX * N1
+        print('# family C: shared X = C^%d on the source side' % AUX)
     else:
         n1 = info[0][3]
         bounds = {m: (min(n1, n23), min(n1, g * n23)) for m, lam_p, g, n1_, n23 in info}
@@ -227,8 +237,8 @@ def main():
             print('member %s: only %d of g=%d independent fillings found' % (m, len(chosen), g))
         coeffs = [int(c) for c in crng.integers(1, p, len(chosen))]
         levels = ['g'] + (['V' if fam == 'B' else 'H'] if g >= 2 else [])
-        if fam == 'D':
-            levels = ['Y']
+        if fam in ('C', 'D'):
+            levels = ['X' if fam == 'C' else 'Y']
             Psi = crng.integers(0, p, (AUX, len(chosen))).astype(np.int64)
         try:
             for r in ranks:
@@ -237,7 +247,14 @@ def main():
                 for c, F in zip(coeffs, Fs):
                     Fg = hwv_fast._fmod(Fg + c * F)
                 for lev in levels:
-                    if fam == 'D':
+                    if fam == 'C':
+                        M = np.vstack([hwv_fast._fmod(sum(int(Psi[y, j]) * Fs[j] for j in range(len(Fs)))) for y in range(AUX)])
+                        b = bounds[m][1]
+                        if M.shape[1] > b + EXTRA:
+                            R = crng.integers(0, p, (M.shape[1], b + EXTRA)).astype(np.float64)
+                            M = fmm(M, R)
+                        blocks[(m, lev, r)] = np.ascontiguousarray(M.T)
+                    elif fam == 'D':
                         M = np.hstack([hwv_fast._fmod(sum(int(Psi[y, j]) * Fs[j] for j in range(len(Fs)))) for y in range(AUX)])
                         b = bounds[m][1]
                         if M.shape[0] > b + EXTRA:

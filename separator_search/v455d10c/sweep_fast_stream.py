@@ -137,6 +137,13 @@ def best_path(ops, out, repeats=128, cheap=False):
     batch splitting can shrink -- that was the cause of 13 GB OOM kills at d = 9."""
     path, info = find_path(ops, out, None, 'greedy' if cheap else oe.RandomGreedy(max_repeats=repeats))   # cheap: probes (8 x 16 points)
     big = hwv_fast.largest_intermediate(ops, out, path)
+    if big > MEMCAP and cheap and PREPROBE:
+        # (v455d10a) before the slow DP search try a quick size-minimising RandomGreedy search; any path gives the
+        # same exact values
+        path2, info2 = find_path(ops, out, None, oe.RandomGreedy(max_repeats=24, minimize='size'))
+        big2 = hwv_fast.largest_intermediate(ops, out, path2)
+        if big2 < big:
+            path, info, big = path2, info2, big2
     if big > MEMCAP and len(ops) <= DPMAX:
         # the DP optimiser's subset table grows exponentially with the number of tensors: 7 GB observed for a d = 14
         # network (block loop, 2508 x 1 points); above DPMAX tensors the RandomGreedy path is kept (more block

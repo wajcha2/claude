@@ -8,7 +8,7 @@ export OPENBLAS_NUM_THREADS=1 MAXFLOPS=${MAXFLOPS:-1e12} MAXSUBSECS=${MAXSUBSECS
 worker() {
   while IFS=$'\t' read -r fam dir sh mem cost gb; do
     awk -v a="$gb" -v b="$MAXGB" 'BEGIN{exit !(a<=b)}' || continue
-    name="c_${fam}_${dir}_${sh//|/-}"
+    name="c_${fam}_${dir}_${sh//|/-}_$(echo -n "$mem" | md5sum | cut -c1-6)"
     log=$RUN/logs/$name.log
     grep -q "^GROUP" $log 2>/dev/null && continue
     mkdir $RUN/claims/$name 2>/dev/null || continue

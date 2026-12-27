@@ -148,10 +148,10 @@ def fmm(A, B):
     return hwv_fast.fmatmul(np.ascontiguousarray(A)[None], np.ascontiguousarray(B)[None])[0]
 
 def parse_lam(s):
-    return tuple(int(c) for c in s.split('.')) if '.' in s else tuple(int(c) for c in s)
+    return tuple(int(c) for c in s.split('.') if c) if '.' in s else tuple(int(c) for c in s)
 
 def fmt(lam):
-    return ('.' if max(lam) >= 10 else '').join(map(str, lam))
+    return '.'.join(map(str, lam)) + ('.' if len(lam) == 1 and lam[0] >= 10 else '') if max(lam) >= 10 else ''.join(map(str, lam))
 
 def main():
     a = sys.argv[1:]
@@ -259,6 +259,7 @@ def main():
                             M = fmm(M, R)
                         blocks[(m, lev, r)] = np.ascontiguousarray(M.T)  # store as row vectors in the N1-space
                     single[(m, lev, r)] = modrank(blocks[(m, lev, r)])
+                    blocks[(m, lev, r)] = blocks[(m, lev, r)].astype(np.float32)     # entries < p < 2^24: exact
                 del Fs, Fg
         except TooExpensive as e:
             print('member %s: dropped, a flattening needs %.2e flops > MAXFLOPS' % (m, e.args[0]))
@@ -274,7 +275,7 @@ def main():
     def test(sub, tag):
         key = tuple(sorted(sub))
         if key in seen or len(key) == 0: return seen.get(key)
-        rk = tuple(modrank(np.vstack([blocks[(m, lv, r)] for m, lv in key])) for r in (rlo, rhi))
+        rk = tuple(modrank(np.vstack([blocks[(m, lv, r)] for m, lv in key]).astype(np.float64), overwrite=True) for r in (rlo, rhi))
         seen[key] = rk
         if rk[0] < rk[1]:
             new = not any(single[(m, lv, rlo)] < single[(m, lv, rhi)] for m, lv in key)

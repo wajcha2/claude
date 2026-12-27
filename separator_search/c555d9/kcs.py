@@ -61,12 +61,12 @@ def nullspace(M):
     return N
 
 items = [(m, lev) for m in fam.members for lev in fam.levels[m]]
-V = {r: {s: np.asarray(fam.mats[r][s], dtype=np.float64) for s in items} for r in ranks}
+V = {r: {s: np.asarray(fam.mats[r][s], dtype=np.float32) for s in items} for r in ranks}   # residues < 2^19: exact in float32
 single = {s: fam._dims[(s,)] for s in items}
 ANN = {r: {} for r in ranks}
 for r in ranks:
     for s in items:
-        ANN[r][s] = nullspace(V[r][s][:, :fam.ncols])
+        ANN[r][s] = nullspace(V[r][s][:, :fam.ncols].astype(np.float64)).astype(np.float32)
 floor = fam.ncols - fam.rankcap if fam.ncols > fam.rankcap else 0
 print('# singles (dims r%s): %s' % ('/r'.join(map(str, ranks)), ' '.join('%s:%s' % (fam.describe([s])[1:-1], '/'.join(map(str, single[s]))) for s in items)))
 print('# floor (annihilator dim when saturated) %d; annihilator dims: %s  (%.0fs)' % (floor, ' '.join(str(ANN[ranks[0]][s].shape[1]) for s in items), time.time() - t0)); sys.stdout.flush()
@@ -77,8 +77,9 @@ def meet(K, s, r):
         return ANN[r][s]
     if K.shape[1] == 0:
         return K
-    c = nullspace(fmm(V[r][s], K))
-    return fmm(K, c) if c.shape[1] < K.shape[1] else K
+    K64 = K.astype(np.float64)
+    c = nullspace(fmm(V[r][s].astype(np.float64), K64))
+    return fmm(K64, c).astype(np.float32) if c.shape[1] < K.shape[1] else K
 
 hits, best, nodes = [], [0, None, None], [0]
 SEEN = set()

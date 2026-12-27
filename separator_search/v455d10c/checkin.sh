@@ -7,5 +7,7 @@ sed -i '/^## Progress/q' STATUS.md
 git add -A . && git commit -q -m "v455d10c: 455 d=10 V-stack slices 2,5,8,11 status + logs $(date -u +%FT%H:%MZ)
 
 Co-Authored-By: Claude <noreply@anthropic.com>" 
-for i in 1 2 3 4; do git pull -q --rebase origin claude/project-thread-f3jfns && git push -q origin HEAD:claude/project-thread-f3jfns && break; sleep $((i*5)); done
-git log --oneline | head -1
+# the rebase can delete and recreate this directory: run git from the repository root
+T=$(git rev-parse --show-toplevel); cd /
+for i in 1 2 3 4; do git -C $T pull -q --rebase origin claude/project-thread-f3jfns && git -C $T push -q origin HEAD:claude/project-thread-f3jfns && break; sleep $((i*5)); done
+git -C $T log --oneline | head -1

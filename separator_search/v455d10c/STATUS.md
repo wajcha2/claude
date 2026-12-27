@@ -26,17 +26,20 @@ logs, including per-direction `#partial` checkpoints). `checkin.sh` relaunches, 
 file and pushes. Keep the session turn open with `tick.sh` (the container is suspended minutes after a turn ends).
 Needs `pip install numpy sympy opt_einsum`. Summary: `python3 report.py` in this directory.
 
-Started 2026-12-27 20:10 UTC (restarted 20:35 with PREPROBE). Stage 400 has 458 components per slice.
+Started 2026-12-27 19:57 UTC (restarted 20:04 with PREPROBE). Stage 400 has 458 components per slice.
 
 ## Progress
 
-2026-12-27 20:06 UTC
+2026-12-27 20:08 UTC
 ```
-done per slice: {'11': 2, '2': 2, '5': 2, '8': 8} total 14 core-h 0.4
+done per slice: {'11': 4, '2': 6, '5': 7, '8': 12} total 29 core-h 0.7
 HITS: 0
 span<g: 0
-non-full V-stacks (rank-9 value below min(g n1, n23)): 3
+non-full V-stacks (rank-9 value below min(g n1, n23)): 6
   ('((5, 2, 2, 1), (6, 1, 1, 1, 1), (3, 2, 2, 2, 1))', 5, (70, 126, 24), 'V2:420/420', 630)
   ('((4, 4, 1, 1), (6, 1, 1, 1, 1), (3, 3, 2, 1, 1))', 4, (50, 126, 75), 'V2:399/399', 504)
   ('((5, 2, 2, 1), (6, 1, 1, 1, 1), (3, 2, 2, 2, 1))', 5, (70, 126, 24), 'V1:305/305', 350)
+  ('((7, 1, 1, 1), (3, 3, 2, 2), (3, 2, 2, 2, 1))', 3, (84, 126, 24), 'V1:250/250', 252)
+  ('((7, 1, 1, 1), (5, 2, 1, 1, 1), (3, 3, 2, 2))', 2, (84, 224, 126), 'V1:166/166', 168)
+  ('((7, 1, 1, 1), (4, 3, 1, 1, 1), (3, 3, 2, 2))', 3, (84, 175, 126), 'V1:250/250', 252)
 ```

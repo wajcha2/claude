@@ -6,7 +6,7 @@ seen = set()
 for fn in sorted(glob.glob(L + '/V455_d10_s*.log')):
     k = re.search(r'_s(\d+)_', fn).group(1)
     for l in open(fn):
-        if not l.startswith('lam='): continue
+        if not l.startswith('lam=') or 'NOT CHECKED' in l: continue
         lam = l.split(' g=')[0]
         if lam in seen: continue
         seen.add(lam); done[k] = done.get(k, 0) + 1

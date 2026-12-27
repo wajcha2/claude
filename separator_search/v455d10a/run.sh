@@ -1,19 +1,23 @@
 #!/bin/bash
 # v455d10a runner: 455 d=10 V-stack pass, slices 0,3,6,9 of 12.  Usage: setsid nohup bash run.sh >> /home/user/run/runner.log 2>&1 &
 # Logs live OUTSIDE the git tree (/home/user/run/logs); copy separator_search/v455d10a/logs/* there before a restart.
+# Stages (since 23:10Z): MAXFLOPS (flops of ONE flattening) 1e10 over MAXDIM 400, 1000, 3000, then 1e11, then inf, so that
+# cheap components are not stuck behind heavy ones.  'NOT CHECKED' lines are dropped from the RESUME copies of later stages.
 D=$(cd $(dirname $0); pwd); L=/home/user/run/logs; C=/tmp/v455d10a_claims
 mkdir -p $L; rm -rf $C; mkdir -p $C
-export PYTHONPATH=$D/../../isotypic_flattenings OPENBLAS_NUM_THREADS=1 ONLYV=1 VSAT=1 POOLMULT=5 MAXTRYMULT=20 VLOCK_GB=2 PREPROBE=1 CLAIMDIR=$C
+export PYTHONPATH=$D/../../isotypic_flattenings OPENBLAS_NUM_THREADS=1 ONLYV=1 VSAT=1 POOLMULT=5 MAXTRYMULT=20 VLOCK_GB=2 PREPROBE=1
 echo $$ > /home/user/run/runner.pgid
 for k in 0 3 6 9; do
  (
-  for M in 400 1000 3000; do
-    if grep -qs "FOUND:" $L/V455_d10_s${k}_m${M}_*.log; then continue; fi
-    part=$(ls $L/V455_d10_s${k}_m${M}_*.log 2>/dev/null | wc -l)
-    RES=$(ls $L/V455_d10_s${k}_*.log 2>/dev/null | tr '\n' ':')
-    rm -f $C/* 2>/dev/null
-    SLICE=$k/12 MAXDIM=$M RESUME=$RES python3 $D/sweep_v.py 4,5,5 10 8,9 5 > $L/V455_d10_s${k}_m${M}_p${part}.log 2> $L/V455_d10_s${k}_m${M}_p${part}.err
-  done
+  mkdir -p $C/$k
+  for F in 1e10 1e11 inf; do for M in 400 1000 3000; do
+    T=m${M}f${F}
+    if grep -qs "FOUND:" $L/V455_d10_s${k}_${T}_*.log; then continue; fi
+    part=$(ls $L/V455_d10_s${k}_${T}_*.log 2>/dev/null | wc -l)
+    cat $L/V455_d10_s${k}_*.log 2>/dev/null | grep -v "NOT CHECKED" > /tmp/v455d10a_res_$k.log
+    rm -f $C/$k/* 2>/dev/null
+    CLAIMDIR=$C/$k SLICE=$k/12 MAXDIM=$M MAXFLOPS=$F RESUME=/tmp/v455d10a_res_$k.log python3 $D/sweep_v.py 4,5,5 10 8,9 5 > $L/V455_d10_s${k}_${T}_p${part}.log 2> $L/V455_d10_s${k}_${T}_p${part}.err
+  done; done
   echo "slice $k finished $(date -u +%FT%TZ)"
  ) &
 done

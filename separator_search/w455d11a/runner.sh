@@ -11,7 +11,7 @@ mkdir -p $RUN/logs $RUN/claims; touch $RUN/done.txt
 export OPENBLAS_NUM_THREADS=1 MEMCAP=67108864 MAXTRYMULT=20 POOLMULT=5
 cd $ISO
 while true; do
-  job=$(grep -v '^#' $HERE/jobs.txt | awk 'NF>=5' | while read tag rest; do grep -qx "$tag" $RUN/done.txt || { echo "$tag $rest"; break; }; done)
+  job=$(grep -v '^#' ${JOBS:-$HERE/jobs.txt} | awk 'NF>=5' | while read tag rest; do grep -qx "$tag" $RUN/done.txt || { echo "$tag $rest"; break; }; done)
   [ -z "$job" ] && { echo "queue empty $(date -u +%FT%TZ)"; break; }
   set -- $job; tag=$1; list=$2; mode=$3; mf=$4; mc=$5
   echo "START $tag $(date -u +%FT%TZ)"

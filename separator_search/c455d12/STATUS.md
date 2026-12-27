@@ -21,11 +21,21 @@ Wave 5 worker (prompt ../prompts/c455d12.md). Started 2026-12-27 08:13 UTC. Inpu
 * 444 d=6 family B target (321|222), sources {51, 42, 411}: 196/316/320 at r = 5/6/7 (logs/calib444.log).
 * 445 d=8 dir 2 target (332|3221), source 62: 663/675 (logs/calib445.log).
 
-## Results so far
-See summary.txt (one line per lattice: largest single dim, dim of the whole sum, max drop r8 -> r9).
-No separation. In most lattices the sum of the deficient blocks has the dimension of the LARGEST single block (row spaces
-nested in one common target subspace, the same at r = 8 and r = 9); in a few (e.g. B 5511|33321: singles 2135, 1960 -> sum 4095;
-B 543|33222 1750 -> 2100; A 11.1 dir 1 1320 -> 1695) the sum grows, but equally at r = 8 and 9.
+## Final status (2026-12-27 19:48 UTC, ~11.5 h on 4 cores)
+**No separator.** 80 of 95 jobs (80 lattices) done; every subset tested (singles, all level mixtures for <= 6 members,
+exhaustive / sampled beyond) has the same rank on the random rank-8 and rank-9 tensor (maxdrop 0 everywhere, no
+'*** SEPARATES' line). summary.txt: one line per lattice (largest single, whole sum).
+* Most lattices: the sum of the deficient blocks has exactly the dimension of the largest single block (row spaces nested
+  in one common target subspace, the same at r = 8 and 9), so combining adds nothing.
+* 13 lattices grow under combination, all flat between r = 8 and 9: B 5511|33321 (dir 1) 2135 -> 4095; B(aux 6) 43221|33222
+  (dir 0) 7590 -> 10350 of 10500; B(aux 3) 43311|33222 5149 -> 5832; B(aux 3) 4422|52221 5880 -> 6430; B 543|33222
+  1750 -> 2100 (aux 2: 3150 -> 4200); B 52221|33222 1100 -> 1160; B(aux 4) 33222|33222 376 -> 388; A 93 dir 0
+  1535 -> 1540 (= n1, full); A 11.1 1320 -> 1695 / 997 -> 1001; A 66 dir 0 235 -> 336.
+* NOT done (heaviest, stopped at the cutoff): B dir 1 4332|33321 aux 6, 5421|33222 aux 4, 5322|33321 aux 5, 5421|42222 aux 4,
+  5331|33321 aux 5, 4431|33321 aux 5, 4332|52221 aux 7, 4332|43221 aux 12, 4332|43311 aux 9, 4422|43221 aux 11 (family D
+  with big shared Y; the aux 6 jobs took 3-4 h each, the aux >= 9 ones are larger); A dir 1 sources 66, 84, 10.2, 93, 75
+  (23-32 targets each). Given the nested pattern, low expectations for these.
+* comb12 timings: d = 12 blocks 30-500 s per flattening per rank with --ncap; aux-6 family-D lattices 3-4 h, up to 6.6 GB.
 
 ## Run / restart
 ```

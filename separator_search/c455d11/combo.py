@@ -289,10 +289,24 @@ def main():
     levs = {m: sorted({k[1] for k in blocks if k[0] == m}, key=lambda x: x != 'g') for m in mems}
     seen = {}
     hits = []
+    crk = np.random.default_rng([seed, 107])
+    def stackrank(Bs):
+        rows = sum(b.shape[0] for b in Bs); w = Bs[0].shape[1]
+        if rows <= w + EXTRA or rows * w < (1 << 24):
+            return modrank(np.vstack(Bs).astype(np.float64), overwrite=True)
+        # memory (2026-12-27): compress the stack to w + 8 random combinations of its rows (same rank unless an event
+        # of probability < p^-8), accumulated block by block, instead of materialising the whole float64 stack
+        C = np.zeros((w + EXTRA, w))
+        for b in Bs:
+            for i0 in range(0, b.shape[0], 2048):
+                bb = b[i0:i0 + 2048].astype(np.float64)
+                R = crk.integers(0, p, (w + EXTRA, bb.shape[0])).astype(np.float64)
+                C += fmm(R, bb); hwv_fast._fmod(C)
+        return modrank(C, overwrite=True)
     def test(sub, tag):
         key = tuple(sorted(sub))
         if key in seen or len(key) == 0: return seen.get(key)
-        rk = tuple(modrank(np.vstack([blocks[(m, lv, r)] for m, lv in key]).astype(np.float64), overwrite=True) for r in (rlo, rhi))
+        rk = tuple(stackrank([blocks[(m, lv, r)] for m, lv in key]) for r in (rlo, rhi))
         seen[key] = rk
         if rk[0] < rk[1]:
             new = not any(single[(m, lv, rlo)] < single[(m, lv, rhi)] for m, lv in key)

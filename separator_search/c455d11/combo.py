@@ -335,6 +335,9 @@ def main():
                     sc = (rk[1] - rk[0], -rk[1])
                     if best is None or sc > best[0]: best = (sc, m)
                 cur = cur + full([best[1]])
+    if len(mems) < 2 and not seen:
+        print('GROUP fam%s dir%d %s SKIPPED: fewer than 2 members within MAXFLOPS=%.0e (%.0fs)' % (fam, dirn, shared, MAXFLOPS, time.time() - T0))
+        return
     md = max(seen.items(), key=lambda kv: (kv[1][1] - kv[1][0], -len(kv[0])))
     allf = seen.get(tuple(sorted(full(mems)))); allg = seen.get(tuple(sorted(gen(mems))))
     print('GROUP fam%s dir%d %s members=%d space=%d tested=%d hits=%d maxdrop=%d at [%s] %d/%d  all(full)=%s all(g)=%s sum_singles_hi=%d (%.0fs, subsets %.0fs)'

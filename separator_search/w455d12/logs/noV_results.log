@@ -94,6 +94,8 @@ lam=((4, 3, 3, 2), (8, 4), (5, 2, 2, 2, 1)) g=6 dims=(15, 9625, 160)  H1:15/15 g
 lam=((4, 4, 2, 2), (9, 3), (4, 3, 3, 1, 1)) g=4 dims=(20, 10010, 210)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 1.70e+12 flops  cost=1.69e+08 (20.9s)
 lam=((4, 3, 3, 2), (9, 3), (5, 4, 1, 1, 1)) g=2 dims=(15, 10010, 560)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 3.08e+12 flops  cost=1.69e+08 (15.7s)
 lam=((4, 4, 2, 2), (7, 5), (4, 3, 3, 1, 1)) g=6 dims=(20, 6930, 210)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 1.03e+12 flops  cost=1.75e+08 (86.7s)
+lam=((5, 3, 2, 2), (10, 2), (5, 2, 2, 2, 1)) g=3 dims=(45, 8190, 160)  H1:45/45 g1:45/45 H2:1320/1320 g2:1010/1010 H3:160/160 g3:160/160  span=3,3,3 cost=1.77e+08 (1096.5s)
+lam=((4, 3, 3, 2), (7, 5), (4, 3, 3, 1, 1)) g=9 dims=(15, 6930, 210)  H1:15/15 g1:15/15 H2:5295/5295 g2:3150/3150 H3:210/210 g3:210/210  span=9,9,9 cost=1.98e+08 (3478.3s)
 # sweep_fast n=4,5,5 d=12 ranks=[8, 9] seed=5 worker 1/4 noV=True p=524287 MEMCAP=67108864 MAXCOST=inf MAXDIM=inf MAXFLOPS=1000000000000.0: 478 components, 0 already done
 lam=((3, 3, 3, 3), (9, 3), (3, 3, 2, 2, 2)) g=1 dims=(1, 10010, 10)  g1:1/1 g2:10/10 g3:10/10  span=1,1,1 cost=7.29e+02 (24.6s)
 lam=((3, 3, 3, 3), (12,), (3, 3, 3, 3)) g=1 dims=(1, 1820, 35)  g1:1/1 g2:35/35 g3:35/35  span=1,1,1 cost=3.78e+03 (7.9s)
@@ -193,6 +195,14 @@ lam=((5, 5, 2), (7, 5), (3, 3, 3, 2, 1)) g=2 dims=(280, 6930, 40)  NOT CHECKED (
 lam=((5, 5, 1, 1), (9, 3), (4, 3, 2, 2, 1)) g=1 dims=(105, 10010, 175)  g1:105/105 g2:3160/3160 g3:175/175  span=1,1,1 cost=1.00e+08 (994.5s)
 lam=((4, 4, 2, 2), (10, 2), (4, 4, 2, 1, 1)) g=2 dims=(20, 8190, 315)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 4.23e+12 flops  cost=1.04e+08 (17.1s)
 lam=((5, 3, 3, 1), (7, 5), (3, 3, 3, 2, 1)) g=5 dims=(84, 6930, 40)  H1:84/84 g1:84/84 H2:5295/5295 g2:3360/3360 H3:40/40 g3:40/40  span=5,5,5 cost=1.17e+08 (2751.4s)
+lam=((6, 2, 2, 2), (9, 3), (4, 3, 2, 2, 1)) g=3 dims=(35, 10010, 175)  H1:35/35 g1:35/35 H2:3050/3050 g2:2390/2390 H3:175/175 g3:175/175  span=3,3,3 cost=1.84e+08 (1593.7s)
+lam=((6, 2, 2, 2), (9, 3), (4, 4, 2, 1, 1)) g=2 dims=(35, 10010, 315)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 4.09e+12 flops  cost=2.01e+08 (24.7s)
+lam=((4, 4, 2, 2), (9, 3), (6, 2, 2, 1, 1)) g=2 dims=(20, 10010, 540)  H1:20/20 g1:20/20 H2:3120/3120 g2:3120/3120 H3:540/540 g3:540/540  span=2,2,2 cost=2.01e+08 (1574.2s)
+lam=((4, 4, 3, 1), (10, 2), (4, 3, 3, 1, 1)) g=3 dims=(45, 8190, 210)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 7.21e+12 flops  cost=2.02e+08 (17.4s)
+lam=((4, 4, 3, 1), (10, 2), (4, 4, 2, 1, 1)) g=3 dims=(45, 8190, 315)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 2.04e+12 flops  cost=2.02e+08 (17.7s)
+lam=((4, 3, 3, 2), (10, 2), (4, 4, 3, 1)) g=3 dims=(15, 8190, 1050)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 9.26e+12 flops  cost=2.05e+08 (16.9s)
+lam=((6, 2, 2, 2), (8, 4), (4, 3, 3, 1, 1)) g=3 dims=(35, 9625, 210)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 1.34e+12 flops  cost=2.13e+08 (17.7s)
+lam=((6, 2, 2, 2), (7, 5), (4, 3, 2, 2, 1)) g=5 dims=(35, 6930, 175)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 1.18e+12 flops  cost=2.13e+08 (285.2s)
 # sweep_fast n=4,5,5 d=12 ranks=[8, 9] seed=5 worker 2/4 noV=True p=524287 MEMCAP=67108864 MAXCOST=inf MAXDIM=inf MAXFLOPS=1000000000000.0: 478 components, 0 already done
 lam=((3, 3, 3, 3), (8, 4), (4, 2, 2, 2, 2)) g=1 dims=(1, 9625, 15)  g1:1/1 g2:15/15 g3:15/15  span=1,1,1 cost=1.14e+03 (31.9s)
 lam=((3, 3, 3, 3), (10, 2), (3, 3, 3, 3)) g=1 dims=(1, 8190, 35)  g1:1/1 g2:35/35 g3:35/35  span=1,1,1 cost=3.78e+03 (31.3s)

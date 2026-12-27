@@ -983,6 +983,7 @@ maxdrop 0.  d9_455_dir0_E_p3 591 components (2768 grids, 24 skipped).  mid6 5111
 2026-12-27 12:09 UTC: no change in outcome.  d9_555_E_emax1e8: 184 + 231 components since the split (613 in all), all a = b.  d9_455_dir1_E_emax1e8: 180 + 156 since the split (468 in all), all a = b.  Machine 2.7 GB used, peak since the 12-23 restart 10.4 GB.
 2026-12-27 13:00 UTC: no change in outcome.  d9_555_E_emax1e8: 193 + 238 components since the split (629 in all), all a = b.  d9_455_dir1_E_emax1e8: 188 + 158 since the split (478 in all), all a = b.  Machine 2.5 GB used, peak since the 12-23 restart 10.4 GB.
 2026-12-27 13:51 UTC: no change in outcome.  d9_555_E_emax1e8: 198 + 246 components since the split (642 in all), all a = b.  d9_455_dir1_E_emax1e8: 190 + 164 since the split (486 in all), all a = b.  Machine 3.1 GB used, peak since the 12-23 restart 10.4 GB.
+2026-12-27 14:42 UTC: no change in outcome.  d9_555_E_emax1e8: 204 + 250 components since the split (652 in all), all a = b.  d9_455_dir1_E_emax1e8: 196 + 166 since the split (494 in all), all a = b.  Machine 2.8 GB used, peak since the 12-23 restart 10.4 GB.
 grids newly covered, the rest equal to d9_555_E); d9_555_D_mid2 14 lattices; d9_455_dir0_E_p3 632 components (2959 grids,
 30 skipped); mid6 51111|4221: 4530.
 

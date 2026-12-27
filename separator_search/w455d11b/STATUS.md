@@ -1,6 +1,6 @@
 # w455d11b: 455 = C^4 x C^5 x C^5, rank 8 vs 9, single isotypic flattenings and full stacks at d = 11 (odd half)
 
-Updated 2026-12-27 03:00Z. **No separator so far: every computed rank (gN, HN, VN) is the same on the random rank-8 and
+FINAL 2026-12-27 04:35Z (about 9 h of 4-core time; stopped early because the container restarted three times in the last hours and each restart loses the multi-hour direction in progress, at a yield of ~1 component/hour). **No separator: every computed rank (gN, HN, VN) is the same on the random rank-8 and
 the random rank-9 tensor** (no near-miss either: zero unequal pairs).
 
 ## Scope
@@ -14,11 +14,11 @@ noV pass (gN + HN, 3 directions) and V pass (ONLYV=1 VSAT=1, g >= 2), MAXFLOPS s
 444 d=8 ((6,2),(3,2,2,1),(3,2,2,1)) H1 304/309 (r 6|7); 444 d=9 ((8,1),(3,3,3),(3,3,2,1)) g1 396/400;
 445 d=8 `ONLY=((3,3,2),(3,2,2,1),(6,2)) sweep_fast.py 4,4,5 8 7,8 5 0 1 noV` g3 663/675 (r 7|8).
 
-## Done (03:00Z)
+## Done (final)
 | pass | list | checked | left above the cap / not reached | separations |
 |---|---|---|---|---|
-| noV (gN, HN) | tier 1 odd (240) | 130 (stage 1e11 complete: 78; stage 1e12 partial) | 110 | 0 |
-| V (VN, g >= 2) | tier 1 odd (181 with g >= 2) | 47 (stage 1e11 complete: 41; stage 1e12 partial) | 134 | 0 |
+| noV (gN, HN) | tier 1 odd (240) | 131 (stage 1e11 complete: 78; stage 1e12 partial) | 109 | 0 |
+| V (VN, g >= 2) | tier 1 odd (181 with g >= 2) | 56 (stage 1e11 complete: 41; stage 1e12 partial) | 125 | 0 |
 | noV (gN, HN) | tier 2 odd (1046) | 75 (stage 1e11, first 145 positions only) | 971 | 0 |
 Largest ranks reached: g2 5775/5775 for ((3,3,3,2),(7,4),(6,2,2,1)); V1 3300/3300 for ((8,3),(3,3,3,2),(3,3,2,2,1)).
 Timing: ~1e9 flops/s per core; at d = 11 a flattening of the remaining tier-1 components costs 3e11..1e12 flops

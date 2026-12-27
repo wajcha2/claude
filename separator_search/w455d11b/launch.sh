@@ -10,6 +10,7 @@ RUN=${RUN:-/home/user/run}; mkdir -p $RUN/logs; cd $RUN
 TS=$(date +%m%d_%H%M%S); TAG=${TIER}_${MODE}
 cat logs/${TAG}_*.log 2>/dev/null | grep -v 'NOT CHECKED' | grep -E '^(lam=|#partial )' > resume_${TAG}.txt
 export OPENBLAS_NUM_THREADS=1 PYTHONPATH=$ROOT/isotypic_flattenings MEMCAP=67108864 MAXTRYMULT=20 POOLMULT=5
+export CKPT_SECS=${CKPT_SECS:-600}
 export ONLY=$ROOT/separator_search/w455_common/prom455_d11_${TIER}_odd.txt CLAIMDIR=$RUN/claims_${TAG}_${STAGE}_$TS MAXFLOPS=$STAGE RESUME=$RUN/resume_${TAG}.txt
 if [ "$MODE" = V ]; then export ONLYV=1 VSAT=1; ARG=""; else ARG=noV; fi
 for k in $(seq 0 $((NW-1))); do

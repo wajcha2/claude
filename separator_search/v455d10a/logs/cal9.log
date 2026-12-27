@@ -1,0 +1,9 @@
+# ONLYV=True SLICE=None
+# sweep_fast n=4,4,4 d=9 ranks=[6, 7] seed=5 worker 0/1 noV=False p=524287 MEMCAP=33554432 MAXCOST=inf MAXDIM=inf MAXFLOPS=inf: 1 components, 0 already done
+# blocks: Z-first (488 x 484) of 488 x 968, 7.75e+08 flops, largest intermediate 2.27e+07
+# blocks: Z-first (488 x 484) of 488 x 968, 1.00e+09 flops, largest intermediate 2.65e+07
+#partial ((6, 3), (6, 1, 1, 1), (6, 1, 1, 1)) next=1 res={(0, 'Vstack'): (464, 476)} spans=[2] secs=14.2 state={'bit_generator': 'PCG64', 'state': {'state': 152942591251918691391323573936185501047, 'inc': 49641212883222437666269984283860450099}, 'has_uint32': 0, 'uinteger': 834708219}
+#partial ((6, 3), (6, 1, 1, 1), (6, 1, 1, 1)) next=2 res={(0, 'Vstack'): (464, 476), (1, 'Vstack'): (112, 112), (1, 'xsat'): (2, 2)} spans=[2, 2] secs=17.3 state={'bit_generator': 'PCG64', 'state': {'state': 100905894686476627448934616759820268729, 'inc': 49641212883222437666269984283860450099}, 'has_uint32': 0, 'uinteger': 1867391631}
+lam=((6, 3), (6, 1, 1, 1), (6, 1, 1, 1)) g=2 dims=(480, 56, 56)  V1:464/476 V2:112/112 x2:2/2 V3:112/112 x3:2/2  span=2,2,2 cost=4.93e+05 (20.6s)  *** SEPARATES [(0, 'Vstack')]
+NOT CHECKED (MAXCOST/MAXDIM/MAXFLOPS filter): 0 components: []
+n=4,4,4 d=9 ranks=[6, 7] worker 0 total 21s FOUND: [(((6, 3), (6, 1, 1, 1), (6, 1, 1, 1)), [(0, 'Vstack')])]

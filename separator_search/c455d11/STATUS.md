@@ -42,7 +42,7 @@ rank-9 tensor (summ.py: 0 SEPARATES lines; no near-miss, the largest r9 - r8 dif
 | total | of 187 queued groups (116 A/B incl. split big-source chunks, 62 D, 9 C) | 123 |
 
 Per group: singles, all, all-but-one, all pairs, triples, random mixtures of levels and greedy growth (20 min budget).
-Structure: in 80 of 114 groups the sum of all blocks stays below the available target (B/D) or source (A/C) dimension,
+Structure: in 84 of 120 groups the sum of all blocks stays below the available target (B/D) or source (A/C) dimension,
 and the combined rank is the same structural number at r = 8 and r = 9 (e.g. B dir1 (542|32222): 3 sources, singles
 560..630, all 630 of 1800; B dir1 (6221|32222): 5 sources, all 350 of 600; A dir1 source 722: 8 targets, all 1700 of
 3850). Several groups have identical images for all their members (B dir1 (7211|32222): 443 and 632 both 700, sum 700).

@@ -24,3 +24,28 @@ lam=((3, 3, 3, 2), (8, 3), (5, 4, 1, 1)) g=1 dims=(4, 6600, 2205)  NOT CHECKED (
 # resuming ((5, 2, 2, 2), (6, 5), (4, 4, 2, 1)) at direction 1 (checkpoint after 5.1s)
 lam=((5, 2, 2, 2), (6, 5), (4, 4, 2, 1)) g=4 dims=(20, 3360, 1120)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 1.67e+12 flops  cost=5.05e+07 (144.9s)
 # resuming ((3, 3, 3, 2), (8, 3), (4, 3, 3, 1)) at direction 1 (checkpoint after 5.1s)
+#partial ((3, 3, 3, 2), (8, 3), (4, 3, 3, 1)) next=2 res={(0, 'gen'): (4, 4), (0, 'Hstack'): (4, 4), (1, 'gen'): (2880, 2880), (1, 'Hstack'): (5295, 5295)} spans=[3, 3] secs=1085.7 state={'bit_generator': 'PCG64', 'state': {'state': 171345360992596567282346407096976396042, 'inc': 104083017220373788937528655826683928437}, 'has_uint32': 1, 'uinteger': 2564579767}
+lam=((3, 3, 3, 2), (8, 3), (4, 3, 3, 1)) g=3 dims=(4, 6600, 720)  H1:4/4 g1:4/4 H2:5295/5295 g2:2880/2880 H3:720/720 g3:720/720  span=3,3,3 cost=5.88e+07 (1106.8s)
+# resuming ((4, 4, 2, 1), (6, 5), (4, 3, 2, 2)) at direction 1 (checkpoint after 10.9s)
+lam=((4, 4, 2, 1), (6, 5), (4, 3, 2, 2)) g=6 dims=(60, 3360, 480)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 1.35e+12 flops  cost=6.95e+07 (137.8s)
+# resuming ((4, 3, 2, 2), (8, 3), (4, 4, 1, 1, 1)) at direction 1 (checkpoint after 4.6s)
+#partial ((4, 3, 2, 2), (8, 3), (4, 4, 1, 1, 1)) next=2 res={(0, 'gen'): (20, 20), (0, 'Hstack'): (20, 20), (1, 'gen'): (2550, 2550), (1, 'Hstack'): (2620, 2620)} spans=[3, 3] secs=969.3 state={'bit_generator': 'PCG64', 'state': {'state': 293582128037515254084276608916186938114, 'inc': 30277839400949678470168521441630901667}, 'has_uint32': 1, 'uinteger': 1712041099}
+lam=((4, 3, 2, 2), (8, 3), (4, 4, 1, 1, 1)) g=3 dims=(20, 6600, 175)  H1:20/20 g1:20/20 H2:2620/2620 g2:2550/2550 H3:175/175 g3:175/175  span=3,3,3 cost=6.96e+07 (974.9s)
+# resuming ((3, 3, 3, 2), (7, 4), (4, 4, 2, 1)) at direction 1 (checkpoint after 9.9s)
+lam=((3, 3, 3, 2), (7, 4), (4, 4, 2, 1)) g=3 dims=(4, 5775, 1120)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 1.22e+12 flops  cost=8.17e+07 (22.0s)
+# resuming ((4, 3, 3, 1), (8, 3), (4, 4, 1, 1, 1)) at direction 1 (checkpoint after 3.0s)
+lam=((4, 3, 3, 1), (8, 3), (4, 4, 1, 1, 1)) g=2 dims=(36, 6600, 175)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 1.26e+12 flops  cost=8.34e+07 (10.4s)
+# resuming ((6, 2, 2, 1), (8, 3), (4, 2, 2, 2, 1)) at direction 1 (checkpoint after 3.0s)
+#partial ((6, 2, 2, 1), (8, 3), (4, 2, 2, 2, 1)) next=2 res={(0, 'gen'): (120, 120), (0, 'Hstack'): (120, 120), (1, 'gen'): (2280, 2280), (1, 'Hstack'): (2820, 2820)} spans=[2, 2] secs=1390.3 state={'bit_generator': 'PCG64', 'state': {'state': 270700872904615677582903265490592545727, 'inc': 213757622206814766233133029034955511405}, 'has_uint32': 0, 'uinteger': 2309204895}
+lam=((6, 2, 2, 1), (8, 3), (4, 2, 2, 2, 1)) g=2 dims=(120, 6600, 70)  H1:120/120 g1:120/120 H2:2820/2820 g2:2280/2280 H3:70/70 g3:70/70  span=2,2,2 cost=8.74e+07 (1393.3s)
+# resuming ((5, 3, 2, 1), (6, 5), (4, 2, 2, 2, 1)) at direction 1 (checkpoint after 11.8s)
+lam=((5, 3, 2, 1), (6, 5), (4, 2, 2, 2, 1)) g=8 dims=(140, 3360, 70)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 1.34e+12 flops  cost=9.10e+07 (748.5s)
+# resuming ((5, 2, 2, 2), (9, 2), (5, 2, 2, 2)) at direction 1 (checkpoint after 2.4s)
+#partial ((5, 2, 2, 2), (9, 2), (5, 2, 2, 2)) next=2 res={(0, 'gen'): (20, 20), (0, 'Hstack'): (20, 20), (1, 'gen'): (2610, 2610), (1, 'Hstack'): (2775, 2775)} spans=[3, 3] secs=907.5 state={'bit_generator': 'PCG64', 'state': {'state': 30385446766542287826395547188032455803, 'inc': 179228008557776516549425315007306155945}, 'has_uint32': 0, 'uinteger': 720591262}
+lam=((5, 2, 2, 2), (9, 2), (5, 2, 2, 2)) g=3 dims=(20, 5720, 450)  H1:20/20 g1:20/20 H2:2775/2775 g2:2610/2610 H3:450/450 g3:450/450  span=3,3,3 cost=9.91e+07 (912.7s)
+# resuming ((5, 4, 1, 1), (7, 4), (4, 2, 2, 2, 1)) at direction 1 (checkpoint after 6.0s)
+lam=((5, 4, 1, 1), (7, 4), (4, 2, 2, 2, 1)) g=3 dims=(140, 5775, 70)  NOT CHECKED (MAXFLOPS 1.0e+12): one flattening needs 1.40e+12 flops  cost=1.00e+08 (520.5s)
+# resuming ((4, 3, 2, 2), (6, 5), (4, 3, 2, 1, 1)) at direction 1 (checkpoint after 15.6s)
+#partial ((4, 3, 2, 2), (6, 5), (4, 3, 2, 1, 1)) next=2 res={(0, 'gen'): (20, 20), (0, 'Hstack'): (20, 20), (1, 'gen'): (2440, 2440), (1, 'Hstack'): (2440, 2440)} spans=[10, 10] secs=1306.1 state={'bit_generator': 'PCG64', 'state': {'state': 12940400635667304835792021347971232211, 'inc': 177692488383892875634421219989603411109}, 'has_uint32': 0, 'uinteger': 2118576183}
+lam=((4, 3, 2, 2), (6, 5), (4, 3, 2, 1, 1)) g=10 dims=(20, 3360, 280)  H1:20/20 g1:20/20 H2:2440/2440 g2:2440/2440 H3:280/280 g3:280/280  span=10,10,10 cost=1.14e+08 (1347.0s)
+# resuming ((4, 3, 3, 1), (7, 4), (4, 4, 1, 1, 1)) at direction 1 (checkpoint after 6.9s)

@@ -173,7 +173,11 @@ def search(fam, rng):
                     named['all' if lev == 'full' else 'all:1'] = dims
                 if any(dims[i] < dims[i + 1] for i in range(len(dims) - 1)):
                     test(S, 'exhaustive')            # re-checked by a direct rank, then reported
-            fam.enumerate(lev, maxmembers=args.exhaust, callback=cb, maxsize=args.maxsub or None)
+            _saved = fam.members; fam.members = list(members)   # c455d9: saturated members were pruned above
+            try:
+                fam.enumerate(lev, maxmembers=args.exhaust, callback=cb, maxsize=args.maxsub or None)
+            finally:
+                fam.members = _saved
         return tested[0], best, singles, named
     named = {'all': test(full, 'all'), 'all:1': test(one, 'all:1')}
     for x in members:

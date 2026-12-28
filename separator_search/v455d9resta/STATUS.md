@@ -27,12 +27,12 @@ Options: ONLYV=1 MAXTRYMULT=20 VSAT=1 POOLMULT=5 VLOCK_GB=1 ONLY=remaining_even.
 `bash tick.sh` (foreground waits); the container stops soon after a turn ends.
 Do not `git pull --rebase` with a shell cwd inside this directory (the rebase recreates it).
 
-## Progress (2026-12-28T02:12Z)
+## Progress (2026-12-28T03:55Z)
 
-components done: 369 of 594, sum of component times 24.6 h
+components done: 399 of 594, sum of component times 31.5 h
 HITS: 0
 span<g and unsaturated (not done): 0
-unsaturated directions (equal ranks at r=8/9 below the bound min(g n1, n23)): 111 of 1107
+unsaturated directions (equal ranks at r=8/9 below the bound min(g n1, n23)): 120 of 1197
 | lam | g | dims | dir | V r8/r9 | bound | deficit |
 |---|---|---|---|---|---|---|
 | ((3, 2, 2, 2), (6, 2, 1), (4, 2, 1, 1, 1)) | 5 | (4, 2625, 105) | 2 | 375/375 | 420 | 45 |
@@ -40,6 +40,7 @@ unsaturated directions (equal ranks at r=8/9 below the bound min(g n1, n23)): 11
 | ((4, 2, 2, 1), (5, 2, 2), (3, 3, 1, 1, 1)) | 9 | (36, 1200, 50) | 2 | 1755/1755 | 1800 | 45 |
 | ((3, 2, 2, 2), (6, 2, 1), (4, 2, 1, 1, 1)) | 5 | (4, 2625, 105) | 3 | 465/465 | 525 | 60 |
 | ((3, 2, 2, 2), (5, 2, 2), (5, 1, 1, 1, 1)) | 2 | (4, 1200, 70) | 2 | 175/175 | 280 | 105 |
+| ((3, 2, 2, 2), (6, 2, 1), (4, 3, 2)) | 4 | (4, 2625, 1120) | 2 | 4375/4375 | 4480 | 105 |
 | ((5, 2, 1, 1), (4, 2, 2, 1), (4, 2, 2, 1)) | 24 | (84, 480, 480) | 2 | 11410/11410 | 11520 | 110 |
 | ((5, 2, 1, 1), (4, 2, 2, 1), (4, 2, 2, 1)) | 24 | (84, 480, 480) | 3 | 11410/11410 | 11520 | 110 |
 | ((6, 2, 1), (4, 3, 2), (3, 3, 1, 1, 1)) | 5 | (420, 1120, 50) | 2 | 5480/5480 | 5600 | 120 |
@@ -73,5 +74,4 @@ unsaturated directions (equal ranks at r=8/9 below the bound min(g n1, n23)): 11
 | ((4, 2, 2, 1), (6, 3), (3, 3, 1, 1, 1)) | 3 | (36, 2400, 50) | 2 | 1125/1125 | 1800 | 675 |
 | ((4, 3, 1, 1), (4, 3, 1, 1), (3, 3, 2, 1)) | 21 | (60, 720, 280) | 2 | 14425/14425 | 15120 | 695 |
 | ((3, 2, 2, 2), (6, 3), (4, 3, 2)) | 2 | (4, 2400, 1120) | 2 | 3730/3730 | 4480 | 750 |
-| ((5, 2, 2), (4, 3, 2), (3, 2, 2, 1, 1)) | 8 | (160, 1120, 45) | 2 | 6440/6440 | 7200 | 760 |
-| ((4, 2, 2, 1), (7, 2), (3, 2, 2, 1, 1)) | 3 | (36, 2475, 45) | 2 | 750/750 | 1620 | 870 |
+| ((3, 3, 2, 1), (7, 2), (3, 3, 2, 1)) | 4 | (20, 2475, 280) | 2 | 4850/4850 | 5600 | 750 |

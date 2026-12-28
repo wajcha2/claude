@@ -108,6 +108,7 @@ CKPT_SECS = float(os.environ.get('CKPT_SECS', '0'))
 LOWMEM = os.environ.get('LOWMEM', '1') == '1'
 rlo, rhi = ranks[0], ranks[-1]
 FASTRANK = os.environ.get('FASTRANK', '1') == '1'
+GMAX = float(os.environ.get('GMAX', 'inf'))
 import fastrank
 assert fastrank.P == p
 _frng = np.random.default_rng(12345)
@@ -528,7 +529,7 @@ sys.stdout.flush()
 found, skipped = [], []
 T0 = time.time()
 for cost, li, lam, g in comps:
-    if cost > MAXCOST or max(dims_of(lam)) > MAXDIM:
+    if cost > MAXCOST or max(dims_of(lam)) > MAXDIM or g > GMAX:      # GMAX (v455d10b): multiplicity cap; time grows steeply with g
         skipped.append(lam); continue
     if ('lam=%s' % (lam,)) in DONE:
         continue

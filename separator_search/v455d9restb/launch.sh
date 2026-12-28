@@ -5,6 +5,7 @@
 D=$(cd "$(dirname "$0")" && pwd); R=/home/user/run; mkdir -p $R/logs $R/claims; cd $R
 N=${NW:-4}
 export PYTHONPATH=$D/../../isotypic_flattenings OPENBLAS_NUM_THREADS=1 ONLYV=1 VSAT=1 POOLMULT=5 MAXTRYMULT=20
+export BIG1_GB=${BIG1_GB:-2.4} BIG2_GB=${BIG2_GB:-4.5}
 export ONLY=$D/../v455d9rest_common/remaining_odd.txt CLAIMDIR=$R/claims
 [ -n "$MAXFLOPS" ] && export MAXFLOPS
 for w in $(seq 0 $((N-1))); do

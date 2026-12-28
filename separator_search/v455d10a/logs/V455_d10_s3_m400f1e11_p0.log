@@ -1,0 +1,9 @@
+# ONLYV=True SLICE=(3, 12)
+# sweep_fast n=4,5,5 d=10 ranks=[8, 9] seed=5 worker 0/1 noV=False p=524287 MEMCAP=33554432 MAXCOST=inf MAXDIM=400.0 MAXFLOPS=100000000000.0: 457 components, 53 already done
+# resuming ((4, 4, 2), (4, 2, 2, 1, 1), (4, 2, 2, 1, 1)) at direction 2 (checkpoint after 686.7s)
+lam=((4, 4, 2), (4, 2, 2, 1, 1), (4, 2, 2, 1, 1)) g=25 dims=(126, 126, 126)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 2.50e+11 flops  cost=1.35e+06 (895.8s)
+# resuming ((3, 3, 2, 2), (5, 2, 1, 1, 1), (4, 3, 1, 1, 1)) at direction 1 (checkpoint after 63.1s)
+#partial ((3, 3, 2, 2), (5, 2, 1, 1, 1), (4, 3, 1, 1, 1)) next=2 res={(0, 'Vstack'): (102, 102), (0, 'xsat'): (17, 17), (1, 'Vstack'): (1050, 1050), (1, 'xsat'): (17, 17)} spans=[17, 17] secs=139.1 state={'bit_generator': 'PCG64', 'state': {'state': 297420501541874056819041872760694752170, 'inc': 317695693812326109232226752028112498501}, 'has_uint32': 1, 'uinteger': 2599238146}
+lam=((3, 3, 2, 2), (5, 2, 1, 1, 1), (4, 3, 1, 1, 1)) g=17 dims=(6, 224, 175)  V1:102/102 x1:17/17 V2:1050/1050 x2:17/17 V3:1344/1344 x3:17/17  span=17,17,17 cost=1.49e+06 (208.2s)
+#partial ((5, 4, 1), (4, 2, 2, 2), (4, 2, 2, 2)) next=1 res={(0, 'Vstack'): (2688, 2688), (0, 'xsat'): (7, 7)} spans=[7] secs=189.6 state={'bit_generator': 'PCG64', 'state': {'state': 178964388268216511687752296183589121173, 'inc': 156277502845536222215931838477035502661}, 'has_uint32': 0, 'uinteger': 1587645716}
+#partial ((5, 4, 1), (4, 2, 2, 2), (4, 2, 2, 2)) next=2 res={(0, 'Vstack'): (2688, 2688), (0, 'xsat'): (7, 7), (1, 'Vstack'): (1400, 1400), (1, 'xsat'): (7, 7)} spans=[7, 7] secs=240.0 state={'bit_generator': 'PCG64', 'state': {'state': 25169394224071642952685543108822202528, 'inc': 156277502845536222215931838477035502661}, 'has_uint32': 0, 'uinteger': 919957167}

@@ -103,6 +103,7 @@ CKPT_SECS = float(os.environ.get('CKPT_SECS', '0'))
 LOWMEM = os.environ.get('LOWMEM', '1') == '1'
 rlo, rhi = ranks[0], ranks[-1]
 PREPROBE = os.environ.get('PREPROBE', '0') == '1'
+GMAX = float(os.environ.get('GMAX', 'inf'))
 assert fastrank.P == p
 
 def dims_of(lam):
@@ -517,7 +518,7 @@ sys.stdout.flush()
 found, skipped = [], []
 T0 = time.time()
 for cost, li, lam, g in comps:
-    if cost > MAXCOST or max(dims_of(lam)) > MAXDIM:
+    if cost > MAXCOST or max(dims_of(lam)) > MAXDIM or g > GMAX:      # GMAX: idea of v455d10b (time grows steeply with g)
         skipped.append(lam); continue
     if ('lam=%s' % (lam,)) in DONE:
         continue

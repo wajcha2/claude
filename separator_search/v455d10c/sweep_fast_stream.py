@@ -33,6 +33,7 @@ from hwv import p, dim_schur, random_fillings, random_gs
 from hwv_fast import prepare, build_network, find_path, execute, matmul_mod
 from isoflat import partitions, kronecker, modrank
 PREPROBE = os.environ.get('PREPROBE', '0') == '1'   # v455d10c: one-point pre-probe of candidate fillings (same random stream)
+GMAX = float(os.environ.get('GMAX', 'inf'))
 FASTRANK = os.environ.get('FASTRANK', '0') == '1'; FRMIN = int(os.environ.get('FRMIN', '600'))
 if FASTRANK:
     import fastrank
@@ -507,7 +508,7 @@ sys.stdout.flush()
 found, skipped = [], []
 T0 = time.time()
 for cost, li, lam, g in comps:
-    if cost > MAXCOST or max(dims_of(lam)) > MAXDIM:
+    if cost > MAXCOST or max(dims_of(lam)) > MAXDIM or g > GMAX:      # GMAX (idea of v455d10b): low multiplicity first
         skipped.append(lam); continue
     if ('lam=%s' % (lam,)) in DONE:
         continue

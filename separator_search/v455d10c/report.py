@@ -1,7 +1,7 @@
 """python3 report.py : summary of logs/v455_d10_s*_max*.log (done counts, hits, span<g lines, non-full V-stacks)"""
 import glob, re, ast
 tot = {}; hits = []; low = []; nonfull = []; secs = 0.0
-for f in sorted(glob.glob('logs/v455_d10_s*_max*.log')):
+for f in sorted(glob.glob('logs/v455_d10_s*max*.log')):
     k = f.split('_s')[1].split('_')[0]
     for l in open(f):
         if not l.startswith('lam='): continue

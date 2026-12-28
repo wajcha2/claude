@@ -23,12 +23,13 @@ separator_search/v455d10a/logs/V455_d10_* /home/user/run/logs/`, then
 `sync.sh` copies logs here, refreshes this file and pushes; `tick.sh` is the foreground wait that keeps the turn open.
 Needs `pip install numpy sympy opt_einsum`.
 
-## Progress (2026-12-28T01:46:40Z)
+## Progress (2026-12-28T03:44:26Z)
 ```
-done per slice: {'0': 77, '3': 80, '6': 83, '9': 85} total 325 of 1832; core-h of finished components 15.8
+done per slice: {'0': 100, '3': 100, '6': 102, '9': 103} total 405 of 1832; core-h of finished components 19.6
 HITS: 0
 span<g lines: 0
-directions below the bound min(g n1, n23) with equal ranks: 146 (largest deficits first)
+directions below the bound min(g n1, n23) with equal ranks: 162 (largest deficits first)
+  ((5, 3, 1, 1), (8, 1, 1), (5, 2, 1, 1, 1)) g=3 dims=(126, 2376, 224) V2:2276/2276 bound 7128
   ((8, 2), (4, 3, 1, 1, 1), (4, 3, 1, 1, 1)) g=5 dims=(770, 175, 175) V1:1670/1670 bound 3850
   ((5, 2, 2, 1), (7, 1, 1, 1), (4, 2, 2, 1, 1)) g=6 dims=(70, 924, 126) V2:3412/3412 bound 5544
   ((8, 2), (5, 2, 1, 1, 1), (4, 3, 1, 1, 1)) g=3 dims=(770, 224, 175) V1:879/879 bound 2310
@@ -36,10 +37,14 @@ directions below the bound min(g n1, n23) with equal ranks: 146 (largest deficit
   ((8, 2), (4, 3, 1, 1, 1), (3, 3, 2, 1, 1)) g=3 dims=(770, 175, 75) V1:879/879 bound 2310
   ((5, 3, 1, 1), (7, 1, 1, 1), (4, 3, 1, 1, 1)) g=6 dims=(126, 924, 175) V2:4136/4136 bound 5544
   ((7, 3), (4, 2, 2, 1, 1), (3, 2, 2, 2, 1)) g=5 dims=(750, 126, 24) V1:1635/1635 bound 3024
+  ((7, 2, 1), (4, 2, 2, 1, 1), (3, 2, 2, 2, 1)) g=11 dims=(640, 126, 24) V1:1865/1865 bound 3024
   ((9, 1), (4, 3, 1, 1, 1), (4, 3, 1, 1, 1)) g=2 dims=(594, 175, 175) V1:139/139 bound 1188
+  ((6, 4), (5, 2, 1, 1, 1), (4, 3, 1, 1, 1)) g=7 dims=(540, 224, 175) V1:2939/2939 bound 3780
   ((3, 3, 2, 2), (7, 1, 1, 1), (5, 2, 1, 1, 1)) g=2 dims=(6, 924, 224) V2:508/508 bound 1344
+  ((7, 1, 1, 1), (5, 2, 2, 1), (3, 3, 2, 2)) g=3 dims=(84, 1050, 126) V2:2325/2325 bound 3150
   ((6, 2, 1, 1), (4, 3, 1, 1, 1), (3, 2, 2, 2, 1)) g=17 dims=(140, 175, 24) V1:1600/1600 bound 2380
   ((5, 3, 2), (5, 5), (5, 2, 1, 1, 1)) g=2 dims=(300, 1176, 224) V2:1592/1592 bound 2352
+  ((4, 2, 2, 2), (6, 2, 2), (6, 1, 1, 1, 1)) g=2 dims=(10, 2250, 126) V2:525/525 bound 1260
   ((7, 3), (5, 2, 1, 1, 1), (3, 3, 2, 1, 1)) g=3 dims=(750, 224, 75) V1:1560/1560 bound 2250
   ((8, 1, 1), (5, 2, 1, 1, 1), (4, 3, 1, 1, 1)) g=3 dims=(396, 224, 175) V1:516/516 bound 1188
   ((8, 1, 1), (5, 2, 1, 1, 1), (4, 2, 2, 1, 1)) g=3 dims=(396, 224, 126) V1:516/516 bound 1188
@@ -64,9 +69,4 @@ directions below the bound min(g n1, n23) with equal ranks: 146 (largest deficit
   ((6, 4), (5, 2, 1, 1, 1), (3, 3, 2, 1, 1)) g=4 dims=(540, 224, 75) V1:1850/1850 bound 2160
   ((7, 3), (4, 2, 2, 2), (3, 2, 2, 2, 1)) g=3 dims=(750, 200, 24) V1:1950/1950 bound 2250
   ((7, 1, 1, 1), (5, 2, 1, 1, 1), (4, 4, 2)) g=2 dims=(84, 224, 1176) V3:2066/2066 bound 2352
-  ((5, 3, 2), (6, 1, 1, 1, 1), (3, 2, 2, 2, 1)) g=3 dims=(300, 126, 24) V1:619/619 bound 900
-  ((6, 2, 1, 1), (5, 2, 1, 1, 1), (3, 3, 2, 2)) g=10 dims=(140, 224, 126) V2:1971/1971 bound 2240
-  ((6, 2, 1, 1), (6, 1, 1, 1, 1), (3, 2, 2, 2, 1)) g=3 dims=(140, 126, 24) V1:154/154 bound 420
-  ((3, 3, 3, 1), (5, 2, 1, 1, 1), (4, 3, 1, 1, 1)) g=14 dims=(10, 224, 175) V3:1975/1975 bound 2240
-  ((5, 3, 2), (6, 1, 1, 1, 1), (4, 2, 2, 1, 1)) g=8 dims=(300, 126, 126) V1:2151/2151 bound 2400
 ```

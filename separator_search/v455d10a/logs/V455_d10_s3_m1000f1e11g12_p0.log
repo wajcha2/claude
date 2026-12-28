@@ -1,0 +1,29 @@
+# ONLYV=True SLICE=(3, 12)
+# sweep_fast n=4,5,5 d=10 ranks=[8, 9] seed=5 worker 0/1 noV=False p=524287 MEMCAP=33554432 MAXCOST=inf MAXDIM=1000.0 MAXFLOPS=100000000000.0: 457 components, 154 already done
+lam=((6, 4), (4, 2, 2, 1, 1), (3, 3, 2, 1, 1)) g=7 dims=(540, 126, 75)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 1.21e+11 flops  cost=2.28e+06 (81.0s)
+#partial ((3, 3, 2, 2), (4, 3, 3), (3, 3, 2, 1, 1)) next=1 res={(0, 'Vstack'): (42, 42), (0, 'xsat'): (7, 7)} spans=[7] secs=42.8 state={'bit_generator': 'PCG64', 'state': {'state': 215393196842050757545270981941958662442, 'inc': 218871808713567902684513032631482831935}, 'has_uint32': 0, 'uinteger': 2515536816}
+#partial ((3, 3, 2, 2), (4, 3, 3), (3, 3, 2, 1, 1)) next=2 res={(0, 'Vstack'): (42, 42), (0, 'xsat'): (7, 7), (1, 'Vstack'): (450, 450), (1, 'xsat'): (1, 1)} spans=[7, 7] secs=81.5 state={'bit_generator': 'PCG64', 'state': {'state': 104258577474179369023218689610836962738, 'inc': 218871808713567902684513032631482831935}, 'has_uint32': 1, 'uinteger': 1925306011}
+lam=((3, 3, 2, 2), (4, 3, 3), (3, 3, 2, 1, 1)) g=7 dims=(6, 700, 75)  V1:42/42 x1:7/7 V2:450/450 x2:1/1 V3:525/525 x3:7/7  span=7,7,7 cost=2.32e+06 (128.1s)
+lam=((6, 4), (4, 3, 1, 1, 1), (3, 3, 2, 1, 1)) g=7 dims=(540, 175, 75)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 1.46e+11 flops  cost=2.38e+06 (155.0s)
+lam=((6, 4), (3, 3, 2, 1, 1), (3, 3, 2, 1, 1)) g=8 dims=(540, 75, 75)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 2.12e+11 flops  cost=2.51e+06 (39.9s)
+# resuming ((3, 3, 3, 1), (4, 4, 1, 1), (3, 3, 2, 1, 1)) at direction 1 (checkpoint after 44.4s)
+#partial ((3, 3, 3, 1), (4, 4, 1, 1), (3, 3, 2, 1, 1)) next=2 res={(0, 'Vstack'): (70, 70), (0, 'xsat'): (7, 7), (1, 'Vstack'): (750, 750), (1, 'xsat'): (2, 2)} spans=[7, 7] secs=94.5 state={'bit_generator': 'PCG64', 'state': {'state': 97531395765974568420560332673105234980, 'inc': 147436683276009192741015255814253624773}, 'has_uint32': 0, 'uinteger': 1145661996}
+lam=((3, 3, 3, 1), (4, 4, 1, 1), (3, 3, 2, 1, 1)) g=7 dims=(10, 700, 75)  V1:70/70 x1:7/7 V2:750/750 x2:2/2 V3:525/525 x3:7/7  span=7,7,7 cost=3.56e+06 (142.3s)
+# resuming ((3, 3, 3, 1), (4, 3, 3), (4, 2, 2, 1, 1)) at direction 1 (checkpoint after 32.0s)
+#partial ((3, 3, 3, 1), (4, 3, 3), (4, 2, 2, 1, 1)) next=2 res={(0, 'Vstack'): (70, 70), (0, 'xsat'): (7, 7), (1, 'Vstack'): (1260, 1260), (1, 'xsat'): (2, 2)} spans=[7, 7] secs=61.4 state={'bit_generator': 'PCG64', 'state': {'state': 240819316299709424768718868652515217636, 'inc': 108825815184664825225977772158878159065}, 'has_uint32': 1, 'uinteger': 90861757}
+lam=((3, 3, 3, 1), (4, 3, 3), (4, 2, 2, 1, 1)) g=7 dims=(10, 700, 126)  V1:70/70 x1:7/7 V2:1260/1260 x2:2/2 V3:882/882 x3:7/7  span=7,7,7 cost=3.64e+06 (98.5s)
+lam=((6, 4), (4, 2, 2, 1, 1), (4, 2, 2, 1, 1)) g=11 dims=(540, 126, 126)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 4.58e+11 flops  cost=3.70e+06 (101.1s)
+# resuming ((5, 2, 2, 1), (4, 3, 3), (3, 3, 3, 1)) at direction 1 (checkpoint after 25.5s)
+lam=((5, 2, 2, 1), (4, 3, 3), (3, 3, 3, 1)) g=7 dims=(70, 700, 175)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 1.32e+11 flops  cost=3.79e+06 (46.1s)
+# resuming ((4, 4, 1, 1), (5, 2, 1, 1, 1), (4, 3, 3)) at direction 1 (checkpoint after 19.0s)
+#partial ((4, 4, 1, 1), (5, 2, 1, 1, 1), (4, 3, 3)) next=2 res={(0, 'Vstack'): (400, 400), (0, 'xsat'): (8, 8), (1, 'Vstack'): (1722, 1722)} spans=[8, 8] secs=93.4 state={'bit_generator': 'PCG64', 'state': {'state': 126810306741717721129468069889915958200, 'inc': 68898702365212439540161077061812133645}, 'has_uint32': 0, 'uinteger': 2427184820}
+lam=((4, 4, 1, 1), (5, 2, 1, 1, 1), (4, 3, 3)) g=8 dims=(50, 224, 700)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 1.22e+11 flops  cost=4.47e+06 (205.6s)
+# resuming ((4, 4, 1, 1), (4, 3, 3), (4, 3, 1, 1, 1)) at direction 1 (checkpoint after 33.0s)
+lam=((4, 4, 1, 1), (4, 3, 3), (4, 3, 1, 1, 1)) g=9 dims=(50, 700, 175)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 1.36e+11 flops  cost=4.84e+06 (63.4s)
+# resuming ((6, 2, 1, 1), (4, 3, 3), (4, 2, 2, 1, 1)) at direction 1 (checkpoint after 59.1s)
+lam=((6, 2, 1, 1), (4, 3, 3), (4, 2, 2, 1, 1)) g=10 dims=(140, 700, 126)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 1.09e+11 flops  cost=5.41e+06 (190.7s)
+lam=((5, 4, 1), (4, 3, 3), (4, 3, 1, 1, 1)) g=8 dims=(384, 700, 175)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 1.04e+11 flops  cost=5.51e+06 (148.0s)
+lam=((7, 2, 1), (5, 2, 1, 1, 1), (4, 2, 2, 1, 1)) g=12 dims=(640, 224, 126)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 1.14e+11 flops  cost=5.90e+06 (53.2s)
+lam=((5, 3, 2), (4, 4, 1, 1), (3, 2, 2, 2, 1)) g=10 dims=(300, 700, 24)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 1.55e+11 flops  cost=5.97e+06 (106.4s)
+#partial ((4, 3, 2, 1), (4, 3, 3), (4, 2, 2, 2)) next=1 res={(0, 'Vstack'): (768, 768), (0, 'xsat'): (12, 12)} spans=[12] secs=55.0 state={'bit_generator': 'PCG64', 'state': {'state': 152777946393663507524679902733558114416, 'inc': 11504328129918370287684021606327075711}, 'has_uint32': 1, 'uinteger': 2772815585}
+lam=((4, 3, 2, 1), (4, 3, 3), (4, 2, 2, 2)) g=12 dims=(64, 700, 200)  NOT CHECKED (MAXFLOPS 1.0e+11): one flattening needs 1.16e+11 flops  cost=6.60e+06 (84.5s)

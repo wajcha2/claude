@@ -11,7 +11,7 @@ echo $$ > /home/user/run/runner.pgid
 for k in 0 3 6 9; do
  (
   mkdir -p $C/$k
-  for FM in 1e11:400:6 1e11:1000:6 1e11:3000:6 1e11:400:12 1e11:1000:12 1e11:3000:12 1e11:400:inf 1e11:1000:inf 1e11:3000:inf inf:400:inf inf:1000:inf inf:3000:inf; do
+  for FM in 1e11:400:6 1e11:1000:6 1e11:400:12 1e11:1000:12 1e11:3000:6 1e11:3000:12 1e11:400:inf 1e11:1000:inf 1e11:3000:inf inf:400:inf inf:1000:inf inf:3000:inf; do
     F=${FM%%:*}; G=${FM##*:}; M=${FM#*:}; M=${M%:*}
     T=m${M}f${F}g${G}
     if grep -qs "FOUND:" $L/V455_d10_s${k}_${T}_*.log; then continue; fi

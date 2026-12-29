@@ -238,10 +238,19 @@ d9_555_B_p5_mid3_all @8.5 | 5 9 9,10 --fam B --aux 1 --exhaust 16 --sources patt
 # time (from the time per source in their part 1): the original names keep the first half (relaunched as part 2 after a
 # SIGTERM, --resume over part 1), the _b jobs take the second half (--resume over the original part 1 as well).
 # 4 x 2.5 = 10 of the 13.5 GB.
-d9_555_E_emax1e8 @2.5 | 5 9 9,10 --fam E --sources 81;531;522;4311;54;441;72;6111;51111 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_555.log
+d9_555_E_emax1e8 @2.5 | 5 9 9,10 --fam E --sources 531;441;72;4221 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_555.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_b_part1.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_b_part2.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_b_part3.log
 d9_455_dir1_E_emax1e8 @2.5 | 4,5,5 9 8,9 --dir 1 --fam E --sources 81;621;5211;522;63;54;72;6111;51111 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_455_dir1.log
-d9_555_E_emax1e8_b @2.5 | 5 9 9,10 --fam E --sources 621;5211;432;63;4221;711;42111 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_555.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_part1.log
+d9_555_E_emax1e8_b @2.5 | 5 9 9,10 --fam E --sources 621;5211;432 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_555.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_part1.log
 d9_455_dir1_E_emax1e8_b @2.5 | 4,5,5 9 8,9 --dir 1 --fam E --sources 432;4311;4221;531;441;711;42111 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_455_dir1.log --resume ../combined_d9/logs/jobs/d9_455_dir1_E_emax1e8_part1.log
+# 2026-12-29 12:55: the first dir-1 half (d9_455_dir1_E_emax1e8) finished 12:42, leaving one core idle (the big B jobs need
+# ~12 GB).  The 5x5x5 emax-1e8 pass had 706 components left (365 in d9_555_E_emax1e8, 341 in _b), so it is split three ways
+# by source, by the time per source of the largest components done so far (about 34 h each, rough): d9_555_E_emax1e8 keeps
+# 531, 441, 72 and takes 4221 (--resume over the _b parts for the 4221 components _b did); _b keeps 621, 5211, 432; the new
+# _c takes 4311, 522, 54 (from the first) and 63, 711 (from _b), --resume over both.  The first two are stopped (SIGTERM)
+# right after the component they are on (441 and 5211, both kept), so nothing is lost; the runner relaunches them from
+# these lines.  (Sources 81, 6111, 51111 have nothing left and are dropped.)  4 x 2.5 = 10 of the 13.5 GB.
+# was: d9_555_E_emax1e8 @2.5 | ... --sources 81;531;522;4311;54;441;72;6111;51111 ...; _b: --sources 621;5211;432;63;4221;711;42111
+d9_555_E_emax1e8_c @2.5 | 5 9 9,10 --fam E --sources 4311;522;54;63;711 --no-cache-write --etrim --emax 1e8 --resume ../combined_d9/logs/resume/complete_555.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_part1.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_part2.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_part3.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_part4.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_b_part1.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_b_part2.log --resume ../combined_d9/logs/jobs/d9_555_E_emax1e8_b_part3.log
 # 2026-12-24 20:00: d9_455_dir0_E_trim5 finished 19:56; of the 3561 dir-0 family E components only 64 still have grids above
 # emax (3674 grids: 55 with source 531, 9 with 621); the same emax-1e8 pass over those (logs/resume/complete_455_dir0.log lists
 # the other 3497).  Waits until d9_555_B_p5_mid3_all ends (memory: 8.5 + 2.5 + 2.5 reserved).

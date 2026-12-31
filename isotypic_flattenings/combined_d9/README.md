@@ -1095,6 +1095,7 @@ maxdrop 0.  d9_455_dir0_E_p3 591 components (2768 grids, 24 skipped).  mid6 5111
 2026-12-31 10:19 UTC: no change in outcome.  1668 of 1817 5x5x5 components, 149 left, all a = b (7373 grids computed, 60853 sat); since 09:30 a +1, _b +2, _c +2 (7 left), _d +1.  The split of _b waits for _c to end.  Job RSS up to 2.4 GB, machine up to 5.9 GB since 06:43; peak since the 12-23 restart still 10.4 GB.
 2026-12-31 11:10 UTC: no change in outcome.  1678 of 1817 5x5x5 components, 139 left, all a = b (7430 grids computed, 61930 sat); since 10:19 a +5, _b +2, _c +2 (5 left), _d +1.  The split of _b waits for _c to end.  Job RSS up to 2.4 GB, machine up to 5.9 GB since 06:43; peak since the 12-23 restart still 10.4 GB.
 2026-12-31 12:02 UTC: no change in outcome.  1685 of 1817 5x5x5 components, 132 left, all a = b (7460 grids computed, 62454 sat); since 11:10 a +1, _b +3, _c +2 (3 left), _d +1.  The split of _b waits for _c to end.  Job RSS up to 2.4 GB, machine up to 5.9 GB since 06:43; peak since the 12-23 restart still 10.4 GB.
+2026-12-31 12:54 UTC: no change in outcome.  1690 of 1817 5x5x5 components, 127 left, all a = b (7485 grids computed, 62935 sat); since 12:02 a +1, _b +2, _c +2 (1 left), _d +0 (on one 531 component since 11:34).  The split of _b waits for _c to end.  Job RSS up to 2.4 GB, machine up to 5.9 GB since 06:43; peak since the 12-23 restart still 10.4 GB.
 grids newly covered, the rest equal to d9_555_E); d9_555_D_mid2 14 lattices; d9_455_dir0_E_p3 632 components (2959 grids,
 30 skipped); mid6 51111|4221: 4530.
 

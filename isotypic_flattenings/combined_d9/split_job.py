@@ -2,7 +2,7 @@
 # dealt alternately), for when a core idles.  Writes two resume files (skip lists, 'famE <key> g=...' lines):
 #   logs/resume/<tag>_skipKeep.log = the half the NEW job does (the running job skips it after its relaunch),
 #   logs/resume/<tag>_skipNew.log  = the half the running job keeps (the new job skips it).
-# usage (from isotypic_flattenings/combined): python3 ../combined_d9/split_job.py <sources e.g. 621;5211;432> <tag> [--write]
+# usage (from isotypic_flattenings/combined): python3 ../combined_d9/split_job.py <sources e.g. 621;5211;432> <tag> [--keep '<key>'] [--write]
 # (split531.py, 2026-12-31 06:00, was the first such split; same rule.)
 import sys, glob
 sys.path.insert(0, '.')
@@ -19,6 +19,15 @@ for f in sorted(glob.glob(J+'d9_555_E_emax1e8*_part*.log')) + [R+'complete_555.l
         if l.startswith('famE '): D.add(l[5:].split(' g=')[0])
 rem = sorted([t for t in ctx.g if ctx.g[t] >= 2 and str(t) not in D], key=W)
 toNew, toKeep = rem[0::2], rem[1::2]
+# --keep '<key>': the component the running job is on goes to its half (else both jobs would do it); it is swapped with
+# the component of the running job's half nearest in size, so the halves stay about equal
+for i, arg in enumerate(sys.argv):
+    if arg == '--keep':
+        k = [t for t in toNew if str(t) == sys.argv[i+1]]
+        if k:
+            k = k[0]; o = min(toKeep, key=lambda t: abs(W(t) - W(k)))
+            toNew[toNew.index(k)] = o; toKeep[toKeep.index(o)] = k
+            print('kept', k, 'swapped with', o)
 if '--write' in sys.argv:
     open(R+tag+'_skipKeep.log','w').write(''.join('famE %s g=%s (assigned to the new job)\n' % (t, tag) for t in toNew))
     open(R+tag+'_skipNew.log','w').write(''.join('famE %s g=%s (kept by the running job)\n' % (t, tag) for t in toKeep))

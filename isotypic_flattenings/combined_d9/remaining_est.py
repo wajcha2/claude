@@ -35,8 +35,9 @@ def est(s, keys=None):
     L=sorted(by[s]); last=L[-15:]; avg=sum(v for _,v in last)/len(last)
     r=[t for t in rem if ''.join(map(str,t[0]))==s and (keys is None or str(t) in keys)]
     return len(r), avg*len(r)/3600
-jobs={'a':[('531',hA),('441',None),('72',None),('4221',None)],'b':[('621',None),('5211',None),('432',None)],
-      'c':[('4311',None),('522',None),('54',None),('63',None),('711',None)],'d':[('531',hD)]}
+bB, bE = half('splitb_skipNew.log'), half('splitb_skipKeep.log')   # since 13:08: _b and _e split 621, 5211, 432
+jobs={'a':[('531',hA),('441',None),('72',None),('4221',None)],'b':[(s,bB) for s in ('621','5211','432')],
+      'c':[('4311',None),('522',None),('54',None),('63',None),('711',None)],'d':[('531',hD)],'e':[(s,bE) for s in ('621','5211','432')]}
 for j,L in jobs.items():
     n=sum(est(s,k)[0] for s,k in L if s in by); h=sum(est(s,k)[1] for s,k in L if s in by)
     print('job %s: %3d left, est %5.1f h'%(j,n,h))

@@ -1124,6 +1124,7 @@ maxdrop 0.  d9_455_dir0_E_p3 591 components (2768 grids, 24 skipped).  mid6 5111
 2027-01-01 07:47 UTC: d9_555_B_big (part 15) is on its 100th of 106 lattices, target 621|621 (members 81, 72, 711; flattenings done by 07:27, lattice checkpoint 07:36), maxdrop 0 so far; RSS up to 5.5 GB, machine up to 6.0 GB; its flattening cache and checkpoint use 6.6 GB of disk (53 GB free).
 2027-01-01 09:29 UTC: d9_555_B_big still tests its 100th lattice (target 621|621, since ~07:30), maxdrop 0 so far; its RSS has risen to 8.9 GB (machine 9.5 GB at 08:48; alarm near 13.5 GB, the budget reserves 12 GB for it); disk unchanged (6.6 GB cache, 53 GB free).
 2027-01-01 11:11 UTC: d9_555_B_big finished its 100th lattice, target 621|621 (size 19588, 26 subsets, all dims equal on ranks 9 and 10, maxdrop 0) at ~11:01 after 4.1 h, RSS peak 9.9 GB (machine 10.5 GB, a new peak since the 12-23 restart); it now builds the 101st, target 432|432; 6 of 106 left.
+2027-01-01 16:18 UTC: d9_555_B_big finished its 101st lattice, target 432|432 (size 19588, 26 subsets, all dims equal on ranks 9 and 10, maxdrop 0) at ~16:15 after 5.2 h (3.4 h of it testing), RSS peak 10.0 GB (machine 10.5 GB); it now builds the 102nd, target 3321|3321; 5 of 106 left.
 grids newly covered, the rest equal to d9_555_E); d9_555_D_mid2 14 lattices; d9_455_dir0_E_p3 632 components (2959 grids,
 30 skipped); mid6 51111|4221: 4530.
 

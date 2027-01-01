@@ -1120,6 +1120,7 @@ maxdrop 0.  d9_455_dir0_E_p3 591 components (2768 grids, 24 skipped).  mid6 5111
 2027-01-01 05:05 UTC: d9_555_E_emax1e8_d finished 05:05: 35 components of source 531 (35 grids computed, 412 sat), all a = b, no separation (see STATUS, Finished).  Its core is left idle (the B_big jobs stay blocked: 7.5 of 13.5 GB reserved).  In all 1811 of 1817 5x5x5 components done, 6 left (a 1, _f 3, _g 2), all a = b (7760 grids computed, 67782 sat).
 2027-01-01 05:38 UTC: d9_555_E_emax1e8 finished 05:36: 823 components in its 8 parts since 12-24 10:30 (3600 grids computed, 27933 sat), all a = b, no separation (see STATUS, Finished).  Its core is left idle.  In all 1815 of 1817 5x5x5 components done, 2 left (one each in _f and _g, both source 531), all a = b (7764 grids computed, 67848 sat).
 2027-01-01 06:28 UTC: d9_555_E_emax1e8_g finished 06:28: its 3 components of source 531 (3 grids computed, 53 sat), all a = b, no separation (see STATUS, Finished).  1816 of 1817 5x5x5 components done; the last one, 531|4221|4311, runs in _f since 05:36.  All a = b (7765 grids computed, 67867 sat).
+2027-01-01 06:54 UTC: d9_555_E_emax1e8_f finished 06:53 (6 components, all a = b), and with it **the 5x5x5 family E pass at emax 1e8 is complete, with no separation**: all 1817 components that still had grids above the earlier emax (jobs d9_555_E_emax1e8 and _b to _g, 12-24 10:30 to 01-01 06:53), 7766 grids computed and 67886 forced by saturation, every one with equal dims on ranks 9 and 10; 510 components now complete, 1307 partly (80755 grids still above emax 1e8, mostly sources 531, 4311, 5211, 432, 4221, 621, 522).  With the 4x5x5 dir-1 pass (done 12-31 05:57: 1177 components, 5469 computed, 50037 sat, all equal) no combined family E flattening up to emax 1e8 separates.  The runner then started d9_555_B_big at 06:53:19 (part 15, skipping 99 of 106 lattices; the 7 left are the largest, ~12 GB, so it runs alone); d9_455_dir1_B_big follows.  See STATUS, Finished (d9_555_E_emax1e8_f).
 grids newly covered, the rest equal to d9_555_E); d9_555_D_mid2 14 lattices; d9_455_dir0_E_p3 632 components (2959 grids,
 30 skipped); mid6 51111|4221: 4530.
 
@@ -1200,4 +1201,8 @@ about 90 / 120 core-hours.  Sources with λ1 >= 6 (`pattern:3`): dir 0 about 18 
 
 ## Results
 
-See `STATUS.md`.
+See `STATUS.md`.  In short (2027-01-01): no separation anywhere.  Family E (one component, every k x l grid; `--etrim`)
+at emax 1e8 is done on 5x5x5 (1817 components, 7766 grids computed + 67886 by saturation) and on 4x5x5 dir 1 (1177
+components, 5469 + 50037), all with equal dims on the two ranks; the grids still above emax 1e8 (80755 and 59584) are
+untested.  The family B/D passes listed in STATUS found no separation either; d9_555_B_big and d9_455_dir1_B_big
+(the largest family B lattices) run last.
